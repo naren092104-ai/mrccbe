@@ -1,0 +1,6 @@
+{
+  "name": "Materials Research Center (MRC) — Coimbatore",
+  "description": "Material Research Center (MRC), Coimbatore, focuses on advanced functional materials, solid-state ionics, battery technologies, electrochemical characterization and clean energy research.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
