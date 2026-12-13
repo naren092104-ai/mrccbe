@@ -7,7 +7,7 @@ export interface PageSeo {
 }
 
 const SITE_ORIGIN = 'https://mrccbe.in';
-const LOGO_URL = `${SITE_ORIGIN}/assets/webp/mrc-logo.webp`;
+const LOGO_URL = `${SITE_ORIGIN}/assets/webp/mrc-logo.jpeg`;
 
 export const SEO_PAGES = {
   '/': {

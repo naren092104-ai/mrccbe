@@ -1,5 +1,5 @@
 export const MRC_ASSETS = {
-  logo: '/assets/webp/mrc-logo.webp',
+  logo: '/assets/webp/mrc-logo.jpeg',
   logoFallback: '/assets/aistudio/Logo_e8e21a96.jpeg',
   founderPhoto: '/assets/webp/founder-portrait-navy.webp',
   founderPhotoOriginal: '/assets/webp/founder-portrait.webp',
