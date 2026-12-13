@@ -1,5 +1,13 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Expand, X } from 'lucide-react';
+import {
+  Activity,
+  ArrowRight,
+  Database,
+  Expand,
+  FlaskConical,
+  Thermometer,
+  X,
+} from 'lucide-react';
 import { LAB_GALLERY_PHOTOS, LABORATORY_FACILITIES } from '../data/researchAreas';
 import { ImageReveal } from './MotionPrimitives';
 import { Reveal } from './Reveal';
@@ -17,6 +25,13 @@ interface LightboxPhoto {
   caption: string;
 }
 
+const FACILITY_ICONS = {
+  eis: Activity,
+  'precision-ovens': Thermometer,
+  'stirring-agitation': FlaskConical,
+  'data-acquisition': Database,
+} as const;
+
 export function Facilities({ compact = false, onNavigate }: FacilitiesProps) {
   const [lightbox, setLightbox] = useState<LightboxPhoto | null>(null);
 
@@ -32,128 +47,211 @@ export function Facilities({ compact = false, onNavigate }: FacilitiesProps) {
   return (
     <section
       id="facilities"
-      className="bg-[#FFFFFF] border-b border-[#E8E5DD] py-16 lg:py-24 scroll-mt-[76px]"
+      className="bg-[#F8F7F2] border-b border-[#E8E5DD] py-14 lg:py-20 scroll-mt-[76px]"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 mb-12 border-b border-[#E8E5DD]">
-            <div className="lg:col-span-7">
-              <p className="text-xs font-mono tracking-[0.2em] uppercase text-[#A88954] mb-3">
-                Laboratory Infrastructure
-              </p>
-              <h2 className="font-serif font-semibold text-[#252525] text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.1]">
-                Research Facilities
-              </h2>
-            </div>
-            <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end justify-between gap-4">
-              <p className="text-sm sm:text-base text-[#77746D] leading-relaxed lg:text-right">
-                Dedicated instrumentation supporting thermal conditioning, homogeneous synthesis, impedance spectroscopy, and electrochemical logging.
-              </p>
-              {compact && onNavigate && (
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/facilities')}
-                  className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#252525] hover:text-[#A88954] transition-colors cursor-pointer"
-                >
-                  <span>View All Facilities &amp; Services</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
-              )}
-            </div>
-          </div>
-        </Reveal>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {LABORATORY_FACILITIES.map((facility, index) => (
-            <Reveal key={facility.id} delay={index * 0.06}>
-              <article className="group h-full flex flex-col bg-[#F8F7F2] border border-[#E8E5DD] hover:border-[#A88954] transition-colors duration-300">
-                <ImageReveal delay={index * 0.05}>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setLightbox({
-                        src: facility.image,
-                        title: facility.title,
-                        caption: facility.imageAlt,
-                      })
-                    }
-                    aria-label={`Inspect photograph of ${facility.title}`}
-                    className="relative block w-full aspect-[16/10] border-b border-[#E8E5DD] overflow-hidden bg-[#252525] cursor-pointer text-left"
-                  >
-                    <ScientificImage
-                      src={facility.image}
-                      alt={facility.imageAlt}
-                      className={`w-full h-full object-cover ${facility.imagePosition} transition-transform duration-700 ease-out group-hover:scale-[1.035]`}
-                    />
-                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-mono uppercase bg-[#FFFFFF]/95 text-[#252525] border border-[#E8E5DD]">
-                      <Expand className="w-3 h-3 text-[#A88954]" aria-hidden="true" />
-                      <span>Inspect</span>
-                    </span>
-                  </button>
-                </ImageReveal>
-
-                <div className="p-7 flex-1 flex flex-col justify-between">
-                  <div>
-                    <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#A88954] mb-2">
-                      Facility {facility.number}
-                    </p>
-                    <h3 className="font-serif font-semibold text-xl text-[#252525] leading-snug mb-2.5 group-hover:text-[#A88954] transition-colors">
-                      {facility.title}
-                    </h3>
-                    <p className="text-sm sm:text-base text-[#77746D] leading-relaxed">
-                      {facility.description}
+        {compact ? (
+          <Reveal>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+              {/* Left Sidebar Intro & CTA */}
+              <div className="lg:col-span-3 flex flex-col justify-between gap-6">
+                <div>
+                  <div className="flex items-center gap-2.5 mb-2.5">
+                    <span className="w-6 h-px bg-[#A88954]" aria-hidden="true" />
+                    <p className="text-[11px] font-mono tracking-[0.2em] uppercase text-[#A88954]">
+                      Facilities
                     </p>
                   </div>
+                  <h2 className="font-serif font-semibold text-[#252525] text-3xl sm:text-[2.2rem] leading-[1.1] mb-4">
+                    Research Facilities
+                  </h2>
+                  <p className="text-sm text-[#77746D] leading-relaxed">
+                    Well-equipped laboratories to synthesize, characterize and evaluate advanced functional materials.
+                  </p>
                 </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
 
-        {/* Supplementary Laboratory Gallery (Shown on dedicated /facilities page or full view) */}
-        {!compact && (
-          <Reveal delay={0.08}>
-            <div className="mt-14 pt-12 border-t border-[#E8E5DD]">
-              <p className="text-xs font-mono tracking-[0.18em] uppercase text-[#A88954] mb-2">
-                Additional Equipment &amp; Library
-              </p>
-              <h3 className="font-serif font-semibold text-2xl text-[#252525] mb-8">
-                Laboratory Environment Gallery
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                {LAB_GALLERY_PHOTOS.map((photo) => (
-                  <button
-                    key={photo.id}
-                    type="button"
-                    onClick={() =>
-                      setLightbox({
-                        src: photo.src,
-                        title: photo.title,
-                        caption: photo.caption,
-                      })
-                    }
-                    className="group text-left bg-[#FFFFFF] border border-[#E8E5DD] hover:border-[#A88954] transition-colors cursor-pointer flex flex-col overflow-hidden"
-                  >
-                    <div className="aspect-[16/10] w-full overflow-hidden border-b border-[#E8E5DD] bg-[#252525]">
-                      <ScientificImage
-                        src={photo.src}
-                        alt={photo.title}
-                        className={`w-full h-full object-cover ${photo.position} transition-transform duration-700 ease-out group-hover:scale-[1.04]`}
-                      />
-                    </div>
-                    <div className="p-5">
-                      <p className="font-serif font-semibold text-base text-[#252525] group-hover:text-[#A88954] transition-colors">
-                        {photo.title}
-                      </p>
-                      <p className="mt-1.5 text-xs sm:text-sm text-[#77746D] leading-relaxed">
-                        {photo.caption}
-                      </p>
-                    </div>
-                  </button>
-                ))}
+                {onNavigate && (
+                  <div>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('/facilities')}
+                      className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-[4px] bg-[#1E3A2F] hover:bg-[#14271F] text-[#F8F7F2] text-xs font-medium tracking-wide transition-colors cursor-pointer"
+                    >
+                      <span>Explore Facilities</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#C8A464]" aria-hidden="true" />
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* Right 4-Column Equipment Showcase Cards */}
+              <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                {LABORATORY_FACILITIES.map((facility) => {
+                  const Icon =
+                    FACILITY_ICONS[facility.id as keyof typeof FACILITY_ICONS] ??
+                    Activity;
+
+                  return (
+                    <article
+                      key={facility.id}
+                      className="group rounded-[6px] overflow-hidden bg-[#FFFFFF] border border-[#E8E5DD] hover:border-[#A88954] transition-all duration-300 flex flex-col shadow-[0_2px_10px_rgba(30,58,47,0.03)]"
+                    >
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setLightbox({
+                            src: facility.image,
+                            title: facility.title,
+                            caption: `${facility.description} (${facility.imageAlt})`,
+                          })
+                        }
+                        aria-label={`Inspect photograph of ${facility.title}`}
+                        className="relative block w-full aspect-[16/10] border-b border-[#E8E5DD] overflow-hidden bg-[#1E3A2F] cursor-pointer text-left"
+                      >
+                        <ScientificImage
+                          src={facility.image}
+                          alt={facility.imageAlt}
+                          className={`w-full h-full object-cover ${facility.imagePosition} transition-transform duration-700 ease-out group-hover:scale-[1.05]`}
+                        />
+                        <span className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono uppercase bg-[#FFFFFF]/95 text-[#252525] border border-[#E8E5DD] rounded-[3px]">
+                          <Expand className="w-2.5 h-2.5 text-[#A88954]" aria-hidden="true" />
+                          <span>Inspect</span>
+                        </span>
+                      </button>
+
+                      <div className="p-4 flex-1 flex flex-col justify-between gap-2.5">
+                        <div className="flex items-start gap-3">
+                          <span className="w-8 h-8 rounded-[4px] bg-[#F8F7F2] border border-[#E8E5DD] shrink-0 inline-flex items-center justify-center text-[#A88954]">
+                            <Icon className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                          </span>
+                          <h3 className="font-serif font-semibold text-sm sm:text-[15px] text-[#252525] leading-snug group-hover:text-[#1E3A2F] transition-colors">
+                            {facility.title}
+                          </h3>
+                        </div>
+                        <p className="text-xs text-[#77746D] leading-relaxed">
+                          {facility.description}
+                        </p>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             </div>
           </Reveal>
+        ) : (
+          <>
+            <Reveal>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 mb-12 border-b border-[#E8E5DD]">
+                <div className="lg:col-span-7">
+                  <div className="flex items-center gap-2.5 mb-2.5">
+                    <span className="w-6 h-px bg-[#A88954]" aria-hidden="true" />
+                    <p className="text-xs font-mono tracking-[0.2em] uppercase text-[#A88954]">
+                      Laboratory Infrastructure
+                    </p>
+                  </div>
+                  <h2 className="font-serif font-semibold text-[#252525] text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.1]">
+                    Research Facilities
+                  </h2>
+                </div>
+                <div className="lg:col-span-5">
+                  <p className="text-sm sm:text-base text-[#77746D] leading-relaxed lg:text-right">
+                    Dedicated instrumentation supporting thermal conditioning, homogeneous synthesis, impedance spectroscopy, and electrochemical logging.
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {LABORATORY_FACILITIES.map((facility, index) => (
+                <Reveal key={facility.id} delay={index * 0.06}>
+                  <article className="group h-full flex flex-col rounded-[6px] overflow-hidden bg-[#FFFFFF] border border-[#E8E5DD] hover:border-[#A88954] transition-colors duration-300">
+                    <ImageReveal delay={index * 0.05}>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setLightbox({
+                            src: facility.image,
+                            title: facility.title,
+                            caption: facility.imageAlt,
+                          })
+                        }
+                        aria-label={`Inspect photograph of ${facility.title}`}
+                        className="relative block w-full aspect-[16/10] border-b border-[#E8E5DD] overflow-hidden bg-[#1E3A2F] cursor-pointer text-left"
+                      >
+                        <ScientificImage
+                          src={facility.image}
+                          alt={facility.imageAlt}
+                          className={`w-full h-full object-cover ${facility.imagePosition} transition-transform duration-700 ease-out group-hover:scale-[1.035]`}
+                        />
+                        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-mono uppercase bg-[#FFFFFF]/95 text-[#252525] border border-[#E8E5DD]">
+                          <Expand className="w-3 h-3 text-[#A88954]" aria-hidden="true" />
+                          <span>Inspect</span>
+                        </span>
+                      </button>
+                    </ImageReveal>
+
+                    <div className="p-7 flex-1 flex flex-col justify-between">
+                      <div>
+                        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#A88954] mb-2">
+                          Facility {facility.number}
+                        </p>
+                        <h3 className="font-serif font-semibold text-xl text-[#252525] leading-snug mb-2.5 group-hover:text-[#1E3A2F] transition-colors">
+                          {facility.title}
+                        </h3>
+                        <p className="text-sm sm:text-base text-[#77746D] leading-relaxed">
+                          {facility.description}
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+
+            {/* Supplementary Laboratory Gallery */}
+            <Reveal delay={0.08}>
+              <div className="mt-14 pt-12 border-t border-[#E8E5DD]">
+                <p className="text-xs font-mono tracking-[0.18em] uppercase text-[#A88954] mb-2">
+                  Additional Equipment &amp; Library
+                </p>
+                <h3 className="font-serif font-semibold text-2xl text-[#252525] mb-8">
+                  Laboratory Environment Gallery
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                  {LAB_GALLERY_PHOTOS.map((photo) => (
+                    <button
+                      key={photo.id}
+                      type="button"
+                      onClick={() =>
+                        setLightbox({
+                          src: photo.src,
+                          title: photo.title,
+                          caption: photo.caption,
+                        })
+                      }
+                      className="group text-left rounded-[6px] bg-[#FFFFFF] border border-[#E8E5DD] hover:border-[#A88954] transition-colors cursor-pointer flex flex-col overflow-hidden"
+                    >
+                      <div className="aspect-[16/10] w-full overflow-hidden border-b border-[#E8E5DD] bg-[#1E3A2F]">
+                        <ScientificImage
+                          src={photo.src}
+                          alt={photo.title}
+                          className={`w-full h-full object-cover ${photo.position} transition-transform duration-700 ease-out group-hover:scale-[1.04]`}
+                        />
+                      </div>
+                      <div className="p-5">
+                        <p className="font-serif font-semibold text-base text-[#252525] group-hover:text-[#1E3A2F] transition-colors">
+                          {photo.title}
+                        </p>
+                        <p className="mt-1.5 text-xs sm:text-sm text-[#77746D] leading-relaxed">
+                          {photo.caption}
+                        </p>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          </>
         )}
       </div>
 
@@ -167,7 +265,7 @@ export function Facilities({ compact = false, onNavigate }: FacilitiesProps) {
           onClick={() => setLightbox(null)}
         >
           <div
-            className="bg-[#FFFFFF] border border-[#E8E5DD] max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden"
+            className="bg-[#FFFFFF] border border-[#E8E5DD] max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden rounded-[6px]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-5 py-3.5 border-b border-[#E8E5DD] flex items-center justify-between gap-4">

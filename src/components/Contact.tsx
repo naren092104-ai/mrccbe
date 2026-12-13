@@ -508,7 +508,7 @@ export function Contact() {
                   <button
                     type="submit"
                     disabled={status === 'submitting'}
-                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-medium text-[#F8F7F2] bg-[#252525] hover:bg-[#A88954] disabled:opacity-60 transition-colors cursor-pointer disabled:cursor-wait"
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-[4px] text-sm font-medium text-[#F8F7F2] bg-[#1E3A2F] hover:bg-[#14271F] disabled:opacity-60 transition-colors cursor-pointer disabled:cursor-wait"
                   >
                     {status === 'submitting' ? (
                       <>
@@ -572,7 +572,7 @@ export function Contact() {
                       href={MRC_CONTACT.mapsDirectUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-[#F8F7F2] bg-[#252525] hover:bg-[#A88954] transition-colors"
+                      className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-[4px] text-xs font-medium text-[#F8F7F2] bg-[#1E3A2F] hover:bg-[#14271F] transition-colors"
                     >
                       <span>Open in Google Maps</span>
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />

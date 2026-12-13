@@ -3,7 +3,6 @@ import { MissionVision } from '../components/MissionVision';
 import { Founder } from '../components/Founder';
 import { InstitutionalStats } from '../components/InstitutionalStats';
 import { Services } from '../components/Services';
-import { Sustainability } from '../components/Sustainability';
 import type { RoutePath } from '../hooks/useRouter';
 
 interface AboutPageProps {
@@ -32,7 +31,6 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       <Founder onNavigate={onNavigate} />
       <InstitutionalStats />
       <Services onNavigate={onNavigate} />
-      <Sustainability />
     </>
   );
 }

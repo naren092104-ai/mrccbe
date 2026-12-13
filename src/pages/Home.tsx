@@ -7,7 +7,6 @@ import { MissionVision } from '../components/MissionVision';
 import { Facilities } from '../components/Facilities';
 import { Services } from '../components/Services';
 import { Publications } from '../components/Publications';
-import { Sustainability } from '../components/Sustainability';
 import { Contact } from '../components/Contact';
 import type { RoutePath } from '../hooks/useRouter';
 
@@ -24,19 +23,21 @@ export function Home({ onNavigate }: HomeProps) {
       {/* 2. FOUNDER'S ACADEMIC PROFILE AND ACHIEVEMENTS */}
       <InstitutionalStats />
 
-      {/* 3. ACADEMIC ACTIVITIES AND EVENTS */}
+      {/* 3. RESEARCH CONTRIBUTIONS & EXPERTISE */}
+      <ResearchAreas compact onNavigate={onNavigate} />
+
+      {/* 4. RESEARCH FACILITIES */}
+      <Facilities compact onNavigate={onNavigate} />
+
+      {/* 5. ACADEMIC ACTIVITIES AND ENGAGEMENT */}
       <AcademicActivities compact onNavigate={onNavigate} />
 
-      {/* 4. RESEARCH CONTRIBUTIONS & EXPERTISE */}
-      <ResearchAreas onNavigate={onNavigate} />
+      {/* 6. COLLABORATE BANNER & RESEARCH SERVICES */}
+      <Services compact onNavigate={onNavigate} />
 
-      {/* 5. ABOUT MRC + MISSION & VISION */}
+      {/* 7. ABOUT MRC + MISSION & VISION */}
       <About onNavigate={onNavigate} showLearnMore />
       <MissionVision />
-
-      {/* 6. RESEARCH FACILITIES AND SERVICES */}
-      <Facilities compact onNavigate={onNavigate} />
-      <Services onNavigate={onNavigate} />
 
       {/* 7. PUBLICATIONS */}
       <Publications
@@ -44,9 +45,6 @@ export function Home({ onNavigate }: HomeProps) {
         onViewAll={() => onNavigate('/publications')}
         onRequestReprints={() => onNavigate('/contact')}
       />
-
-      {/* CLEAN ENERGY SUSTAINABILITY CONTEXT */}
-      <Sustainability />
 
       {/* 8. CONTACT */}
       <Contact />

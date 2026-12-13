@@ -211,10 +211,10 @@ export function ResearchDetailPage({ path, onNavigate }: ResearchPagesProps) {
           <button
             type="button"
             onClick={() => onNavigate('/contact')}
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#252525] text-[#F8F7F2] text-sm font-medium hover:bg-[#A88954] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-[4px] bg-[#1E3A2F] text-[#F8F7F2] text-sm font-medium hover:bg-[#14271F] transition-colors cursor-pointer"
           >
             <span>Contact MRC About {detail.title}</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <ArrowRight className="w-4 h-4 text-[#C8A464]" aria-hidden="true" />
           </button>
           <button
             type="button"
