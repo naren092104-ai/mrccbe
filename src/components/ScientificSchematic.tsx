@@ -183,8 +183,8 @@ export function ScientificSchematic({ variant }: ScientificSchematicProps) {
   }
 
   return (
-    <div className="w-full h-full bg-[#F7FAFC] flex flex-col justify-between p-6 select-none">
-      <div className="flex items-center justify-between text-[11px] font-mono text-[#073B70]/70">
+    <div className="w-full h-full bg-[#031024] text-white flex flex-col justify-between p-6 select-none">
+      <div className="flex items-center justify-between text-[11px] font-mono text-[#93C5FD]/80">
         <span>SYNTHESIS CONTROL</span>
         <span>HOMOGENEOUS MIXING</span>
       </div>
@@ -194,17 +194,17 @@ export function ScientificSchematic({ variant }: ScientificSchematicProps) {
         role="img"
         aria-label="Schematic of temperature-regulated homogeneous polymer synthesis"
       >
-        <rect x="115" y="128" width="130" height="24" fill="#073B70" />
-        <rect x="128" y="118" width="104" height="10" fill="#0878C9" />
-        <path d="M 142 36 L 142 118 L 218 118 L 218 36" fill="#EAF6FF" stroke="#073B70" strokeWidth="1.6" />
-        <path d="M 144 66 Q 162 58 180 66 T 216 66 L 216 116 L 144 116 Z" fill="#0878C9" fillOpacity="0.22" />
-        <rect x="166" y="108" width="28" height="5" rx="2.5" fill="#073B70" />
-        <path d="M 158 88 A 24 10 0 0 1 202 88" fill="none" stroke="#073B70" strokeWidth="1.2" strokeDasharray="3 3" />
+        <rect x="115" y="128" width="130" height="24" fill="#072A54" stroke="#38BDF8" strokeOpacity="0.4" />
+        <rect x="128" y="118" width="104" height="10" fill="#0A66C2" />
+        <path d="M 142 36 L 142 118 L 218 118 L 218 36" fill="#061836" stroke="#93C5FD" strokeWidth="1.6" />
+        <path d="M 144 66 Q 162 58 180 66 T 216 66 L 216 116 L 144 116 Z" fill="#0A66C2" fillOpacity="0.45" />
+        <rect x="166" y="108" width="28" height="5" rx="2.5" fill="#22D3EE" />
+        <path d="M 158 88 A 24 10 0 0 1 202 88" fill="none" stroke="#38BDF8" strokeWidth="1.2" strokeDasharray="3 3" />
         <text x="180" y="143" textAnchor="middle" fontSize="8.5" fill="#FFFFFF" fontFamily="IBM Plex Mono, monospace">
           THERMAL + RPM CONTROL
         </text>
       </svg>
-      <div className="text-xs text-[#475569] border-t border-[#D8E2EC] pt-2.5">
+      <div className="text-xs text-[#CBD5E1] border-t border-white/12 pt-2.5">
         Controlled thermal and magnetic agitation for uniform electrolyte films
       </div>
     </div>

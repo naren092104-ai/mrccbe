@@ -1,8 +1,12 @@
 export const MRC_ASSETS = {
   logo: '/assets/webp/mrc-logo.webp',
   logoFallback: '/assets/aistudio/Logo_e8e21a96.jpeg',
-    founderPhoto: '/assets/aistudio/Fiunder_27a34925.jpeg',
+  founderPhoto: '/assets/webp/founder-portrait-navy.webp',
+  founderPhotoOriginal: '/assets/webp/founder-portrait.webp',
   founderAbdulKalam: '/assets/webp/founder-abdul-kalam.webp',
+  founderAwardCert2014: '/assets/webp/founder-award-cert-2014.webp',
+  founderAwardCeremony: '/assets/webp/founder-award-ceremony.webp',
+  founderGoldMedal: '/assets/webp/founder-gold-medal.webp',
   founderCertificate: '/assets/webp/founder-certificate-2026.webp',
   sustainabilityEnergy: '/assets/webp/sustainability-clean-energy.webp',
   labReagents: '/assets/webp/lab-1.webp',

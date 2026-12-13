@@ -23,11 +23,15 @@ export function Home({ onNavigate }: HomeProps) {
       <InstitutionalStats />
       <About onNavigate={onNavigate} showLearnMore />
       <MissionVision />
-      <SectionDivider label="RESEARCH PROGRAMMES" />
+      <SectionDivider dark label="RESEARCH PROGRAMMES" />
       <ResearchAreas onNavigate={onNavigate} />
       <Facilities />
       <Founder onNavigate={onNavigate} />
-      <Publications compact onViewAll={() => onNavigate('/publications')} />
+      <Publications
+        compact
+        onViewAll={() => onNavigate('/publications')}
+        onRequestReprints={() => onNavigate('/contact')}
+      />
       <Services onNavigate={onNavigate} />
       <Sustainability />
       <Contact />

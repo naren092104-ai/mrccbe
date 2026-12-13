@@ -19,13 +19,13 @@ export function Breadcrumbs({ pathname, onNavigate }: BreadcrumbsProps) {
   ];
 
   return (
-    <nav aria-label="Breadcrumb" className="bg-white border-b border-[#D8E2EC]">
-      <ol className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center gap-2 text-xs text-[#475569]">
+    <nav aria-label="Breadcrumb" className="bg-[#031024] border-b border-white/10">
+      <ol className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center gap-2 text-xs text-[#94A3B8]">
         {items.map((item, index) => (
           <li key={item.href} className="flex items-center gap-2">
-            {index > 0 && <span aria-hidden="true">/</span>}
+            {index > 0 && <span aria-hidden="true" className="text-white/30">›</span>}
             {index === items.length - 1 ? (
-              <span aria-current="page" className="font-medium text-[#072A54]">
+              <span aria-current="page" className="font-medium text-white">
                 {item.label}
               </span>
             ) : (
@@ -37,7 +37,7 @@ export function Breadcrumbs({ pathname, onNavigate }: BreadcrumbsProps) {
                     onNavigate(item.href);
                   }
                 }}
-                className="hover:text-[#0A66C2] transition-colors"
+                className="hover:text-[#38BDF8] transition-colors"
               >
                 {item.label}
               </a>

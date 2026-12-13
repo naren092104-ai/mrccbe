@@ -175,24 +175,24 @@ export function ResearchDetailPage({ path, onNavigate }: ResearchPagesProps) {
         </div>
       </header>
       <div className="max-w-[980px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="mb-10 border border-[#D8E2EC] overflow-hidden min-h-[280px]">
+        <div className="mb-10 border border-[#38BDF8]/25 overflow-hidden min-h-[280px]">
           <ResearchIllustration variant={detail.illustration} />
         </div>
         <div className="space-y-8">
           {detail.sections.map(([heading, content]) => (
-            <section key={heading} className="border-b border-[#EAF0F6] pb-7 last:border-b-0">
-              <h2 className="font-serif font-bold text-xl sm:text-2xl text-[#072A54] mb-3">
+            <section key={heading} className="border-b border-white/12 pb-7 last:border-b-0">
+              <h2 className="font-serif font-bold text-xl sm:text-2xl text-white mb-3">
                 {heading}
               </h2>
-              <p className="text-base text-[#475569] leading-relaxed">{content}</p>
+              <p className="text-base text-[#CBD5E1] leading-relaxed">{content}</p>
             </section>
           ))}
         </div>
-        <div className="mt-10 border-t border-[#D8E2EC] pt-7 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <div className="mt-10 border-t border-white/12 pt-7 flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <button
             type="button"
             onClick={() => onNavigate('/contact')}
-            className="inline-flex items-center gap-2 px-5 py-3 bg-[#072A54] text-white text-sm font-medium hover:bg-[#0A66C2] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-3 bg-white text-[#031024] text-sm font-medium hover:bg-[#EAF6FF] transition-colors cursor-pointer"
           >
             <span>Contact MRC About {detail.title}</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -200,7 +200,7 @@ export function ResearchDetailPage({ path, onNavigate }: ResearchPagesProps) {
           <button
             type="button"
             onClick={() => onNavigate('/research')}
-            className="text-sm font-medium text-[#072A54] hover:text-[#0A66C2] cursor-pointer"
+            className="text-sm font-medium text-[#38BDF8] hover:text-white cursor-pointer"
           >
             Explore All Research Areas →
           </button>

@@ -267,7 +267,7 @@ export function renderStructuredData(pathname: string): string {
         '@type': 'CollegeOrUniversity',
         name: 'Indian Institute of Technology Madras (IIT Chennai)',
       },
-      image: `${SITE_ORIGIN}/assets/webp/founder-portrait.webp`,
+      image: `${SITE_ORIGIN}/assets/webp/founder-portrait-navy.webp`,
     });
   }
 

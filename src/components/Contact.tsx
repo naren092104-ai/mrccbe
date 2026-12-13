@@ -184,34 +184,38 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="bg-[#F8FAFC] py-16 lg:py-24 scroll-mt-[72px]"
+      className="bg-[#031024] text-white py-16 lg:py-24 scroll-mt-[72px] relative overflow-hidden"
     >
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_25%_20%,rgba(10,102,194,0.2),transparent_55%)] pointer-events-none"
+      />
+      <div className="relative max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           {/* Section Header with Official MRC Logo */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-10 border-b border-[#D8E2EC]">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-10 border-b border-white/12">
             <div className="max-w-2xl">
-              <p className="text-xs font-mono tracking-[0.16em] uppercase text-[#0A66C2] mb-2">
+              <p className="text-xs font-mono tracking-[0.18em] uppercase text-[#38BDF8] mb-2">
                 Laboratory Inquiries &amp; Location
               </p>
-              <h2 className="font-serif font-bold text-[#072A54] text-2xl sm:text-3xl lg:text-[2.25rem] leading-tight">
+              <h2 className="font-serif font-bold text-white text-2xl sm:text-3xl lg:text-[2.25rem] leading-tight">
                 Connect With Material Research Center
               </h2>
-              <p className="mt-3 text-base text-[#475569] leading-relaxed">
+              <p className="mt-3 text-base text-[#CBD5E1] leading-relaxed">
                 Reach out for electrochemical impedance testing slots, analytical characterization reports, institutional MoUs, or academic research collaborations.
               </p>
             </div>
 
-            <div className="flex items-center gap-4 bg-white border border-[#D8E2EC] px-5 py-4 self-start md:self-auto">
-              <MrcLogo size="lg" />
+            <div className="flex items-center gap-4 mrc-glass-card px-5 py-4 self-start md:self-auto">
+              <MrcLogo size="lg" onDark />
               <div>
-                <p className="font-serif font-bold text-sm text-[#072A54]">
+                <p className="font-serif font-bold text-sm text-white">
                   {MRC_CONTACT.organizationName}
                 </p>
-                <p className="text-xs text-[#475569] mt-0.5">
+                <p className="text-xs text-[#CBD5E1] mt-0.5">
                   Ramanathapuram, Coimbatore – 641045
                 </p>
-                <p className="text-[11px] font-mono text-[#0A66C2] mt-0.5">
+                <p className="text-[11px] font-mono text-[#38BDF8] mt-0.5">
                   {MRC_CONTACT.domain}
                 </p>
               </div>
@@ -220,67 +224,64 @@ export function Contact() {
 
           {/* Direct Contact Cards (Email, Phone, WhatsApp) */}
           <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Email Card */}
             <a
               href={MRC_CONTACT.emailHref}
-              className="group bg-white border border-[#D8E2EC] p-6 hover:border-[#0A66C2] transition-colors flex flex-col justify-between"
+              className="group mrc-glass-card mrc-glass-card-hover p-6 flex flex-col justify-between"
             >
               <div>
-                <div className="w-10 h-10 bg-[#EAF6FF] text-[#072A54] flex items-center justify-center mb-4">
+                <div className="w-10 h-10 bg-[#0A66C2]/25 border border-[#38BDF8]/30 text-[#38BDF8] flex items-center justify-center mb-4">
                   <Mail className="w-5 h-5 stroke-[1.6]" aria-hidden="true" />
                 </div>
-                <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[#475569]">
+                <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[#94A3B8]">
                   Email
                 </p>
-                <p className="mt-1.5 text-sm sm:text-base font-semibold text-[#072A54] break-all group-hover:text-[#0A66C2] transition-colors">
+                <p className="mt-1.5 text-sm sm:text-base font-semibold text-white break-all group-hover:text-[#38BDF8] transition-colors">
                   {MRC_CONTACT.email}
                 </p>
               </div>
-              <p className="mt-4 text-xs text-[#475569]">
+              <p className="mt-4 text-xs text-[#94A3B8]">
                 Opens your default email application
               </p>
             </a>
 
-            {/* Phone Card */}
             <a
               href={MRC_CONTACT.phoneHref}
-              className="group bg-white border border-[#D8E2EC] p-6 hover:border-[#0A66C2] transition-colors flex flex-col justify-between"
+              className="group mrc-glass-card mrc-glass-card-hover p-6 flex flex-col justify-between"
             >
               <div>
-                <div className="w-10 h-10 bg-[#EAF6FF] text-[#072A54] flex items-center justify-center mb-4">
+                <div className="w-10 h-10 bg-[#0A66C2]/25 border border-[#38BDF8]/30 text-[#38BDF8] flex items-center justify-center mb-4">
                   <Phone className="w-5 h-5 stroke-[1.6]" aria-hidden="true" />
                 </div>
-                <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[#475569]">
+                <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[#94A3B8]">
                   Telephone (Click to Call)
                 </p>
-                <p className="mt-1.5 text-base font-mono font-semibold tabular-nums text-[#072A54] group-hover:text-[#0A66C2] transition-colors">
+                <p className="mt-1.5 text-base font-mono font-semibold tabular-nums text-white group-hover:text-[#38BDF8] transition-colors">
                   {MRC_CONTACT.phoneDisplay}
                 </p>
               </div>
-              <p className="mt-4 text-xs text-[#475569]">
+              <p className="mt-4 text-xs text-[#94A3B8]">
                 Direct telephone inquiry line
               </p>
             </a>
 
-            {/* WhatsApp Card */}
             <a
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="group bg-white border border-[#D8E2EC] p-6 hover:border-[#1E8E43] transition-colors flex flex-col justify-between"
+              className="group mrc-glass-card p-6 hover:border-[#4ADE80]/60 transition-colors flex flex-col justify-between"
             >
               <div>
-                <div className="w-10 h-10 bg-[#ECFDF3] text-[#1E8E43] flex items-center justify-center mb-4">
+                <div className="w-10 h-10 bg-[#1E8E43]/25 border border-[#4ADE80]/30 text-[#4ADE80] flex items-center justify-center mb-4">
                   <MessageCircle className="w-5 h-5 stroke-[1.6]" aria-hidden="true" />
                 </div>
-                <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[#475569]">
+                <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[#94A3B8]">
                   WhatsApp
                 </p>
-                <p className="mt-1.5 text-base font-mono font-semibold tabular-nums text-[#1E8E43] group-hover:text-[#176E33] transition-colors">
+                <p className="mt-1.5 text-base font-mono font-semibold tabular-nums text-[#4ADE80] group-hover:text-white transition-colors">
                   {MRC_CONTACT.phoneDisplay}
                 </p>
               </div>
-              <p className="mt-4 text-xs text-[#475569] inline-flex items-center gap-1">
+              <p className="mt-4 text-xs text-[#94A3B8] inline-flex items-center gap-1">
                 <span>Chat on WhatsApp</span>
                 <ExternalLink className="w-3 h-3" aria-hidden="true" />
               </p>
@@ -290,11 +291,11 @@ export function Contact() {
           {/* Two-Column Split: Inquiry Form + Address & Embedded Google Maps */}
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             {/* Institutional Inquiry Form */}
-            <div className="lg:col-span-7 bg-white border border-[#D8E2EC] p-7 sm:p-9">
-              <h3 className="font-serif font-bold text-xl text-[#072A54] mb-2">
+            <div className="lg:col-span-7 mrc-glass-card p-7 sm:p-9">
+              <h3 className="font-serif font-bold text-xl text-white mb-2">
                 Send a Research Inquiry
               </h3>
-              <p className="text-sm text-[#475569] mb-6">
+              <p className="text-sm text-[#CBD5E1] mb-6">
                 All fields are required. Submissions route through our secure mail endpoint without exposing API keys in the browser.
               </p>
 
@@ -303,7 +304,7 @@ export function Contact() {
                   <div>
                     <label
                       htmlFor="contact-fullName"
-                      className="block text-xs font-semibold uppercase tracking-wider text-[#0F1D2E] mb-1.5"
+                      className="block text-xs font-mono uppercase tracking-wider text-[#CBD5E1] mb-1.5"
                     >
                       Full Name
                     </label>
@@ -317,21 +318,21 @@ export function Contact() {
                       onChange={handleChange}
                       placeholder="Dr. / Scholar Full Name"
                       aria-invalid={Boolean(errors.fullName)}
-                      className={`w-full px-3.5 py-2.5 text-sm bg-white border text-[#0F1D2E] placeholder:text-[#64748B] ${
+                      className={`w-full px-3.5 py-2.5 text-sm bg-[#031024]/90 border text-white placeholder:text-[#64748B] ${
                         errors.fullName
-                          ? 'border-[#DC2626]'
-                          : 'border-[#D8E2EC] focus:border-[#0A66C2]'
+                          ? 'border-[#F87171]'
+                          : 'border-white/20 focus:border-[#38BDF8]'
                       }`}
                     />
                     {errors.fullName && (
-                      <p className="mt-1 text-xs text-[#B91C1C]">{errors.fullName}</p>
+                      <p className="mt-1 text-xs text-[#FCA5A5]">{errors.fullName}</p>
                     )}
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block text-xs font-semibold uppercase tracking-wider text-[#0F1D2E] mb-1.5"
+                      className="block text-xs font-mono uppercase tracking-wider text-[#CBD5E1] mb-1.5"
                     >
                       Email Address
                     </label>
@@ -345,14 +346,14 @@ export function Contact() {
                       onChange={handleChange}
                       placeholder="name@institution.edu"
                       aria-invalid={Boolean(errors.email)}
-                      className={`w-full px-3.5 py-2.5 text-sm bg-white border text-[#0F1D2E] placeholder:text-[#64748B] ${
+                      className={`w-full px-3.5 py-2.5 text-sm bg-[#031024]/90 border text-white placeholder:text-[#64748B] ${
                         errors.email
-                          ? 'border-[#DC2626]'
-                          : 'border-[#D8E2EC] focus:border-[#0A66C2]'
+                          ? 'border-[#F87171]'
+                          : 'border-white/20 focus:border-[#38BDF8]'
                       }`}
                     />
                     {errors.email && (
-                      <p className="mt-1 text-xs text-[#B91C1C]">{errors.email}</p>
+                      <p className="mt-1 text-xs text-[#FCA5A5]">{errors.email}</p>
                     )}
                   </div>
                 </div>
@@ -361,7 +362,7 @@ export function Contact() {
                   <div>
                     <label
                       htmlFor="contact-phone"
-                      className="block text-xs font-semibold uppercase tracking-wider text-[#0F1D2E] mb-1.5"
+                      className="block text-xs font-mono uppercase tracking-wider text-[#CBD5E1] mb-1.5"
                     >
                       Phone Number
                     </label>
@@ -375,21 +376,21 @@ export function Contact() {
                       onChange={handleChange}
                       placeholder="+91 98765 43210"
                       aria-invalid={Boolean(errors.phone)}
-                      className={`w-full px-3.5 py-2.5 text-sm bg-white border text-[#0F1D2E] placeholder:text-[#64748B] ${
+                      className={`w-full px-3.5 py-2.5 text-sm bg-[#031024]/90 border text-white placeholder:text-[#64748B] ${
                         errors.phone
-                          ? 'border-[#DC2626]'
-                          : 'border-[#D8E2EC] focus:border-[#0A66C2]'
+                          ? 'border-[#F87171]'
+                          : 'border-white/20 focus:border-[#38BDF8]'
                       }`}
                     />
                     {errors.phone && (
-                      <p className="mt-1 text-xs text-[#B91C1C]">{errors.phone}</p>
+                      <p className="mt-1 text-xs text-[#FCA5A5]">{errors.phone}</p>
                     )}
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-subject"
-                      className="block text-xs font-semibold uppercase tracking-wider text-[#0F1D2E] mb-1.5"
+                      className="block text-xs font-mono uppercase tracking-wider text-[#CBD5E1] mb-1.5"
                     >
                       Subject
                     </label>
@@ -402,14 +403,14 @@ export function Contact() {
                       onChange={handleChange}
                       placeholder="EIS Testing / Research Collaboration / MoU"
                       aria-invalid={Boolean(errors.subject)}
-                      className={`w-full px-3.5 py-2.5 text-sm bg-white border text-[#0F1D2E] placeholder:text-[#64748B] ${
+                      className={`w-full px-3.5 py-2.5 text-sm bg-[#031024]/90 border text-white placeholder:text-[#64748B] ${
                         errors.subject
-                          ? 'border-[#DC2626]'
-                          : 'border-[#D8E2EC] focus:border-[#0A66C2]'
+                          ? 'border-[#F87171]'
+                          : 'border-white/20 focus:border-[#38BDF8]'
                       }`}
                     />
                     {errors.subject && (
-                      <p className="mt-1 text-xs text-[#B91C1C]">{errors.subject}</p>
+                      <p className="mt-1 text-xs text-[#FCA5A5]">{errors.subject}</p>
                     )}
                   </div>
                 </div>
@@ -417,7 +418,7 @@ export function Contact() {
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block text-xs font-semibold uppercase tracking-wider text-[#0F1D2E] mb-1.5"
+                    className="block text-xs font-mono uppercase tracking-wider text-[#CBD5E1] mb-1.5"
                   >
                     Message
                   </label>
@@ -430,25 +431,24 @@ export function Contact() {
                     onChange={handleChange}
                     placeholder="Describe your samples, characterization requirements, academic affiliation, or proposed collaboration..."
                     aria-invalid={Boolean(errors.message)}
-                    className={`w-full px-3.5 py-2.5 text-sm bg-white border text-[#0F1D2E] placeholder:text-[#64748B] resize-y ${
+                    className={`w-full px-3.5 py-2.5 text-sm bg-[#031024]/90 border text-white placeholder:text-[#64748B] resize-y ${
                       errors.message
-                        ? 'border-[#DC2626]'
-                        : 'border-[#D8E2EC] focus:border-[#0A66C2]'
+                        ? 'border-[#F87171]'
+                        : 'border-white/20 focus:border-[#38BDF8]'
                     }`}
                   />
                   {errors.message && (
-                    <p className="mt-1 text-xs text-[#B91C1C]">{errors.message}</p>
+                    <p className="mt-1 text-xs text-[#FCA5A5]">{errors.message}</p>
                   )}
                 </div>
 
-                {/* Verified Success State */}
                 {status === 'success' && (
                   <div
                     role="status"
-                    className="p-4 bg-[#ECFDF3] border border-[#1E8E43]/35 text-[#14532D] flex items-start gap-3 text-sm"
+                    className="p-4 bg-[#052E16]/80 border border-[#4ADE80]/45 text-[#DCFCE7] flex items-start gap-3 text-sm"
                   >
                     <CheckCircle2
-                      className="w-5 h-5 text-[#1E8E43] shrink-0 mt-0.5"
+                      className="w-5 h-5 text-[#4ADE80] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <div>
@@ -458,22 +458,21 @@ export function Contact() {
                   </div>
                 )}
 
-                {/* Honest Error State with Direct Pre-Filled Dispatch Options */}
                 {status === 'error' && (
                   <div
                     role="alert"
-                    className="p-4 bg-[#FEF2F2] border border-[#DC2626]/35 text-[#7F1D1D] text-sm space-y-3"
+                    className="p-4 bg-[#450A0A]/80 border border-[#F87171]/45 text-[#FEE2E2] text-sm space-y-3"
                   >
                     <div className="flex items-start gap-3">
                       <AlertCircle
-                        className="w-5 h-5 text-[#DC2626] shrink-0 mt-0.5"
+                        className="w-5 h-5 text-[#F87171] shrink-0 mt-0.5"
                         aria-hidden="true"
                       />
                       <div>
                         <p className="font-semibold">
                           Automated Mail Relay Unavailable
                         </p>
-                        <p className="mt-0.5 text-[#991B1B]">{serverMessage}</p>
+                        <p className="mt-0.5 text-[#FECACA]">{serverMessage}</p>
                       </div>
                     </div>
 
@@ -484,7 +483,7 @@ export function Contact() {
                             `[MRC Inquiry] ${lastValidatedSubmission.subject}`,
                             directInquiryBody
                           )}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-[#072A54] hover:bg-[#0A66C2] transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#031024] bg-white hover:bg-[#EAF6FF] transition-colors"
                         >
                           <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Send Pre-Filled Email</span>
@@ -510,7 +509,7 @@ export function Contact() {
                   <button
                     type="submit"
                     disabled={status === 'submitting'}
-                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-medium text-white bg-[#072A54] hover:bg-[#0A66C2] disabled:opacity-60 transition-colors cursor-pointer disabled:cursor-wait"
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-medium text-[#031024] bg-white hover:bg-[#EAF6FF] disabled:opacity-60 transition-colors cursor-pointer disabled:cursor-wait"
                   >
                     {status === 'submitting' ? (
                       <>
@@ -527,9 +526,9 @@ export function Contact() {
 
                   <a
                     href={MRC_CONTACT.phoneHref}
-                    className="sm:hidden inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-[#072A54] border border-[#072A54]"
+                    className="sm:hidden inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-white border border-white/30"
                   >
-                    <Phone className="w-4 h-4" aria-hidden="true" />
+                    <Phone className="w-4 h-4 text-[#38BDF8]" aria-hidden="true" />
                     <span>Call Now</span>
                   </a>
                 </div>
@@ -537,30 +536,30 @@ export function Contact() {
             </div>
 
             {/* Address & Embedded Google Maps */}
-            <div className="lg:col-span-5 flex flex-col bg-white border border-[#D8E2EC]">
-              <div className="p-7 border-b border-[#D8E2EC]">
+            <div className="lg:col-span-5 flex flex-col mrc-glass-card overflow-hidden">
+              <div className="p-7 border-b border-white/12">
                 <div className="flex items-start gap-3">
                   <MapPin
-                    className="w-5 h-5 text-[#0A66C2] shrink-0 mt-0.5"
+                    className="w-5 h-5 text-[#38BDF8] shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
                   <div>
-                    <h3 className="font-serif font-bold text-lg text-[#072A54]">
+                    <h3 className="font-serif font-bold text-lg text-white">
                       Laboratory Address
                     </h3>
-                    <address className="not-italic mt-2 text-sm text-[#0F1D2E] leading-relaxed">
-                      <p className="font-semibold">Material Research Center</p>
+                    <address className="not-italic mt-2 text-sm text-[#CBD5E1] leading-relaxed">
+                      <p className="font-semibold text-white">Material Research Center</p>
                       {MRC_CONTACT.addressLines.map((line) => (
                         <p key={line}>{line}</p>
                       ))}
                     </address>
-                    <div className="mt-3 space-y-1 text-xs font-mono tabular-nums text-[#475569]">
+                    <div className="mt-3 space-y-1 text-xs font-mono tabular-nums text-[#94A3B8]">
                       <p>
                         Coordinates: {MRC_CONTACT.coordinates.lat}° N,{' '}
                         {MRC_CONTACT.coordinates.lng}° E
                       </p>
-                      <p className="inline-flex items-center gap-1.5 text-[#072A54]">
-                        <Globe className="w-3.5 h-3.5 text-[#0A66C2]" aria-hidden="true" />
+                      <p className="inline-flex items-center gap-1.5 text-[#38BDF8]">
+                        <Globe className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>https://{MRC_CONTACT.domain}</span>
                       </p>
                     </div>
@@ -568,7 +567,7 @@ export function Contact() {
                       href={MRC_CONTACT.mapsDirectUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-4 inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#072A54] bg-[#F8FAFC] border border-[#D8E2EC] hover:border-[#0A66C2] hover:bg-[#EAF6FF] transition-colors"
+                      className="mt-4 inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#0A66C2]/30 border border-[#38BDF8]/40 hover:bg-[#0A66C2] transition-colors"
                     >
                       <span>Open Directions in Google Maps</span>
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -577,7 +576,7 @@ export function Contact() {
                 </div>
               </div>
 
-              <div className="flex-1 min-h-[320px] bg-[#EAF6FF]/40">
+              <div className="flex-1 min-h-[320px] bg-[#020B1A]">
                 <iframe
                   title="Material Research Center, Ramanathapuram, Coimbatore — Google Map"
                   src={MRC_CONTACT.mapsEmbedUrl}

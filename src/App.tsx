@@ -66,12 +66,12 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-white text-[#0F1D2E]">
+      <div className="min-h-screen flex flex-col bg-[#031024] text-[#F8FAFC]">
         <ScientificCursor />
 
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#072A54] focus:text-white focus:text-sm"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0A66C2] focus:text-white focus:text-sm"
         >
           Skip to main content
         </a>
@@ -95,7 +95,7 @@ export default function App() {
             >
               <Suspense
                 fallback={
-                  <div className="min-h-[40vh] flex items-center justify-center text-xs font-mono uppercase tracking-[0.16em] text-[#475569]">
+                  <div className="min-h-[40vh] flex items-center justify-center text-xs font-mono uppercase tracking-[0.16em] text-[#93C5FD]">
                     Loading Materials Research Center...
                   </div>
                 }

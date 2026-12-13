@@ -31,20 +31,24 @@ export function ResearchAreas({ onNavigate }: ResearchAreasProps) {
   return (
     <section
       id="research-areas"
-      className="bg-[#F8FAFC] border-b border-[#D8E2EC] py-16 lg:py-24 scroll-mt-[72px]"
+      className="bg-[#04142B] border-b border-white/10 py-16 lg:py-24 scroll-mt-[72px] relative overflow-hidden"
     >
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_50%,rgba(10,102,194,0.16),transparent_60%)] pointer-events-none"
+      />
+      <div className="relative max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
-              <p className="text-xs font-mono tracking-[0.16em] uppercase text-[#0A66C2] mb-2">
+              <p className="text-xs font-mono tracking-[0.18em] uppercase text-[#38BDF8] mb-2">
                 Core Research Programmes
               </p>
-              <h2 className="font-serif font-bold text-[#072A54] text-2xl sm:text-3xl lg:text-[2.25rem] leading-tight">
+              <h2 className="font-serif font-bold text-white text-2xl sm:text-3xl lg:text-[2.25rem] leading-tight">
                 Five Pillars of Advanced Functional Materials &amp; Clean Energy
               </h2>
             </div>
-            <p className="text-sm text-[#475569] max-w-md leading-relaxed">
+            <p className="text-sm text-[#CBD5E1] max-w-md leading-relaxed">
               Systematic investigations spanning solid-state ionic transport, macromolecular engineering, electrochemical impedance, and clean energy device evaluation.
             </p>
           </div>
@@ -58,10 +62,10 @@ export function ResearchAreas({ onNavigate }: ResearchAreasProps) {
 
             return (
               <Reveal key={area.id} delay={index * 0.04}>
-                <article className="group bg-white border border-[#D8E2EC] hover:border-[#0A66C2]/60 transition-colors duration-300 grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                <article className="group mrc-glass-card mrc-glass-card-hover grid grid-cols-1 lg:grid-cols-12 items-stretch overflow-hidden">
                   {/* Scientific Illustration Column */}
                   <div
-                    className={`lg:col-span-5 min-h-[260px] sm:min-h-[300px] border-b lg:border-b-0 border-[#D8E2EC] overflow-hidden transition-transform duration-500 ${
+                    className={`lg:col-span-5 min-h-[260px] sm:min-h-[300px] border-b lg:border-b-0 border-white/12 overflow-hidden ${
                       reverseDesktop
                         ? 'lg:order-2 lg:border-l'
                         : 'lg:order-1 lg:border-r'
@@ -79,35 +83,35 @@ export function ResearchAreas({ onNavigate }: ResearchAreasProps) {
                     }`}
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-[#EAF0F6]">
+                      <div className="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-white/12">
                         <div className="flex items-center gap-3">
-                          <span className="font-mono text-sm font-semibold text-[#0A66C2] tabular-nums">
+                          <span className="font-mono text-sm font-semibold text-[#22D3EE] tabular-nums">
                             {area.number}.
                           </span>
-                          <span className="text-xs font-mono tracking-wider uppercase text-[#475569]">
+                          <span className="text-xs font-mono tracking-wider uppercase text-[#93C5FD]">
                             {area.subtitle}
                           </span>
                         </div>
                         <Icon
-                          className="w-5 h-5 text-[#072A54] stroke-[1.6] shrink-0"
+                          className="w-5 h-5 text-[#38BDF8] stroke-[1.6] shrink-0"
                           aria-hidden="true"
                         />
                       </div>
 
-                      <h3 className="font-serif font-bold text-xl sm:text-2xl text-[#072A54] mb-3.5 group-hover:text-[#0A66C2] transition-colors">
+                      <h3 className="font-serif font-bold text-xl sm:text-2xl text-white mb-3.5 group-hover:text-[#38BDF8] transition-colors">
                         {area.number}. {area.title}
                       </h3>
 
-                      <p className="text-base text-[#0F1D2E] leading-relaxed mb-6 max-w-[60ch]">
+                      <p className="text-base text-[#E2E8F0] leading-relaxed mb-6 max-w-[60ch]">
                         {area.description}
                       </p>
 
-                      <ul className="space-y-2 text-sm text-[#475569]">
+                      <ul className="space-y-2 text-sm text-[#CBD5E1]">
                         {area.focusPoints.map((point) => (
                           <li key={point} className="flex items-start gap-2.5">
                             <span
                               aria-hidden="true"
-                              className="text-[#0A66C2] font-mono text-xs mt-1"
+                              className="text-[#22D3EE] font-mono text-xs mt-1"
                             >
                               —
                             </span>
@@ -116,7 +120,6 @@ export function ResearchAreas({ onNavigate }: ResearchAreasProps) {
                         ))}
                       </ul>
 
-                      {/* Expandable Characterization Methodology Detail */}
                       <AnimatePresence initial={false}>
                         {isExpanded && (
                           <motion.div
@@ -126,15 +129,15 @@ export function ResearchAreas({ onNavigate }: ResearchAreasProps) {
                             transition={{ duration: 0.25 }}
                             className="overflow-hidden"
                           >
-                            <div className="mt-5 p-4 bg-[#F8FAFC] border border-[#D8E2EC]">
-                              <p className="text-[11px] font-mono uppercase tracking-wider text-[#0A66C2] mb-2">
+                            <div className="mt-5 p-4 bg-[#031024]/80 border border-white/15">
+                              <p className="text-[11px] font-mono uppercase tracking-wider text-[#22D3EE] mb-2">
                                 Characterization &amp; Analytical Methods
                               </p>
                               <div className="flex flex-wrap gap-2">
                                 {area.methodology.map((method) => (
                                   <span
                                     key={method}
-                                    className="px-2.5 py-1 text-xs bg-white border border-[#D8E2EC] text-[#072A54]"
+                                    className="px-2.5 py-1 text-xs bg-[#0A2550]/60 border border-[#38BDF8]/25 text-[#E2E8F0]"
                                   >
                                     {method}
                                   </span>
@@ -146,13 +149,13 @@ export function ResearchAreas({ onNavigate }: ResearchAreasProps) {
                       </AnimatePresence>
                     </div>
 
-                    <div className="mt-7 pt-5 border-t border-[#EAF0F6] flex flex-wrap items-center justify-between gap-4">
+                    <div className="mt-7 pt-5 border-t border-white/12 flex flex-wrap items-center justify-between gap-4">
                       <div className="flex flex-wrap items-center gap-4">
                         {onNavigate && (
                           <button
                             type="button"
                             onClick={() => onNavigate(area.routePath)}
-                            className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-white bg-[#072A54] hover:bg-[#0A66C2] transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-[#031024] bg-white hover:bg-[#EAF6FF] transition-colors cursor-pointer"
                           >
                             <span>Explore Research Area</span>
                             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -165,7 +168,7 @@ export function ResearchAreas({ onNavigate }: ResearchAreasProps) {
                             setExpandedId((prev) => (prev === area.id ? null : area.id))
                           }
                           aria-expanded={isExpanded}
-                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#475569] hover:text-[#072A54] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#CBD5E1] hover:text-white transition-colors cursor-pointer"
                         >
                           <span>{isExpanded ? 'Hide Methods' : 'Analytical Methods'}</span>
                           <ChevronDown
@@ -181,7 +184,7 @@ export function ResearchAreas({ onNavigate }: ResearchAreasProps) {
                         <button
                           type="button"
                           onClick={() => onNavigate('/contact')}
-                          className="text-xs font-medium text-[#0A66C2] hover:text-[#072A54] transition-colors cursor-pointer"
+                          className="text-xs font-medium text-[#38BDF8] hover:text-white transition-colors cursor-pointer"
                         >
                           Enquire About Testing →
                         </button>
