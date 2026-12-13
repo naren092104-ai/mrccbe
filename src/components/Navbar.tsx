@@ -100,7 +100,7 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
             setMobileOpen(false);
             onNavigate('/');
           }}
-          className="flex items-center gap-3 shrink-0 group"
+          className="flex md:hidden xl:flex items-center gap-3 shrink-0 group"
           aria-label="MRC – Materials Research Center Home"
         >
           <MrcLogo size="md" />
@@ -117,7 +117,7 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
         {/* Desktop Editorial Navigation */}
         <nav
           aria-label="Primary navigation"
-          className="hidden xl:flex items-center gap-5"
+          className="hidden md:flex flex-1 items-center justify-center gap-3 xl:gap-5"
         >
           {NAV_ITEMS.map((item) => {
             const active = isActive(item);
@@ -127,7 +127,7 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
                 href={getRouteUrl(item.path)}
                 onClick={(e) => handleLinkClick(e, item)}
                 aria-current={active ? 'page' : undefined}
-                className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${
+                className={`relative py-2 text-xs lg:text-[13px] xl:text-sm font-medium whitespace-nowrap transition-colors duration-200 ${
                   active
                     ? 'text-[#252525] font-semibold'
                     : 'text-[#77746D] hover:text-[#252525]'
@@ -148,7 +148,7 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
         </nav>
 
         {/* Research Enquiry CTA + Mobile Menu Trigger */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex md:hidden xl:flex items-center gap-3 shrink-0">
           <a
             href={getRouteUrl('/contact')}
             onClick={(e) => {
@@ -156,7 +156,7 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
               setMobileOpen(false);
               onNavigate('/contact');
             }}
-            className="hidden sm:inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-medium text-[#F8F7F2] bg-[#1E3A2F] hover:bg-[#A88954] rounded-[4px] transition-colors whitespace-nowrap shrink-0"
+            className="hidden xl:inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-medium text-[#F8F7F2] bg-[#1E3A2F] hover:bg-[#A88954] rounded-[4px] transition-colors whitespace-nowrap shrink-0"
           >
             <span>Research Enquiry</span>
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -168,7 +168,7 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="xl:hidden inline-flex items-center justify-center w-11 h-11 text-[#252525] border border-[#E8E5DD] hover:bg-[#F8F7F2] transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 text-[#252525] border border-[#E8E5DD] hover:bg-[#F8F7F2] transition-colors cursor-pointer"
           >
             {mobileOpen ? (
               <X className="w-5 h-5" aria-hidden="true" />
