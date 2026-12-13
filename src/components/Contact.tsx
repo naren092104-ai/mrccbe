@@ -271,13 +271,13 @@ export function Contact() {
               className="group p-6 sm:p-7 border-r border-b border-[#E8E5DD] bg-[#FFFFFF] hover:bg-[#F8F7F2] transition-colors flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center gap-2.5 text-[#84917D] mb-3">
+                <div className="flex items-center gap-2.5 text-[#1677FF] mb-3">
                   <MessageCircle className="w-4 h-4 stroke-[1.7]" aria-hidden="true" />
                   <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#77746D]">
                     WhatsApp
                   </span>
                 </div>
-                <p className="text-base font-mono font-medium tabular-nums text-[#252525] group-hover:text-[#84917D] transition-colors">
+                <p className="text-base font-mono font-medium tabular-nums text-[#0F1E3D] group-hover:text-[#1677FF] transition-colors">
                   {MRC_CONTACT.phoneDisplay}
                 </p>
               </div>

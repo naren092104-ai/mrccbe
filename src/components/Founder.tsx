@@ -26,7 +26,7 @@ export function Founder({ onNavigate, asHero = false }: FounderProps) {
   return (
     <section
       id="founder"
-      className="relative bg-gradient-to-br from-[#F8F7F2] via-[#F5F2EA] to-[#ECE6D8] text-[#252525] border-b border-[#E8E5DD] pt-10 pb-12 lg:pt-14 lg:pb-14 scroll-mt-[76px] overflow-hidden"
+      className="relative bg-[linear-gradient(135deg,#0B2D6B_0%,#0A4DBB_55%,#1677FF_100%)] bg-gradient-to-br from-[#F8F7F2] via-[#F5F2EA] to-[#ECE6D8] text-[#252525] border-b border-[#E8E5DD] pt-10 pb-12 lg:pt-14 lg:pb-14 scroll-mt-[76px] overflow-hidden"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">

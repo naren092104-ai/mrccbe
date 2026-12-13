@@ -105,7 +105,7 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
         >
           <MrcLogo size="md" />
           <div className="flex flex-col">
-            <span className="font-serif font-semibold text-[#252525] text-base sm:text-[1.05rem] tracking-tight whitespace-nowrap group-hover:text-[#A88954] transition-colors duration-200">
+            <span className="font-serif font-semibold text-[#252525] text-lg sm:text-xl tracking-tight whitespace-nowrap group-hover:text-[#A88954] transition-colors duration-200">
               Materials Research Center
             </span>
             <span className="text-[11px] font-sans text-[#77746D] leading-none mt-0.5">

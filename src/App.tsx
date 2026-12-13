@@ -58,7 +58,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-[#F8F7F2] text-[#252525]">
+      <div className="min-h-screen flex flex-col bg-[#F8FBFF] text-[#0F1E3D]">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#252525] focus:text-[#F8F7F2] focus:text-sm"
