@@ -25,8 +25,8 @@ interface Particle {
 }
 
 /**
- * Renders an interactive 3D-projected crystalline solid-state lattice,
- * ionic hopping pathways, and subtle floating scientific particles.
+ * High-performance 3D-projected crystalline lattice & ion transport canvas.
+ * Automatically pauses RAF when scrolled out of the viewport to prevent CPU/GPU lag.
  */
 export function MolecularLatticeCanvas({
   mode,
@@ -47,7 +47,6 @@ export function MolecularLatticeCanvas({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Build 3x3x3 crystalline framework nodes + interstitial mobile ions
     const nodes: Vec3[] = [];
     const edges: [number, number][] = [];
     const spacing = 68;
@@ -78,46 +77,52 @@ export function MolecularLatticeCanvas({
       }
     }
 
-    const particles: Particle[] = Array.from({ length: 36 }, (_, idx) => ({
+    const particles: Particle[] = Array.from({ length: 24 }, (_, idx) => ({
       x: ((idx * 97) % 100) / 100,
       y: ((idx * 53) % 100) / 100,
       vx: (((idx % 5) - 2) * 0.00018) || 0.00012,
       vy: (((idx % 7) - 3) * 0.00014) || -0.0001,
-      r: 1 + (idx % 3) * 0.65,
-      alpha: 0.18 + (idx % 4) * 0.1,
+      r: 1 + (idx % 3) * 0.55,
+      alpha: 0.18 + (idx % 4) * 0.08,
     }));
+
+    let viewWidth = 0;
+    let viewHeight = 0;
 
     const resize = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const rect = parent.getBoundingClientRect();
-      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      viewWidth = rect.width;
+      viewHeight = rect.height;
+      canvas.width = Math.max(1, Math.floor(viewWidth * dpr));
+      canvas.height = Math.max(1, Math.floor(viewHeight * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
     resize();
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', resize, { passive: true });
 
     const handlePointerMove = (event: PointerEvent) => {
+      if (viewWidth === 0 || viewHeight === 0) return;
       const rect = canvas.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
-      const nx = (event.clientX - rect.left) / rect.width - 0.5;
-      const ny = (event.clientY - rect.top) / rect.height - 0.5;
+      const nx = (event.clientX - rect.left) / viewWidth - 0.5;
+      const ny = (event.clientY - rect.top) / viewHeight - 0.5;
       pointerRef.current.targetRy = nx * 1.15 + 0.45;
       pointerRef.current.targetRx = -ny * 0.85 + 0.32;
     };
 
-    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    canvas.addEventListener('pointermove', handlePointerMove, { passive: true });
 
     let frameId = 0;
+    let isVisible = true;
     const start = performance.now();
 
     const draw = (now: number) => {
-      const rect = canvas.getBoundingClientRect();
-      const width = rect.width;
-      const height = rect.height;
+      if (!isVisible) return;
+      const width = viewWidth;
+      const height = viewHeight;
       if (width <= 0 || height <= 0) {
         if (!prefersReduced) frameId = requestAnimationFrame(draw);
         return;
@@ -128,7 +133,6 @@ export function MolecularLatticeCanvas({
 
       ctx.clearRect(0, 0, width, height);
 
-      // Update floating subtle scientific particles
       for (const p of particles) {
         if (!prefersReduced) {
           p.x = (p.x + p.vx + 1) % 1;
@@ -140,10 +144,9 @@ export function MolecularLatticeCanvas({
         ctx.fill();
       }
 
-      // Smooth pointer interpolation + gentle continuous orbital rotation
       const pState = pointerRef.current;
-      pState.rx += (pState.targetRx - pState.rx) * 0.05;
-      pState.ry += (pState.targetRy - pState.ry) * 0.05;
+      pState.rx += (pState.targetRx - pState.rx) * 0.06;
+      pState.ry += (pState.targetRy - pState.ry) * 0.06;
 
       const angleX = pState.rx + Math.sin(t * 0.35) * 0.08;
       const angleY = pState.ry + t * 0.24;
@@ -163,10 +166,8 @@ export function MolecularLatticeCanvas({
         const sy = vy * scaleFactor;
         const sz = vz * scaleFactor;
 
-        // Rotate Y
         const x1 = sx * cosY - sz * sinY;
         const z1 = sx * sinY + sz * cosY;
-        // Rotate X
         const y2 = sy * cosX - z1 * sinX;
         const z2 = sy * sinX + z1 * cosX;
 
@@ -196,12 +197,11 @@ export function MolecularLatticeCanvas({
         };
       });
 
-      // Draw structural lattice bonds
       ctx.lineWidth = 1;
       for (const [i, j] of edges) {
         const a = projected[i];
         const b = projected[j];
-        const depthAlpha = Math.max(0.12, Math.min(0.46, (a.scale + b.scale) * 0.24));
+        const depthAlpha = Math.max(0.12, Math.min(0.45, (a.scale + b.scale) * 0.24));
 
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
@@ -213,7 +213,6 @@ export function MolecularLatticeCanvas({
         ctx.stroke();
       }
 
-      // Draw mobile Li+ / H+ hopping ions along lattice channels
       const ionPaths = [
         [0, 13, 26],
         [2, 13, 24],
@@ -234,13 +233,9 @@ export function MolecularLatticeCanvas({
         const iz = nA.z + (nB.z - nA.z) * frac;
         const pt = project(ix, iy, iz);
 
-        const glow = ctx.createRadialGradient(pt.x, pt.y, 1, pt.x, pt.y, 14 * pt.scale);
-        glow.addColorStop(0, 'rgba(34, 211, 238, 0.95)');
-        glow.addColorStop(0.5, 'rgba(8, 120, 201, 0.35)');
-        glow.addColorStop(1, 'rgba(8, 120, 201, 0)');
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 14 * pt.scale, 0, Math.PI * 2);
-        ctx.fillStyle = glow;
+        ctx.arc(pt.x, pt.y, 10 * pt.scale, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(34, 211, 238, 0.22)';
         ctx.fill();
 
         ctx.beginPath();
@@ -249,7 +244,6 @@ export function MolecularLatticeCanvas({
         ctx.fill();
       }
 
-      // Depth-sort lattice atoms before painting
       const sorted = [...projected].sort((a, b) => b.z - a.z);
       for (const atom of sorted) {
         const radius =
@@ -265,7 +259,7 @@ export function MolecularLatticeCanvas({
         if (atom.kind === 'ion') {
           ctx.fillStyle = '#22D3EE';
           ctx.fill();
-          ctx.lineWidth = 1.5;
+          ctx.lineWidth = 1.4;
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
           ctx.stroke();
         } else if (atom.kind === 'host') {
@@ -280,17 +274,35 @@ export function MolecularLatticeCanvas({
         }
       }
 
-      if (!prefersReduced) {
+      if (!prefersReduced && isVisible) {
         frameId = requestAnimationFrame(draw);
       }
     };
 
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        const nextVisible = entry.isIntersecting;
+        if (nextVisible && !isVisible) {
+          isVisible = true;
+          if (!prefersReduced) frameId = requestAnimationFrame(draw);
+        } else if (!nextVisible) {
+          isVisible = false;
+          cancelAnimationFrame(frameId);
+        }
+      },
+      { threshold: 0.02 }
+    );
+    observer.observe(canvas);
+
     frameId = requestAnimationFrame(draw);
 
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(frameId);
       window.removeEventListener('resize', resize);
-      window.removeEventListener('pointermove', handlePointerMove);
+      canvas.removeEventListener('pointermove', handlePointerMove);
     };
   }, [prefersReduced]);
 

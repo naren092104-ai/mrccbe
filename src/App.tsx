@@ -3,7 +3,6 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
-import { ScientificCursor } from './components/ScientificCursor';
 import { Home } from './pages/Home';
 import { useRouter } from './hooks/useRouter';
 import { Breadcrumbs } from './components/Breadcrumbs';
@@ -67,8 +66,6 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen flex flex-col bg-[#031024] text-[#F8FAFC]">
-        <ScientificCursor />
-
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0A66C2] focus:text-white focus:text-sm"

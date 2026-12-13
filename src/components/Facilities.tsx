@@ -238,7 +238,7 @@ export function Facilities() {
           role="dialog"
           aria-modal="true"
           aria-label={lightbox.title}
-          className="fixed inset-0 z-50 bg-[#020B1A]/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-[#020B1A]/92 flex items-center justify-center p-4 sm:p-6"
           onClick={() => setLightbox(null)}
         >
           <div

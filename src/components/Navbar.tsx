@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion, useScroll, useSpring } from 'motion/react';
+import { motion } from 'motion/react';
 import { ArrowRight, Menu, X, Mail, Phone, MessageCircle } from 'lucide-react';
 import { MRC_CONTACT, getWhatsAppUrl } from '../lib/constants';
 import { MrcLogo } from './MrcLogo';
@@ -30,16 +30,11 @@ const NAV_ITEMS: NavItem[] = [
 export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 220,
-    damping: 32,
-    restDelta: 0.001,
-  });
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 12);
+      const next = window.scrollY > 12;
+      setScrolled((prev) => (prev === next ? prev : next));
     };
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -79,18 +74,11 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
 
   return (
     <header
-      className={`sticky top-0 z-40 bg-[#031024]/92 backdrop-blur-md border-b border-white/12 transition-shadow duration-200 ${
-        scrolled ? 'shadow-[0_10px_32px_rgba(2,8,20,0.65)]' : 'shadow-none'
+      className={`sticky top-0 z-40 bg-[#031024] border-b border-white/12 transition-shadow duration-200 ${
+        scrolled ? 'shadow-[0_6px_20px_rgba(2,8,20,0.55)]' : 'shadow-none'
       }`}
     >
-      {/* Precision Top Scroll Indicator */}
-      <motion.div
-        aria-hidden="true"
-        style={{ scaleX, transformOrigin: '0% 50%' }}
-        className="absolute top-0 left-0 right-0 h-[2px] bg-[#38BDF8]"
-      />
-
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4 lg:gap-8">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-[70px] flex items-center justify-between gap-4 lg:gap-8">
         {/* Brand Zone */}
         <a
           href="/"
@@ -140,7 +128,7 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
                   <motion.span
                     layoutId="nav-active-indicator"
                     aria-hidden="true"
-                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                    transition={{ type: 'spring', stiffness: 360, damping: 32 }}
                     className="absolute left-0 right-0 bottom-0 h-[2px] bg-[#38BDF8]"
                   />
                 )}
@@ -185,7 +173,7 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
       {mobileOpen && (
         <div
           id="mobile-navigation-drawer"
-          className="xl:hidden bg-[#041326] border-t border-white/12 shadow-2xl"
+          className="xl:hidden bg-[#041326] border-t border-white/12 shadow-xl"
         >
           <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-5 space-y-5">
             <div className="flex items-center gap-3 pb-4 border-b border-white/12">

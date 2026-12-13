@@ -120,7 +120,7 @@ export function Founder({ onNavigate }: FounderProps) {
               </div>
 
               {/* Luminous Deep Navy Portrait Frame (Original Facial Features Untouched) */}
-              <div className="relative p-1.5 bg-gradient-to-b from-[#38BDF8]/45 via-[#0A66C2]/30 to-[#38BDF8]/20 shadow-[0_24px_64px_rgba(2,12,28,0.85)]">
+              <div className="relative p-1.5 bg-gradient-to-b from-[#38BDF8]/45 via-[#0A66C2]/30 to-[#38BDF8]/20">
                 <div className="relative bg-[#04142B] overflow-hidden border border-[#38BDF8]/30">
                   <div className="aspect-[3/4] overflow-hidden bg-[#04142B]">
                     <ScientificImage
@@ -413,7 +413,7 @@ export function Founder({ onNavigate }: FounderProps) {
           role="dialog"
           aria-modal="true"
           aria-label={modalMedia.title}
-          className="fixed inset-0 z-50 bg-[#020B1A]/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-[#020B1A]/92 flex items-center justify-center p-4 sm:p-6"
           onClick={() => setModalMedia(null)}
         >
           <div
