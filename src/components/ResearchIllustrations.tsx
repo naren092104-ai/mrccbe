@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from 'motion/react';
+import { useRef } from 'react';
+import { motion, useInView, useReducedMotion } from 'motion/react';
 
 interface ResearchIllustrationProps {
   variant: 'electrolyte' | 'battery' | 'supercapacitor' | 'polymer' | 'fuelcell';
@@ -7,13 +8,17 @@ interface ResearchIllustrationProps {
 /**
  * Precision editorial scientific illustrations for MRC's five core research areas.
  * Unified deep midnight navy aesthetic with electric blue & minimal cyan accents.
+ * Pauses SVG animations automatically when scrolled outside the viewport.
  */
 export function ResearchIllustration({ variant }: ResearchIllustrationProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const inView = useInView(containerRef, { amount: 0.1 });
   const prefersReduced = useReducedMotion();
+  const shouldAnimate = !prefersReduced && inView;
 
   if (variant === 'electrolyte') {
     return (
-      <div className="w-full h-full bg-[#031024] text-white flex flex-col justify-between p-6 select-none relative overflow-hidden">
+      <div ref={containerRef} className="w-full h-full bg-[#031024] text-white flex flex-col justify-between p-6 select-none relative overflow-hidden">
         <div className="flex items-center justify-between text-[11px] font-mono text-[#93C5FD]/80">
           <span>FIG. SSE-01 · SCIENTIFIC MODEL</span>
           <span>SOLID-STATE ION HOPPING</span>
@@ -80,7 +85,7 @@ export function ResearchIllustration({ variant }: ResearchIllustrationProps) {
           />
 
           <motion.g
-            animate={prefersReduced ? undefined : { x: [0, 110, 212, 0] }}
+            animate={!shouldAnimate ? undefined : { x: [0, 110, 212, 0] }}
             transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
           >
             <circle cx="88" cy="72" r="9" fill="#22D3EE" fillOpacity="0.22" />
@@ -99,7 +104,7 @@ export function ResearchIllustration({ variant }: ResearchIllustrationProps) {
           </motion.g>
 
           <motion.g
-            animate={prefersReduced ? undefined : { x: [212, 100, 0, 212] }}
+            animate={!shouldAnimate ? undefined : { x: [212, 100, 0, 212] }}
             transition={{ duration: 6.2, repeat: Infinity, ease: 'easeInOut' }}
           >
             <circle cx="88" cy="128" r="8" fill="#22D3EE" fillOpacity="0.18" />
@@ -128,7 +133,7 @@ export function ResearchIllustration({ variant }: ResearchIllustrationProps) {
 
   if (variant === 'battery') {
     return (
-      <div className="w-full h-full bg-[#04142B] text-white flex flex-col justify-between p-6 select-none relative overflow-hidden">
+      <div ref={containerRef} className="w-full h-full bg-[#04142B] text-white flex flex-col justify-between p-6 select-none relative overflow-hidden">
         <div className="flex items-center justify-between text-[11px] font-mono text-[#93C5FD]/80">
           <span>FIG. BAT-02 · SCIENTIFIC MODEL</span>
           <span>INTERCALATION ARCHITECTURE</span>
@@ -180,7 +185,7 @@ export function ResearchIllustration({ variant }: ResearchIllustrationProps) {
                 fill="#22D3EE"
                 stroke="#FFFFFF"
                 strokeWidth="1"
-                animate={prefersReduced ? undefined : { cx: [126, 254, 126] }}
+                animate={!shouldAnimate ? undefined : { cx: [126, 254, 126] }}
                 transition={{
                   duration: 4.4,
                   delay: idx * 0.65,
@@ -235,7 +240,7 @@ export function ResearchIllustration({ variant }: ResearchIllustrationProps) {
 
   if (variant === 'supercapacitor') {
     return (
-      <div className="w-full h-full bg-[#031024] text-white flex flex-col justify-between p-6 select-none">
+      <div ref={containerRef} className="w-full h-full bg-[#031024] text-white flex flex-col justify-between p-6 select-none">
         <div className="flex items-center justify-between text-[11px] font-mono text-[#93C5FD]/80">
           <span>FIG. SC-03 · SCIENTIFIC MODEL</span>
           <span>EDLC &amp; PSEUDOCAPACITIVE INTERFACE</span>
@@ -276,7 +281,7 @@ export function ResearchIllustration({ variant }: ResearchIllustrationProps) {
                 fill="#22D3EE"
                 stroke="#FFFFFF"
                 strokeWidth="0.9"
-                animate={prefersReduced ? undefined : { cx: [132, 246, 132] }}
+                animate={!shouldAnimate ? undefined : { cx: [132, 246, 132] }}
                 transition={{ duration: 3.4, delay: idx * 0.4, repeat: Infinity, ease: 'easeInOut' }}
               />
             </g>
@@ -303,7 +308,7 @@ export function ResearchIllustration({ variant }: ResearchIllustrationProps) {
 
   if (variant === 'polymer') {
     return (
-      <div className="w-full h-full bg-[#04142B] text-white flex flex-col justify-between p-6 select-none">
+      <div ref={containerRef} className="w-full h-full bg-[#04142B] text-white flex flex-col justify-between p-6 select-none">
         <div className="flex items-center justify-between text-[11px] font-mono text-[#93C5FD]/80">
           <span>FIG. POL-04 · SCIENTIFIC MODEL</span>
           <span>POLYMER NANOCOMPOSITE MATRIX</span>
@@ -361,7 +366,7 @@ export function ResearchIllustration({ variant }: ResearchIllustrationProps) {
               cy={idx % 2 === 0 ? 72 : 122}
               r="4.2"
               fill="#22D3EE"
-              animate={prefersReduced ? undefined : { y: [-4, 4, -4] }}
+              animate={!shouldAnimate ? undefined : { y: [-4, 4, -4] }}
               transition={{ duration: 2.8, delay: idx * 0.4, repeat: Infinity, ease: 'easeInOut' }}
             />
           ))}
@@ -387,7 +392,7 @@ export function ResearchIllustration({ variant }: ResearchIllustrationProps) {
   }
 
   return (
-    <div className="w-full h-full bg-[#031024] text-white flex flex-col justify-between p-6 select-none">
+    <div ref={containerRef} className="w-full h-full bg-[#031024] text-white flex flex-col justify-between p-6 select-none">
       <div className="flex items-center justify-between text-[11px] font-mono text-[#93C5FD]/80">
         <span>FIG. FC-05 · SCIENTIFIC MODEL</span>
         <span>PROTON / ANION EXCHANGE MEMBRANE</span>
@@ -414,7 +419,7 @@ export function ResearchIllustration({ variant }: ResearchIllustrationProps) {
             <line x1="126" y1={y} x2="252" y2={y} stroke="#4ADE80" strokeWidth="1.4" strokeDasharray="4 3" />
             <polygon points={`254,${y} 247,${y - 3.5} 247,${y + 3.5}`} fill="#4ADE80" />
             <motion.g
-              animate={prefersReduced ? undefined : { x: [-40, 42, -40] }}
+              animate={!shouldAnimate ? undefined : { x: [-40, 42, -40] }}
               transition={{ duration: 4.2, delay: idx * 0.5, repeat: Infinity, ease: 'easeInOut' }}
             >
               <circle cx="190" cy={y} r="9" fill="#031024" stroke="#4ADE80" strokeWidth="1.3" />
