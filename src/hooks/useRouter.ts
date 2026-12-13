@@ -1,46 +1,17 @@
 import { useCallback, useEffect, useState } from 'react';
+import { applyPageSeo, getPageSeo, type RoutePath } from '../lib/seo';
 
-export type RoutePath = '/' | '/about' | '/publications' | '/contact';
+export type {RoutePath} from '../lib/seo';
 
-export interface RouteMeta {
-  title: string;
-  description: string;
-}
+type AppRoutePath = RoutePath | '/404';
 
-const ROUTE_META: Record<RoutePath, RouteMeta> = {
-  '/': {
-    title:
-      'Materials Research Center | Advanced Materials & Clean Energy Research, Coimbatore',
-    description:
-      'Material Research Center (MRC), Coimbatore, focuses on advanced functional materials, solid-state ionics, battery technologies, electrochemical characterization and clean energy research.',
-  },
-  '/about': {
-    title: 'About MRC & Founder | Materials Research Center, Coimbatore',
-    description:
-      'Learn about Material Research Center (MRC), Coimbatore, founded by Prof. S. Selvasekarapandian, advancing solid-state ionics, electrochemistry, and clean energy storage.',
-  },
-  '/publications': {
-    title: 'Research Publications (409) | Materials Research Center, Coimbatore',
-    description:
-      'Explore the 409 research publications led by Prof. S. Selvasekarapandian and Material Research Center (MRC), Coimbatore across solid-state ionics and energy materials.',
-  },
-  '/contact': {
-    title: 'Contact & Laboratory Location | Materials Research Center, Coimbatore',
-    description:
-      'Connect with Material Research Center (MRC) in Ramanathapuram, Coimbatore for electrochemical characterization, research collaboration, and scholar testing slots.',
-  },
-};
-
-function normalizePath(pathname: string): RoutePath {
+function normalizePath(pathname: string): AppRoutePath {
   const cleaned = pathname.replace(/\/+$/, '') || '/';
-  if (cleaned === '/about') return '/about';
-  if (cleaned === '/publications') return '/publications';
-  if (cleaned === '/contact') return '/contact';
-  return '/';
+  return getPageSeo(cleaned).noIndex ? '/404' : (cleaned as RoutePath);
 }
 
 export function useRouter() {
-  const [path, setPath] = useState<RoutePath>(() =>
+  const [path, setPath] = useState<AppRoutePath>(() =>
     normalizePath(window.location.pathname)
   );
   const [activeHash, setActiveHash] = useState<string>(() =>
@@ -48,12 +19,7 @@ export function useRouter() {
   );
 
   useEffect(() => {
-    const meta = ROUTE_META[path];
-    document.title = meta.title;
-    const descTag = document.querySelector('meta[name="description"]');
-    if (descTag) {
-      descTag.setAttribute('content', meta.description);
-    }
+    applyPageSeo(path);
   }, [path]);
 
   useEffect(() => {

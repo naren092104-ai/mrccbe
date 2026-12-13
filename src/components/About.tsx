@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MapPin } from 'lucide-react';
 import { MRC_ASSETS, MRC_CONTACT } from '../lib/constants';
 import { MrcLogo } from './MrcLogo';
 import { Reveal } from './Reveal';
@@ -10,66 +10,96 @@ interface AboutProps {
   showLearnMore?: boolean;
 }
 
+const RESEARCH_OBJECTIVES = [
+  {
+    code: '01',
+    title: 'Fundamental Ionic Transport',
+    text: 'Elucidate ion conduction pathways, dielectric relaxation, and electrode–electrolyte interfacial kinetics in solid-state matrices.',
+  },
+  {
+    code: '02',
+    title: 'Sustainable Energy Materials',
+    text: 'Synthesize polymer, ceramic, and composite electrolytes alongside functional electrode architectures for batteries, supercapacitors, and fuel cells.',
+  },
+  {
+    code: '03',
+    title: 'Precision Characterization & Mentorship',
+    text: 'Provide reproducible impedance spectroscopy, thermal conditioning, and doctoral guidance for research scholars across universities.',
+  },
+] as const;
+
 export function About({ onNavigate, showLearnMore = true }: AboutProps) {
   return (
-    <section id="about-mrc" className="bg-[#F7FAFC] border-b border-[#D8E2EC] py-16 lg:py-24">
+    <section
+      id="about-mrc"
+      className="bg-[#F8FAFC] bg-scientific-grid border-b border-[#D8E2EC] py-16 lg:py-24 scroll-mt-[72px]"
+    >
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
-            {/* Institutional Narrative */}
-            <div className="lg:col-span-6 flex flex-col justify-between">
+            {/* Left Split: Institutional Overview & Objectives */}
+            <div className="lg:col-span-6 flex flex-col justify-between bg-white border border-[#D8E2EC] p-7 sm:p-10">
               <div>
-                <div className="flex items-center gap-4 mb-6">
+                <div className="flex items-center gap-4 pb-6 mb-6 border-b border-[#D8E2EC]">
                   <MrcLogo size="lg" />
                   <div>
-                    <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#0878C9]">
-                      About MRC
+                    <p className="text-xs font-mono tracking-[0.14em] uppercase text-[#0A66C2]">
+                      About MRC · Institutional Overview
                     </p>
-                    <p className="text-sm font-semibold text-[#073B70]">
-                      Material Research Center · Coimbatore
+                    <p className="text-sm font-semibold text-[#072A54] mt-0.5">
+                      Material Research Center (MRC)
+                    </p>
+                    <p className="text-xs text-[#475569] inline-flex items-center gap-1 mt-0.5">
+                      <MapPin className="w-3 h-3 text-[#0A66C2]" aria-hidden="true" />
+                      <span>{MRC_CONTACT.cityRegion}</span>
                     </p>
                   </div>
                 </div>
 
-                <h2 className="font-serif font-bold text-[#073B70] text-2xl sm:text-3xl lg:text-[2.15rem] leading-tight mb-6">
-                  Driving Innovation Through Advanced Materials Research
+                <h2 className="font-serif font-bold text-[#072A54] text-2xl sm:text-3xl lg:text-[2.1rem] leading-tight mb-5">
+                  Driving Innovation Through Advanced Materials Science
                 </h2>
 
-                <div className="space-y-4 text-base text-[#142233] leading-relaxed max-w-[62ch]">
+                <div className="space-y-4 text-base text-[#0F1D2E] leading-relaxed">
                   <p>
-                    Material Research Center (MRC) is an advanced research and analytical characterization facility situated in Coimbatore.
+                    Material Research Center (MRC), located in Coimbatore, Tamil Nadu, India, is an independent materials science research and electrochemical characterization center established under the academic leadership of Prof. S. Selvasekarapandian.
                   </p>
                   <p className="text-[#475569]">
-                    We bridge fundamental electrochemical science and applied engineering to deliver scalable innovations in clean energy storage, high-performance battery systems, and nanostructured composites.
+                    The center bridges fundamental solid-state physics and applied electrochemistry to investigate ion-conducting polymers, ceramic electrolytes, clean energy storage devices, and functional nanocomposites—while mentoring postgraduate and doctoral scholars.
                   </p>
+                </div>
+
+                {/* Research Objectives */}
+                <div className="mt-8 pt-6 border-t border-[#D8E2EC]">
+                  <p className="text-xs font-mono font-semibold uppercase tracking-[0.14em] text-[#072A54] mb-4">
+                    Core Research Objectives
+                  </p>
+                  <div className="space-y-4">
+                    {RESEARCH_OBJECTIVES.map((obj) => (
+                      <div key={obj.code} className="flex items-start gap-3.5">
+                        <span className="font-mono text-xs font-semibold text-[#0A66C2] bg-[#EAF6FF] border border-[#0A66C2]/20 px-2 py-0.5 shrink-0 mt-0.5">
+                          {obj.code}
+                        </span>
+                        <div>
+                          <h3 className="text-sm font-semibold text-[#072A54]">
+                            {obj.title}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mt-0.5">
+                            {obj.text}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              <dl className="mt-8 pt-6 border-t border-[#D8E2EC] grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
-                <div>
-                  <dt className="text-xs font-medium uppercase tracking-wider text-[#475569]">
-                    Location
-                  </dt>
-                  <dd className="mt-1 font-medium text-[#142233]">
-                    Ramanathapuram, {MRC_CONTACT.cityRegion}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs font-medium uppercase tracking-wider text-[#475569]">
-                    Primary Disciplines
-                  </dt>
-                  <dd className="mt-1 font-medium text-[#142233]">
-                    Solid-State Ionics, Electrochemistry &amp; Clean Energy
-                  </dd>
-                </div>
-              </dl>
-
               {showLearnMore && onNavigate && (
-                <div className="mt-8">
+                <div className="mt-8 pt-6 border-t border-[#D8E2EC]">
                   <button
                     type="button"
                     onClick={() => onNavigate('/about')}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#073B70] hover:text-[#0878C9] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#072A54] hover:text-[#0A66C2] transition-colors cursor-pointer"
                   >
                     <span>Read Full Institutional Profile</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -78,18 +108,58 @@ export function About({ onNavigate, showLearnMore = true }: AboutProps) {
               )}
             </div>
 
-            {/* Laboratory Imagery */}
-            <div className="lg:col-span-6 flex flex-col">
-              <div className="flex-1 min-h-[280px] sm:min-h-[340px] border border-[#D8E2EC] bg-white overflow-hidden">
-                <ScientificImage
-                  src={MRC_ASSETS.aboutLab}
-                  alt="Analytical materials characterization bench with solid electrolyte pellets, optical microscope, and synthesis glassware"
-                  className="w-full h-full object-cover"
-                />
+            {/* Right Split: Authentic MRC Laboratory Documentary & Research Philosophy */}
+            <div className="lg:col-span-6 flex flex-col gap-6">
+              <div className="bg-white border border-[#D8E2EC] p-3">
+                <div className="aspect-[16/9] overflow-hidden bg-[#041326] border border-[#D8E2EC]">
+                  <ScientificImage
+                    src={MRC_ASSETS.labWorkshopBanner}
+                    alt="Materials Research Center Workshop on XRD and Its Applications banner in Coimbatore"
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <p className="mt-2.5 px-1 text-xs font-serif italic text-[#475569]">
+                  Fig. 1 — Academic workshop and institutional banner at Materials Research Center, Coimbatore – 641045.
+                </p>
               </div>
-              <p className="mt-2.5 text-xs font-serif italic text-[#475569]">
-                Fig. 2 — Analytical synthesis and solid-electrolyte characterization workspace supporting academic scholars and collaborative research.
-              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="bg-white border border-[#D8E2EC] p-2.5">
+                  <div className="aspect-[4/3] overflow-hidden bg-[#F8FAFC] border border-[#D8E2EC]">
+                    <ScientificImage
+                      src={MRC_ASSETS.labStirringAndOvens}
+                      alt="Actual MRC synthesis bench with precision laboratory ovens and multiple temperature-controlled magnetic stirrers"
+                      className="w-full h-full object-cover object-[center_52%]"
+                    />
+                  </div>
+                  <p className="mt-2 text-xs text-[#475569] px-0.5">
+                    Thermal conditioning &amp; polymer synthesis bay at MRC
+                  </p>
+                </div>
+
+                <div className="bg-white border border-[#D8E2EC] p-2.5">
+                  <div className="aspect-[4/3] overflow-hidden bg-[#F8FAFC] border border-[#D8E2EC]">
+                    <ScientificImage
+                      src={MRC_ASSETS.labLibrary}
+                      alt="MRC reference library housing Solid State Ionics proceedings and experimental data charts"
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                  <p className="mt-2 text-xs text-[#475569] px-0.5">
+                    Solid-State Ionics archive &amp; scholarly library
+                  </p>
+                </div>
+              </div>
+
+              {/* Research Philosophy Box */}
+              <div className="bg-[#072A54] text-white p-7 border border-[#072A54]">
+                <p className="text-xs font-mono tracking-[0.14em] uppercase text-[#22D3EE] mb-2">
+                  Research Philosophy
+                </p>
+                <p className="font-serif text-base sm:text-lg leading-relaxed text-[#E2E8F0]">
+                  “Scientific credibility rests on reproducible synthesis, disciplined impedance characterization, and open mentorship that empowers young researchers to solve real-world clean energy challenges.”
+                </p>
+              </div>
             </div>
           </div>
         </Reveal>

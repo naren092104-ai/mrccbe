@@ -1,18 +1,27 @@
 export const MRC_ASSETS = {
-  logo: '/assets/aistudio/Logo_e8e21a96.jpeg',
-  founderPhoto: '/assets/aistudio/Fiunder_27a34925.jpeg',
-  founderCertificate: '/assets/aistudio/Certificate_05927ecd.png',
-  heroLab: '/src/assets/images/hero_materials_lab_1797162400091.jpg',
-  aboutLab: '/src/assets/images/about_characterization_lab_1797162399157.jpg',
-  researchBattery: '/src/assets/images/research_battery_electrolytes_1797162399101.jpg',
-  facilityEis: '/src/assets/images/facility_eis_instrumentation_1797162401065.jpg',
-  facilityThermal: '/src/assets/images/facility_thermal_synthesis_1797162402629.jpg',
-  sustainabilityEnergy: '/src/assets/images/sustainability_clean_energy_1797162401751.jpg',
+  logo: '/assets/webp/mrc-logo.webp',
+  logoFallback: '/assets/aistudio/Logo_e8e21a96.jpeg',
+    founderPhoto: '/assets/aistudio/Fiunder_27a34925.jpeg',
+  founderAbdulKalam: '/assets/webp/founder-abdul-kalam.webp',
+  founderCertificate: '/assets/webp/founder-certificate-2026.webp',
+  sustainabilityEnergy: '/assets/webp/sustainability-clean-energy.webp',
+  labReagents: '/assets/webp/lab-1.webp',
+  labStirringAndOvens: '/assets/webp/lab-2.webp',
+  labOvensDetail: '/assets/webp/lab-3.webp',
+  labFuelCellBench: '/assets/webp/lab-4.webp',
+  labLibrary: '/assets/webp/lab-5.webp',
+  labPowerLoad: '/assets/webp/lab-6.webp',
+  labImpedanceWorkstation: '/assets/webp/lab-7.webp',
+  labPelletPress: '/assets/webp/lab-8.webp',
+  labPublicationsBoard: '/assets/webp/lab-9.webp',
+  labWorkshopBanner: '/assets/webp/lab-10.webp',
+  labAwardsShowcase: '/assets/webp/lab-11.webp',
 } as const;
 
 export const MRC_CONTACT = {
   organizationName: 'MATERIALS RESEARCH CENTER',
   shortName: 'MRC',
+  domain: 'mrccbe.in',
   tagline: 'Research | Innovation | Clean Energy | Sustainable Tomorrow',
   cityRegion: 'Coimbatore, Tamil Nadu, India',
   addressLines: [
@@ -30,7 +39,7 @@ export const MRC_CONTACT = {
   whatsappNumber: '919786854955',
   whatsappDefaultMessage:
     'Hello MRC Team, I would like to know more about your research facilities and services.',
-  mapsDirectUrl: 'https://www.google.com/maps?q=10.9953397,76.9987138&z=17',
+  mapsDirectUrl: 'https://www.google.com/maps?q=10.9953397,76.9987138',
   mapsEmbedUrl:
     'https://maps.google.com/maps?q=10.9953397,76.9987138&z=17&output=embed',
   coordinates: {

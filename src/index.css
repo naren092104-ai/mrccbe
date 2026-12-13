@@ -1,18 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  --color-mrc-navy: #073B70;
-  --color-mrc-deep: #064A89;
+  --color-mrc-abyss: #041326;
+  --color-mrc-navy: #072A54;
+  --color-mrc-deep: #073B70;
+  --color-mrc-electric: #0A66C2;
   --color-mrc-royal: #0878C9;
+  --color-mrc-cyan: #22D3EE;
   --color-mrc-sky: #EAF6FF;
-  --color-mrc-green: #239447;
-  --color-mrc-ink: #142233;
+  --color-mrc-silver: #CBD5E1;
+  --color-mrc-green: #1E8E43;
+  --color-mrc-ink: #0F1D2E;
   --color-mrc-slate: #475569;
   --color-mrc-border: #D8E2EC;
-  --color-mrc-surface: #F7FAFC;
+  --color-mrc-surface: #F8FAFC;
 
-  --font-serif: "Merriweather", Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-sans: "IBM Plex Sans", "Source Sans 3", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -30,7 +34,7 @@
     }
   }
 
-  h1, h2, h3 {
+  h1, h2, h3, h4 {
     text-wrap: balance;
   }
 
@@ -46,4 +50,19 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural coordinate grid for editorial bands */
+.bg-scientific-grid {
+  background-image:
+    linear-gradient(to right, rgba(203, 213, 225, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(203, 213, 225, 0.22) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-scientific-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
 }

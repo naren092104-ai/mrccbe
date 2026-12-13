@@ -1,13 +1,34 @@
-import { useEffect } from 'react';
-import { MotionConfig } from 'motion/react';
+import { Suspense, lazy, useEffect } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
+import { ScientificCursor } from './components/ScientificCursor';
 import { Home } from './pages/Home';
-import { AboutPage } from './pages/AboutPage';
-import { PublicationsPage } from './pages/PublicationsPage';
-import { ContactPage } from './pages/ContactPage';
 import { useRouter } from './hooks/useRouter';
+import { Breadcrumbs } from './components/Breadcrumbs';
+
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const PublicationsPage = lazy(() =>
+  import('./pages/PublicationsPage').then((m) => ({ default: m.PublicationsPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const ResearchLandingPage = lazy(() =>
+  import('./pages/ResearchPages').then((m) => ({ default: m.ResearchLandingPage }))
+);
+const ResearchDetailPage = lazy(() =>
+  import('./pages/ResearchPages').then((m) => ({ default: m.ResearchDetailPage }))
+);
+const FounderPage = lazy(() =>
+  import('./pages/ResearchPages').then((m) => ({ default: m.FounderPage }))
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+);
 
 const HOME_SCROLL_SECTIONS = ['research-areas', 'facilities', 'founder'] as const;
 
@@ -45,10 +66,12 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-white text-[#142233]">
+      <div className="min-h-screen flex flex-col bg-white text-[#0F1D2E]">
+        <ScientificCursor />
+
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#073B70] focus:text-white focus:text-sm"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#072A54] focus:text-white focus:text-sm"
         >
           Skip to main content
         </a>
@@ -59,11 +82,43 @@ export default function App() {
           onNavigate={navigate}
         />
 
+        <Breadcrumbs pathname={path} onNavigate={navigate} />
+
         <main id="main-content" className="flex-1">
-          {path === '/' && <Home onNavigate={navigate} />}
-          {path === '/about' && <AboutPage onNavigate={navigate} />}
-          {path === '/publications' && <PublicationsPage onNavigate={navigate} />}
-          {path === '/contact' && <ContactPage onNavigate={navigate} />}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={path}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <Suspense
+                fallback={
+                  <div className="min-h-[40vh] flex items-center justify-center text-xs font-mono uppercase tracking-[0.16em] text-[#475569]">
+                    Loading Materials Research Center...
+                  </div>
+                }
+              >
+                {path === '/' && <Home onNavigate={navigate} />}
+                {path === '/about' && <AboutPage onNavigate={navigate} />}
+                {path === '/research' && (
+                  <ResearchLandingPage path={path} onNavigate={navigate} />
+                )}
+                {path === '/founder' && (
+                  <FounderPage path={path} onNavigate={navigate} />
+                )}
+                {path === '/publications' && (
+                  <PublicationsPage onNavigate={navigate} />
+                )}
+                {path === '/contact' && <ContactPage onNavigate={navigate} />}
+                {path.startsWith('/research/') && (
+                  <ResearchDetailPage path={path} onNavigate={navigate} />
+                )}
+                {path === '/404' && <NotFoundPage />}
+              </Suspense>
+            </motion.div>
+          </AnimatePresence>
         </main>
 
         <Footer onNavigate={navigate} />

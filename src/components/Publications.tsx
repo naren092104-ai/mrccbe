@@ -16,7 +16,11 @@ import {
   parsePublicationsJson,
   type PublicationRecord,
 } from '../data/publications';
+import { FOUNDER_PROFILE } from '../data/researchAreas';
+import { MRC_ASSETS } from '../lib/constants';
+import { AnimatedCounter } from './MotionPrimitives';
 import { Reveal } from './Reveal';
+import { ScientificImage } from './ScientificImage';
 
 interface PublicationsProps {
   compact?: boolean;
@@ -150,34 +154,74 @@ export function Publications({ compact = false, onViewAll }: PublicationsProps) 
     >
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
-          {/* Editorial Header */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-8 border-b border-[#D8E2EC]">
-            <div className="lg:col-span-8">
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#0878C9] mb-2">
-                Academic Bibliography &amp; Registry
-              </p>
-              <h2 className="font-serif font-bold text-[#073B70] text-2xl sm:text-3xl lg:text-[2.25rem] leading-tight">
-                Research Publications
-              </h2>
-              <p className="mt-3 text-base text-[#475569] leading-relaxed max-w-[62ch]">
-                Structured institutional repository cataloging peer-reviewed journal articles led by Prof. S. Selvasekarapandian and collaborators at Material Research Center (MRC).
-              </p>
+          {/* Editorial Journal Monograph Banner */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#D8E2EC] mb-10 overflow-hidden">
+            {/* Left Prominent 409 Publication Index Plate */}
+            <div className="lg:col-span-5 bg-[#041326] text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-scientific-grid-dark opacity-70 pointer-events-none"
+              />
+              <div className="relative">
+                <p className="text-[11px] font-mono tracking-[0.2em] uppercase text-[#22D3EE] mb-4">
+                  Institutional Bibliography · MRC Coimbatore
+                </p>
+                <p className="font-mono text-6xl sm:text-7xl font-bold tracking-tight text-white leading-none">
+                  <AnimatedCounter target={TOTAL_PUBLICATIONS_COUNT} />
+                </p>
+                <p className="mt-3 font-mono text-xs sm:text-sm tracking-[0.18em] uppercase text-[#93C5FD] font-semibold">
+                  {TOTAL_PUBLICATIONS_COUNT} RESEARCH PUBLICATIONS
+                </p>
+              </div>
+
+              <div className="relative mt-8 pt-5 border-t border-white/15 text-xs text-[#CBD5E1] leading-relaxed">
+                Peer-reviewed scientific contributions authored by Prof. S. Selvasekarapandian and research scholars in solid-state ionics, functional polymers, and energy storage physics.
+              </div>
             </div>
 
-            <div className="lg:col-span-4 lg:text-right">
-              <div className="inline-block text-left lg:text-right bg-[#EAF6FF] border border-[#0878C9]/25 px-6 py-4 w-full sm:w-auto">
-                <p className="font-mono tabular-nums text-3xl sm:text-4xl font-bold text-[#073B70]">
-                  {TOTAL_PUBLICATIONS_COUNT}
+            {/* Right Journal-Inspired Editorial Overview + Physical Lab Archive Photo */}
+            <div className="lg:col-span-7 bg-[#F8FAFC] p-8 sm:p-10 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+              <div className="sm:col-span-7 space-y-4">
+                <p className="text-xs font-mono tracking-[0.16em] uppercase text-[#0A66C2]">
+                  Academic Research Registry
                 </p>
-                <p className="text-sm font-semibold text-[#064A89]">
-                  {TOTAL_PUBLICATIONS_COUNT} Research Publications
+                <h2 className="font-serif font-bold text-[#072A54] text-2xl sm:text-3xl leading-tight">
+                  Peer-Reviewed Scientific Output
+                </h2>
+                <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+                  Material Research Center maintains an institutional publication registry cataloging verified bibliography entries across our core research domains.
                 </p>
+                <div className="pt-2 flex flex-wrap gap-1.5">
+                  {FOUNDER_PROFILE.fieldsOfResearch.map((domain) => (
+                    <span
+                      key={domain}
+                      className="px-2.5 py-1 text-[11px] bg-white border border-[#D8E2EC] text-[#072A54]"
+                    >
+                      {domain}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="sm:col-span-5">
+                <div className="border border-[#D8E2EC] bg-white p-2">
+                  <div className="aspect-[3/4] overflow-hidden bg-[#041326]">
+                    <ScientificImage
+                      src={MRC_ASSETS.labPublicationsBoard}
+                      alt="Physical Recent Publications display board inside Material Research Center, Coimbatore"
+                      className="w-full h-full object-cover object-[center_45%]"
+                    />
+                  </div>
+                  <p className="mt-2 px-1 text-[11px] font-serif italic text-[#475569]">
+                    Recent Publications showcase board at MRC, Coimbatore.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
 
           {/* Search, Filter & Import Database Toolbar */}
-          <div className="py-6 border-b border-[#D8E2EC] space-y-4">
+          <div className="py-5 px-5 bg-[#F8FAFC] border border-[#D8E2EC] space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
               {/* Search */}
               <div className="md:col-span-5 relative">
@@ -196,8 +240,8 @@ export function Publications({ compact = false, onViewAll }: PublicationsProps) 
                     setSearchQuery(e.target.value);
                     setCurrentPage(1);
                   }}
-                  placeholder="Search title, authors, journal, or DOI..."
-                  className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-[#D8E2EC] text-[#142233] placeholder:text-[#64748B] focus:border-[#0878C9]"
+                  placeholder="Search verified records by title, author, journal, or DOI..."
+                  className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-[#D8E2EC] text-[#0F1D2E] placeholder:text-[#64748B] focus:border-[#0A66C2]"
                 />
               </div>
 
@@ -213,7 +257,7 @@ export function Publications({ compact = false, onViewAll }: PublicationsProps) 
                     setSelectedYear(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full px-3 py-2.5 text-sm bg-white border border-[#D8E2EC] text-[#142233] focus:border-[#0878C9]"
+                  className="w-full px-3 py-2.5 text-sm bg-white border border-[#D8E2EC] text-[#0F1D2E] focus:border-[#0A66C2]"
                 >
                   <option value="all">All Years</option>
                   {availableYears.map((yr) => (
@@ -236,7 +280,7 @@ export function Publications({ compact = false, onViewAll }: PublicationsProps) 
                     setSelectedJournal(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full px-3 py-2.5 text-sm bg-white border border-[#D8E2EC] text-[#142233] focus:border-[#0878C9]"
+                  className="w-full px-3 py-2.5 text-sm bg-white border border-[#D8E2EC] text-[#0F1D2E] focus:border-[#0A66C2]"
                 >
                   <option value="all">All Journals</option>
                   {availableJournals.map((j) => (
@@ -254,7 +298,7 @@ export function Publications({ compact = false, onViewAll }: PublicationsProps) 
                   onClick={() =>
                     setSortOrder((prev) => (prev === 'desc' ? 'asc' : 'desc'))
                   }
-                  className="w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 text-sm font-medium text-[#073B70] bg-[#F7FAFC] border border-[#D8E2EC] hover:bg-[#EAF6FF] transition-colors whitespace-nowrap cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 text-sm font-medium text-[#072A54] bg-white border border-[#D8E2EC] hover:bg-[#EAF6FF] transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <ArrowDownUp className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{sortOrder === 'desc' ? 'Newest First' : 'Oldest First'}</span>
@@ -265,7 +309,7 @@ export function Publications({ compact = false, onViewAll }: PublicationsProps) 
             {!compact && (
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs text-[#475569]">
                 <p>
-                  Schema ready for CSV / JSON batch import (Title, Authors, Journal, Year, Volume, Issue, Pages, DOI, URL).
+                  Registry supports verified CSV / JSON bibliography import (Title, Authors, Journal, Year, Volume, Issue, Pages, DOI, URL).
                 </p>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -280,7 +324,7 @@ export function Publications({ compact = false, onViewAll }: PublicationsProps) 
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 font-medium text-[#073B70] bg-white border border-[#D8E2EC] hover:bg-[#EAF6FF] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 font-medium text-[#072A54] bg-white border border-[#D8E2EC] hover:bg-[#EAF6FF] transition-colors cursor-pointer"
                   >
                     <Upload className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Import CSV / JSON</span>
@@ -288,7 +332,7 @@ export function Publications({ compact = false, onViewAll }: PublicationsProps) 
                   <button
                     type="button"
                     onClick={handleDownloadTemplate}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 font-medium text-[#475569] bg-white border border-[#D8E2EC] hover:text-[#073B70] hover:bg-[#F7FAFC] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 font-medium text-[#475569] bg-white border border-[#D8E2EC] hover:text-[#072A54] hover:bg-[#F8FAFC] transition-colors cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>CSV Template</span>
@@ -302,7 +346,7 @@ export function Publications({ compact = false, onViewAll }: PublicationsProps) 
                 role="status"
                 className={`p-3.5 text-sm flex items-center justify-between gap-3 border ${
                   importFeedback.type === 'success'
-                    ? 'bg-[#ECFDF3] border-[#239447]/30 text-[#14532D]'
+                    ? 'bg-[#ECFDF3] border-[#1E8E43]/30 text-[#14532D]'
                     : 'bg-[#FEF2F2] border-[#DC2626]/30 text-[#991B1B]'
                 }`}
               >
@@ -319,46 +363,47 @@ export function Publications({ compact = false, onViewAll }: PublicationsProps) 
             )}
           </div>
 
-          {/* Publication Records List or Authentic Empty Updating Notice */}
+          {/* Authentic Registry Status When Detailed Citations Are Not Yet Imported */}
           {records.length === 0 ? (
-            <div className="my-8 border border-[#D8E2EC] bg-[#F7FAFC] p-8 sm:p-12 text-center">
-              <div className="w-12 h-12 mx-auto mb-4 flex items-center justify-center bg-[#EAF6FF] text-[#073B70] border border-[#0878C9]/20">
-                <BookOpen className="w-6 h-6 stroke-[1.6]" aria-hidden="true" />
-              </div>
-
-              <p className="font-mono tabular-nums text-2xl sm:text-3xl font-bold text-[#073B70]">
-                {TOTAL_PUBLICATIONS_COUNT} Research Publications
-              </p>
-
-              <p className="mt-2 font-serif text-lg text-[#142233]">
-                Detailed publication records are being updated.
-              </p>
-
-              <p className="mt-3 text-sm text-[#475569] max-w-xl mx-auto leading-relaxed">
-                Individual paper citations—including authors, journal titles, volume, issue, page numbers, and verified DOI links—are currently being compiled from institutional archives for publication in this searchable database.
-              </p>
-
-              {compact && onViewAll && (
-                <div className="mt-6">
-                  <button
-                    type="button"
-                    onClick={onViewAll}
-                    className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-white bg-[#073B70] hover:bg-[#064A89] transition-colors cursor-pointer"
-                  >
-                    Open Publications Database
-                  </button>
+            <div className="mt-6 border border-[#D8E2EC] bg-white p-8 sm:p-12">
+              <div className="max-w-2xl mx-auto text-center">
+                <div className="w-12 h-12 mx-auto mb-4 flex items-center justify-center bg-[#EAF6FF] text-[#072A54] border border-[#0A66C2]/25">
+                  <BookOpen className="w-6 h-6 stroke-[1.6]" aria-hidden="true" />
                 </div>
-              )}
+
+                <p className="font-mono text-xs tracking-[0.18em] uppercase text-[#0A66C2]">
+                  Verified Publication Registry
+                </p>
+                <p className="mt-2 font-serif font-bold text-2xl sm:text-3xl text-[#072A54]">
+                  {TOTAL_PUBLICATIONS_COUNT} Research Publications
+                </p>
+
+                <p className="mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
+                  Individual bibliographic records—including verified article titles, co-authors, journal metadata, and DOI links—are compiled strictly from authenticated institutional archives without unverified entries.
+                </p>
+
+                {compact && onViewAll && (
+                  <div className="mt-7">
+                    <button
+                      type="button"
+                      onClick={onViewAll}
+                      className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-white bg-[#072A54] hover:bg-[#0A66C2] transition-colors cursor-pointer"
+                    >
+                      Open Publications Page
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           ) : filteredRecords.length === 0 ? (
-            <div className="my-8 border border-[#D8E2EC] bg-[#F7FAFC] p-8 text-center">
-              <p className="font-serif text-lg text-[#073B70]">
+            <div className="mt-6 border border-[#D8E2EC] bg-[#F8FAFC] p-8 text-center">
+              <p className="font-serif text-lg text-[#072A54]">
                 No publications match your current filter criteria.
               </p>
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mt-4 px-4 py-2 text-sm font-medium text-[#073B70] bg-white border border-[#D8E2EC] hover:bg-[#EAF6FF] transition-colors cursor-pointer"
+                className="mt-4 px-4 py-2 text-sm font-medium text-[#072A54] bg-white border border-[#D8E2EC] hover:bg-[#EAF6FF] transition-colors cursor-pointer"
               >
                 Reset Search &amp; Filters
               </button>
@@ -375,7 +420,7 @@ export function Publications({ compact = false, onViewAll }: PublicationsProps) 
                   <button
                     type="button"
                     onClick={resetFilters}
-                    className="text-[#0878C9] hover:text-[#073B70] font-medium cursor-pointer"
+                    className="text-[#0A66C2] hover:text-[#072A54] font-medium cursor-pointer"
                   >
                     Clear Filters
                   </button>
@@ -386,16 +431,16 @@ export function Publications({ compact = false, onViewAll }: PublicationsProps) 
                 {pageRecords.map((pub) => (
                   <article
                     key={pub.id}
-                    className="p-5 sm:p-6 bg-white hover:bg-[#F7FAFC]/70 transition-colors"
+                    className="p-5 sm:p-6 bg-white hover:bg-[#F8FAFC] transition-colors"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                       <div className="space-y-1.5">
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#475569]">
-                          <span className="font-mono font-medium text-[#073B70] tabular-nums">
+                          <span className="font-mono font-medium text-[#072A54] tabular-nums">
                             {pub.year}
                           </span>
                           <span aria-hidden="true">·</span>
-                          <span className="font-medium text-[#064A89]">
+                          <span className="font-medium text-[#0A66C2]">
                             {pub.journal}
                           </span>
                           {pub.volume && (
@@ -415,7 +460,7 @@ export function Publications({ compact = false, onViewAll }: PublicationsProps) 
                           )}
                         </div>
 
-                        <h3 className="font-serif font-bold text-base sm:text-lg text-[#073B70] leading-snug">
+                        <h3 className="font-serif font-bold text-base sm:text-lg text-[#072A54] leading-snug">
                           {pub.title}
                         </h3>
 
@@ -433,7 +478,7 @@ export function Publications({ compact = false, onViewAll }: PublicationsProps) 
                           href={pub.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#073B70] border border-[#D8E2EC] hover:bg-[#EAF6FF] whitespace-nowrap shrink-0 self-start"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#072A54] border border-[#D8E2EC] hover:bg-[#EAF6FF] whitespace-nowrap shrink-0 self-start"
                         >
                           <span>View Paper</span>
                           <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -444,14 +489,13 @@ export function Publications({ compact = false, onViewAll }: PublicationsProps) 
                 ))}
               </div>
 
-              {/* Pagination Controls */}
               {totalPages > 1 && (
                 <div className="mt-6 flex items-center justify-between gap-4">
                   <button
                     type="button"
                     disabled={safePage <= 1}
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                    className="px-4 py-2 text-sm font-medium border border-[#D8E2EC] text-[#073B70] disabled:opacity-40 hover:bg-[#EAF6FF] transition-colors cursor-pointer disabled:cursor-not-allowed"
+                    className="px-4 py-2 text-sm font-medium border border-[#D8E2EC] text-[#072A54] disabled:opacity-40 hover:bg-[#EAF6FF] transition-colors cursor-pointer disabled:cursor-not-allowed"
                   >
                     Previous
                   </button>
@@ -462,7 +506,7 @@ export function Publications({ compact = false, onViewAll }: PublicationsProps) 
                     type="button"
                     disabled={safePage >= totalPages}
                     onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                    className="px-4 py-2 text-sm font-medium border border-[#D8E2EC] text-[#073B70] disabled:opacity-40 hover:bg-[#EAF6FF] transition-colors cursor-pointer disabled:cursor-not-allowed"
+                    className="px-4 py-2 text-sm font-medium border border-[#D8E2EC] text-[#072A54] disabled:opacity-40 hover:bg-[#EAF6FF] transition-colors cursor-pointer disabled:cursor-not-allowed"
                   >
                     Next
                   </button>

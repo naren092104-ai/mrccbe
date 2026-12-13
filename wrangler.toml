@@ -1,0 +1,3 @@
+name = "materials-research-center"
+compatibility_date = "2026-12-13"
+pages_build_output_dir = "./dist"

@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { COLLABORATION_SERVICES } from '../data/researchAreas';
+import { MagneticButton } from './MotionPrimitives';
 import { Reveal } from './Reveal';
 import type { RoutePath } from '../hooks/useRouter';
 
@@ -7,33 +8,52 @@ interface ServicesProps {
   onNavigate?: (path: RoutePath, sectionId?: string) => void;
 }
 
+export const INQUIRY_SUBJECT_EVENT = 'mrc:set-inquiry-subject';
+
 export function Services({ onNavigate }: ServicesProps) {
+  const handleEnquire = (subjectPreset: string) => {
+    try {
+      sessionStorage.setItem('mrc_preset_subject', subjectPreset);
+    } catch {
+      // Ignore storage access restrictions
+    }
+    window.dispatchEvent(
+      new CustomEvent(INQUIRY_SUBJECT_EVENT, { detail: subjectPreset })
+    );
+    if (onNavigate) {
+      onNavigate('/contact');
+    } else {
+      const el = document.getElementById('contact');
+      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   return (
     <section
       id="services"
-      className="bg-white border-b border-[#D8E2EC] py-16 lg:py-24"
+      className="bg-[#F8FAFC] bg-scientific-grid border-b border-[#D8E2EC] py-16 lg:py-24 scroll-mt-[72px]"
     >
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#0878C9] mb-2">
-                Research &amp; Collaboration Services
+              <p className="text-xs font-mono tracking-[0.16em] uppercase text-[#0A66C2] mb-2">
+                Research Collaboration &amp; Testing
               </p>
-              <h2 className="font-serif font-bold text-[#073B70] text-2xl sm:text-3xl lg:text-[2.15rem] leading-tight">
-                Collaborate. Research. Innovate.
+              <h2 className="font-serif font-bold text-[#072A54] text-2xl sm:text-3xl lg:text-[2.25rem] leading-tight">
+                Academic Partnerships, Lab Testing &amp; Scholar Support
               </h2>
             </div>
 
             {onNavigate && (
-              <button
+              <MagneticButton
                 type="button"
-                onClick={() => onNavigate('/contact')}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-medium text-white bg-[#073B70] hover:bg-[#064A89] transition-colors whitespace-nowrap self-start lg:self-auto cursor-pointer"
+                onClick={() => handleEnquire('Research Collaboration Enquiry')}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-medium text-white bg-[#072A54] hover:bg-[#0A66C2] transition-colors whitespace-nowrap self-start lg:self-auto cursor-pointer"
               >
-                <span>Contact for Research Collaboration</span>
+                <span>Initiate Collaboration</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </button>
+              </MagneticButton>
             )}
           </div>
 
@@ -41,17 +61,38 @@ export function Services({ onNavigate }: ServicesProps) {
             {COLLABORATION_SERVICES.map((service) => (
               <article
                 key={service.number}
-                className="p-7 sm:p-8 border-r border-b border-[#D8E2EC] bg-white hover:bg-[#F7FAFC] transition-colors"
+                className="group p-7 sm:p-8 border-r border-b border-[#D8E2EC] bg-white hover:bg-[#EAF6FF]/35 transition-colors flex flex-col justify-between"
               >
-                <p className="font-mono text-xs font-medium text-[#0878C9] tabular-nums mb-3">
-                  {service.number}.
-                </p>
-                <h3 className="font-serif font-bold text-lg text-[#073B70] mb-2.5">
-                  {service.title}
-                </h3>
-                <p className="text-sm text-[#475569] leading-relaxed">
-                  {service.description}
-                </p>
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="font-mono text-xs font-semibold text-[#0A66C2] tabular-nums">
+                      {service.number}.
+                    </span>
+                    <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#475569] px-2 py-0.5 bg-[#F8FAFC] border border-[#D8E2EC]">
+                      {service.category}
+                    </span>
+                  </div>
+                  <h3 className="font-serif font-bold text-lg text-[#072A54] mb-2.5 group-hover:text-[#0A66C2] transition-colors">
+                    {service.title}
+                  </h3>
+                  <p className="text-sm text-[#475569] leading-relaxed">
+                    {service.description}
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-[#EAF0F6]">
+                  <button
+                    type="button"
+                    onClick={() => handleEnquire(service.subjectPreset)}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#072A54] group-hover:text-[#0A66C2] transition-colors cursor-pointer"
+                  >
+                    <span>Send Enquiry</span>
+                    <ArrowRight
+                      className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </button>
+                </div>
               </article>
             ))}
           </div>
