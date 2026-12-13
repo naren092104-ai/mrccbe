@@ -1,7 +1,7 @@
 export const MRC_ASSETS = {
-  logo: '/assets/webp/mrc-logo.jpeg',
+  logo: '/assets/webp/mrc-logo.webp',
   logoFallback: '/assets/aistudio/Logo_e8e21a96.jpeg',
-  founderPhoto: '/assets/webp/founder-portrait-navy.webp',
+  founderPhoto: '/assets/webp/founder-portrait-ivory.webp',
   founderPhotoOriginal: '/assets/webp/founder-portrait.webp',
   founderAbdulKalam: '/assets/webp/founder-abdul-kalam.webp',
   founderAwardCert2014: '/assets/webp/founder-award-cert-2014.webp',
@@ -23,9 +23,11 @@ export const MRC_ASSETS = {
 } as const;
 
 export const MRC_CONTACT = {
-  organizationName: 'MATERIALS RESEARCH CENTER',
+  organizationName: 'MRC – Materials Research Center',
+  fullTitle: 'Materials Research Center',
+  trustName: 'Subramanian Thangathai Educational Trust',
   shortName: 'MRC',
-  domain: 'www.mrccbe.in',
+  domain: 'https://www.mrccbe.in/',
   tagline: 'Research | Innovation | Clean Energy | Sustainable Tomorrow',
   cityRegion: 'Coimbatore, Tamil Nadu, India',
   addressLines: [

@@ -1,11 +1,12 @@
 import { Founder } from '../components/Founder';
+import { InstitutionalStats } from '../components/InstitutionalStats';
+import { AcademicActivities } from '../components/AcademicActivities';
+import { ResearchAreas } from '../components/ResearchAreas';
 import { About } from '../components/About';
 import { MissionVision } from '../components/MissionVision';
-import { ResearchAreas } from '../components/ResearchAreas';
 import { Facilities } from '../components/Facilities';
 import { Services } from '../components/Services';
 import { Publications } from '../components/Publications';
-import { AcademicActivities } from '../components/AcademicActivities';
 import { Sustainability } from '../components/Sustainability';
 import { Contact } from '../components/Contact';
 import type { RoutePath } from '../hooks/useRouter';
@@ -17,34 +18,37 @@ interface HomeProps {
 export function Home({ onNavigate }: HomeProps) {
   return (
     <>
-      {/* SECTION 1 – FOUNDER INTRODUCTION (FIRST SECTION) */}
+      {/* 1. FOUNDER – FIRST AND MOST PROMINENT */}
       <Founder asHero onNavigate={onNavigate} />
 
-      {/* SECTION 2 – ABOUT MATERIALS RESEARCH CENTER */}
+      {/* 2. FOUNDER'S ACADEMIC PROFILE AND ACHIEVEMENTS */}
+      <InstitutionalStats />
+
+      {/* 3. ACADEMIC ACTIVITIES AND EVENTS */}
+      <AcademicActivities compact onNavigate={onNavigate} />
+
+      {/* 4. RESEARCH CONTRIBUTIONS & EXPERTISE */}
+      <ResearchAreas onNavigate={onNavigate} />
+
+      {/* 5. ABOUT MRC + MISSION & VISION */}
       <About onNavigate={onNavigate} showLearnMore />
       <MissionVision />
 
-      {/* SECTION 3 – RESEARCH EXPERTISE */}
-      <ResearchAreas onNavigate={onNavigate} />
-
-      {/* SECTION 4 – RESEARCH FACILITIES */}
-      <Facilities />
-
-      {/* SECTION 5 – RESEARCH SERVICES */}
+      {/* 6. RESEARCH FACILITIES AND SERVICES */}
+      <Facilities compact onNavigate={onNavigate} />
       <Services onNavigate={onNavigate} />
 
-      {/* SECTION 6 – RESEARCH PUBLICATIONS */}
+      {/* 7. PUBLICATIONS */}
       <Publications
         compact
         onViewAll={() => onNavigate('/publications')}
         onRequestReprints={() => onNavigate('/contact')}
       />
 
-      {/* SECTION 7 – ACADEMIC ACTIVITIES AND WORKSHOPS */}
-      <AcademicActivities />
+      {/* CLEAN ENERGY SUSTAINABILITY CONTEXT */}
       <Sustainability />
 
-      {/* SECTION 8 – CONTACT AND LOCATION */}
+      {/* 8. CONTACT */}
       <Contact />
     </>
   );

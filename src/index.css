@@ -1,18 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-mrc-primary: #092D50;
-  --color-mrc-deep: #061D35;
-  --color-mrc-blue: #1477B8;
-  --color-mrc-cyan: #00A6C7;
-  --color-mrc-bg: #FFFFFF;
-  --color-mrc-light: #F4F7FA;
-  --color-mrc-ink: #0D1B2A;
-  --color-mrc-muted: #4A5B6E;
-  --color-mrc-border: #DDE5EE;
+  --color-mrc-ivory: #F8F7F2;
+  --color-mrc-white: #FFFFFF;
+  --color-mrc-charcoal: #252525;
+  --color-mrc-grey: #77746D;
+  --color-mrc-gold: #A88954;
+  --color-mrc-sage: #84917D;
+  --color-mrc-border: #E8E5DD;
 
-  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-sans: "Inter", "Source Sans 3", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Playfair Display", "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -20,8 +19,8 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    color: var(--color-mrc-ink);
-    background-color: #ffffff;
+    color: #252525;
+    background-color: #F8F7F2;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -36,12 +35,12 @@
 
   body {
     overflow-x: hidden;
-    background-color: #ffffff;
-    color: #0D1B2A;
+    background-color: #F8F7F2;
+    color: #252525;
   }
 
   *:focus-visible {
-    outline: 2px solid #1477B8;
+    outline: 2px solid #A88954;
     outline-offset: 2px;
   }
 }
@@ -50,17 +49,35 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle architectural graph paper texture for academic sections */
-.bg-editorial-grid {
-  background-image:
-    linear-gradient(to right, rgba(9, 45, 80, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(9, 45, 80, 0.04) 1px, transparent 1px);
-  background-size: 64px 64px;
+@keyframes awards-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
-.bg-editorial-grid-dark {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 64px 64px;
+.awards-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: awards-marquee 42s linear infinite;
+}
+
+.awards-marquee-viewport:hover .awards-marquee-track,
+.awards-marquee-viewport:focus-within .awards-marquee-track,
+.awards-marquee-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .awards-marquee-track {
+    animation: none;
+    transform: none;
+  }
+
+  .awards-marquee-viewport {
+    overflow-x: auto;
+  }
 }

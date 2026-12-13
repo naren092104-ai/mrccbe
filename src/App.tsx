@@ -1,42 +1,27 @@
-import { Suspense, lazy, useEffect } from 'react';
+import { useEffect } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { Home } from './pages/Home';
+import { AboutPage } from './pages/AboutPage';
+import { PublicationsPage } from './pages/PublicationsPage';
+import { ContactPage } from './pages/ContactPage';
+import { FacilitiesPage } from './pages/FacilitiesPage';
+import { ActivitiesPage } from './pages/ActivitiesPage';
+import { ResearchLandingPage, ResearchDetailPage, FounderPage } from './pages/ResearchPages';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { useRouter } from './hooks/useRouter';
 import { Breadcrumbs } from './components/Breadcrumbs';
 
-const AboutPage = lazy(() =>
-  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
-);
-const PublicationsPage = lazy(() =>
-  import('./pages/PublicationsPage').then((m) => ({ default: m.PublicationsPage }))
-);
-const ContactPage = lazy(() =>
-  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
-);
-const ResearchLandingPage = lazy(() =>
-  import('./pages/ResearchPages').then((m) => ({ default: m.ResearchLandingPage }))
-);
-const ResearchDetailPage = lazy(() =>
-  import('./pages/ResearchPages').then((m) => ({ default: m.ResearchDetailPage }))
-);
-const FounderPage = lazy(() =>
-  import('./pages/ResearchPages').then((m) => ({ default: m.FounderPage }))
-);
-const NotFoundPage = lazy(() =>
-  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
-);
-
 const HOME_SCROLL_SECTIONS = [
   'founder',
-  'about-mrc',
-  'research-areas',
-  'facilities',
-  'services',
-  'publications',
+  'academic-achievements',
   'activities',
+  'research-areas',
+  'about-mrc',
+  'facilities',
+  'publications',
   'contact',
 ] as const;
 
@@ -48,7 +33,7 @@ export default function App() {
 
     const handleScroll = () => {
       if (window.scrollY < 160) {
-        setActiveHash('founder');
+        setActiveHash('');
         return;
       }
 
@@ -73,10 +58,10 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-white text-[#0D1B2A]">
+      <div className="min-h-screen flex flex-col bg-[#F8F7F2] text-[#252525]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#092D50] focus:text-white focus:text-sm"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#252525] focus:text-[#F8F7F2] focus:text-sm"
         >
           Skip to main content
         </a>
@@ -93,35 +78,33 @@ export default function App() {
           <AnimatePresence mode="wait">
             <motion.div
               key={path}
-              initial={{ opacity: 0, y: 6 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             >
-              <Suspense
-                fallback={
-                  <div className="min-h-[40vh] flex items-center justify-center text-xs font-mono uppercase tracking-[0.16em] text-[#4A5B6E]">
-                    Loading Materials Research Center...
-                  </div>
-                }
-              >
-                {path === '/' && <Home onNavigate={navigate} />}
-                {path === '/about' && <AboutPage onNavigate={navigate} />}
-                {path === '/research' && (
-                  <ResearchLandingPage path={path} onNavigate={navigate} />
-                )}
-                {path === '/founder' && (
-                  <FounderPage path={path} onNavigate={navigate} />
-                )}
-                {path === '/publications' && (
-                  <PublicationsPage onNavigate={navigate} />
-                )}
-                {path === '/contact' && <ContactPage onNavigate={navigate} />}
-                {path.startsWith('/research/') && (
-                  <ResearchDetailPage path={path} onNavigate={navigate} />
-                )}
-                {path === '/404' && <NotFoundPage />}
-              </Suspense>
+              {path === '/' && <Home onNavigate={navigate} />}
+              {path === '/founder' && (
+                <FounderPage path={path} onNavigate={navigate} />
+              )}
+              {path === '/about' && <AboutPage onNavigate={navigate} />}
+              {path === '/research' && (
+                <ResearchLandingPage path={path} onNavigate={navigate} />
+              )}
+              {path === '/facilities' && (
+                <FacilitiesPage onNavigate={navigate} />
+              )}
+              {path === '/activities' && (
+                <ActivitiesPage onNavigate={navigate} />
+              )}
+              {path === '/publications' && (
+                <PublicationsPage onNavigate={navigate} />
+              )}
+              {path === '/contact' && <ContactPage onNavigate={navigate} />}
+              {path.startsWith('/research/') && (
+                <ResearchDetailPage path={path} onNavigate={navigate} />
+              )}
+              {path === '/404' && <NotFoundPage />}
             </motion.div>
           </AnimatePresence>
         </main>

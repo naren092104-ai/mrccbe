@@ -23,10 +23,10 @@ export function MrcLogo({
 
   return (
     <div
-      className={`${SIZE_CLASSES[size]} rounded-full overflow-hidden shrink-0 bg-[#061D35] ${
+      className={`${SIZE_CLASSES[size]} rounded-full overflow-hidden shrink-0 bg-[#252525] ${
         onDark
           ? 'ring-1 ring-white/25'
-          : 'ring-1 ring-[#092D50]/20'
+          : 'ring-1 ring-[#A88954]/35'
       } ${className}`}
     >
       <img

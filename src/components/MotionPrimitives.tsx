@@ -16,7 +16,7 @@ interface AnimatedCounterProps {
 
 export function AnimatedCounter({
   target,
-  durationMs = 1300,
+  durationMs = 1200,
   className = '',
   suffix = '',
 }: AnimatedCounterProps) {
@@ -71,15 +71,15 @@ export function MagneticButton({
   className = '',
   onClick,
   type = 'button',
-  strength = 0.18,
+  strength = 0.16,
   ariaLabel,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLButtonElement | null>(null);
   const prefersReduced = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 280, damping: 22, mass: 0.5 });
-  const springY = useSpring(y, { stiffness: 280, damping: 22, mass: 0.5 });
+  const springX = useSpring(x, { stiffness: 260, damping: 22, mass: 0.5 });
+  const springY = useSpring(y, { stiffness: 260, damping: 22, mass: 0.5 });
 
   const handlePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (prefersReduced || e.pointerType !== 'mouse' || !ref.current) return;
@@ -105,6 +105,7 @@ export function MagneticButton({
       onPointerLeave={handlePointerLeave}
       style={prefersReduced ? undefined : { x: springX, y: springY }}
       whileTap={prefersReduced ? undefined : { scale: 0.985 }}
+      transition={{ duration: 0.25 }}
       className={className}
     >
       {children}
@@ -116,12 +117,17 @@ interface ImageRevealProps {
   children: ReactNode;
   className?: string;
   delay?: number;
+  eager?: boolean;
 }
 
+/**
+ * Editorial clip-path image reveal (950ms) respecting prefers-reduced-motion.
+ */
 export function ImageReveal({
   children,
   className = '',
   delay = 0,
+  eager = false,
 }: ImageRevealProps) {
   const prefersReduced = useReducedMotion();
 
@@ -129,12 +135,25 @@ export function ImageReveal({
     return <div className={className}>{children}</div>;
   }
 
+  if (eager) {
+    return (
+      <motion.div
+        initial={{ opacity: 0, clipPath: 'inset(0 0 10% 0)' }}
+        animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
+        transition={{ duration: 0.95, delay, ease: [0.16, 1, 0.3, 1] }}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    );
+  }
+
   return (
     <motion.div
-      initial={{ opacity: 0, clipPath: 'inset(0 0 8% 0)' }}
+      initial={{ opacity: 0, clipPath: 'inset(0 0 10% 0)' }}
       whileInView={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.65, delay, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.95, delay, ease: [0.16, 1, 0.3, 1] }}
       className={className}
     >
       {children}

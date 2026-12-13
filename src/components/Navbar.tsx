@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'motion/react';
-import { ArrowRight, Menu, X, Mail, Phone, MessageCircle } from 'lucide-react';
+import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
+import { ArrowUpRight, Menu, X, Mail, Phone, MessageCircle } from 'lucide-react';
 import { MRC_CONTACT, getWhatsAppUrl } from '../lib/constants';
+import { getRouteUrl } from '../lib/seo';
 import { MrcLogo } from './MrcLogo';
 import type { RoutePath } from '../hooks/useRouter';
 
@@ -14,22 +15,28 @@ interface NavbarProps {
 interface NavItem {
   label: string;
   path: RoutePath;
-  sectionId?: string;
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: 'Founder', path: '/', sectionId: 'founder' },
-  { label: 'About MRC', path: '/about', sectionId: undefined },
-  { label: 'Research', path: '/research', sectionId: undefined },
-  { label: 'Facilities', path: '/', sectionId: 'facilities' },
-  { label: 'Services', path: '/', sectionId: 'services' },
-  { label: 'Publications', path: '/publications', sectionId: undefined },
-  { label: 'Activities', path: '/', sectionId: 'activities' },
+  { label: 'Home', path: '/' },
+  { label: 'Founder', path: '/founder' },
+  { label: 'About MRC', path: '/about' },
+  { label: 'Research', path: '/research' },
+  { label: 'Facilities', path: '/facilities' },
+  { label: 'Activities', path: '/activities' },
+  { label: 'Publications', path: '/publications' },
+  { label: 'Contact', path: '/contact' },
 ];
 
 export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -51,27 +58,14 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
   }, [mobileOpen]);
 
   const isActive = (item: NavItem): boolean => {
-    if (item.label === 'Founder') {
-      return (
-        currentPath === '/founder' ||
-        (currentPath === '/' && (!activeHash || activeHash === 'founder'))
-      );
-    }
-    if (item.label === 'About MRC') {
-      return (
-        currentPath === '/about' ||
-        (currentPath === '/' && activeHash === 'about-mrc')
-      );
-    }
-    if (item.label === 'Research') {
-      return (
-        currentPath.startsWith('/research') ||
-        (currentPath === '/' && activeHash === 'research-areas')
-      );
-    }
-    if (item.sectionId) {
-      return currentPath === '/' && activeHash === item.sectionId;
-    }
+    if (item.path === '/' && currentPath === '/' && !activeHash) return true;
+    if (item.path === '/founder' && currentPath === '/' && activeHash === 'founder') return true;
+    if (item.path === '/about' && currentPath === '/' && activeHash === 'about-mrc') return true;
+    if (item.path === '/research' && (currentPath.startsWith('/research') || (currentPath === '/' && activeHash === 'research-areas'))) return true;
+    if (item.path === '/facilities' && currentPath === '/' && activeHash === 'facilities') return true;
+    if (item.path === '/publications' && currentPath === '/' && activeHash === 'publications') return true;
+    if (item.path === '/activities' && currentPath === '/' && activeHash === 'activities') return true;
+    if (item.path === '/contact' && currentPath === '/' && activeHash === 'contact') return true;
     return currentPath === item.path;
   };
 
@@ -81,25 +75,24 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
   ) => {
     event.preventDefault();
     setMobileOpen(false);
-    if (item.label === 'About MRC' && currentPath === '/') {
-      onNavigate('/', 'about-mrc');
-      return;
-    }
-    if (item.label === 'Research' && currentPath === '/') {
-      onNavigate('/', 'research-areas');
-      return;
-    }
-    onNavigate(item.path, item.sectionId);
+    onNavigate(item.path);
   };
 
   return (
     <header
-      className={`sticky top-0 z-40 bg-white border-b border-[#DDE5EE] transition-shadow duration-200 ${
-        scrolled ? 'shadow-[0_4px_20px_rgba(6,29,53,0.08)]' : 'shadow-none'
+      className={`sticky top-0 z-40 bg-[#FFFFFF] border-b border-[#E8E5DD] transition-shadow duration-300 ${
+        scrolled ? 'shadow-[0_6px_24px_rgba(37,37,37,0.06)]' : 'shadow-none'
       }`}
     >
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[74px] flex items-center justify-between gap-4 lg:gap-8">
-        {/* Brand Zone: Official Unmodified MRC Logo */}
+      {/* Subtle Muted Gold Scroll Progress Hairline */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX, transformOrigin: '0% 50%' }}
+        className="absolute top-0 left-0 right-0 h-[2px] bg-[#A88954]"
+      />
+
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[76px] flex items-center justify-between gap-4 lg:gap-6">
+        {/* Brand Zone */}
         <a
           href="/"
           onClick={(e) => {
@@ -107,40 +100,37 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
             setMobileOpen(false);
             onNavigate('/');
           }}
-          className="flex items-center gap-3.5 shrink-0 group"
-          aria-label="Materials Research Center Home"
+          className="flex items-center gap-3 shrink-0 group"
+          aria-label="MRC – Materials Research Center Home"
         >
           <MrcLogo size="md" />
           <div className="flex flex-col">
-            <span className="font-serif font-bold text-[#061D35] text-base sm:text-lg tracking-tight whitespace-nowrap group-hover:text-[#1477B8] transition-colors">
+            <span className="font-serif font-semibold text-[#252525] text-base sm:text-[1.05rem] tracking-tight whitespace-nowrap group-hover:text-[#A88954] transition-colors duration-200">
               Materials Research Center
             </span>
-            <span className="hidden sm:block text-[10px] font-mono tracking-[0.16em] uppercase text-[#4A5B6E]">
-              Coimbatore · India
+            <span className="text-[11px] font-sans text-[#77746D] leading-none mt-0.5">
+              Coimbatore
             </span>
           </div>
         </a>
 
-        {/* Desktop Navigation Links Matching Content Hierarchy 1 -> 8 */}
+        {/* Desktop Editorial Navigation */}
         <nav
           aria-label="Primary navigation"
-          className="hidden xl:flex items-center gap-6"
+          className="hidden xl:flex items-center gap-5"
         >
           {NAV_ITEMS.map((item) => {
             const active = isActive(item);
-            const href = item.sectionId
-              ? `${item.path}#${item.sectionId}`
-              : item.path;
             return (
               <a
                 key={item.label}
-                href={href}
+                href={getRouteUrl(item.path)}
                 onClick={(e) => handleLinkClick(e, item)}
                 aria-current={active ? 'page' : undefined}
-                className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
+                className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${
                   active
-                    ? 'text-[#092D50] font-semibold'
-                    : 'text-[#4A5B6E] hover:text-[#092D50]'
+                    ? 'text-[#252525] font-semibold'
+                    : 'text-[#77746D] hover:text-[#252525]'
                 }`}
               >
                 {item.label}
@@ -148,8 +138,8 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
                   <motion.span
                     layoutId="nav-active-indicator"
                     aria-hidden="true"
-                    transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                    className="absolute left-0 right-0 bottom-0 h-[2px] bg-[#1477B8]"
+                    transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute left-0 right-0 bottom-0 h-[2px] bg-[#A88954]"
                   />
                 )}
               </a>
@@ -157,23 +147,19 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
           })}
         </nav>
 
-        {/* Contact CTA + Mobile Trigger */}
+        {/* Research Enquiry CTA + Mobile Menu Trigger */}
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="/contact"
+            href={getRouteUrl('/contact')}
             onClick={(e) => {
               e.preventDefault();
               setMobileOpen(false);
-              if (currentPath === '/') {
-                onNavigate('/', 'contact');
-              } else {
-                onNavigate('/contact');
-              }
+              onNavigate('/contact');
             }}
-            className="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#092D50] hover:bg-[#1477B8] transition-colors whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-medium text-[#F8F7F2] bg-[#1E3A2F] hover:bg-[#A88954] rounded-[4px] transition-colors whitespace-nowrap shrink-0"
           >
-            <span>Contact</span>
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Research Enquiry</span>
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
           </a>
 
           <button
@@ -182,7 +168,7 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="xl:hidden inline-flex items-center justify-center w-11 h-11 text-[#092D50] border border-[#DDE5EE] hover:bg-[#F4F7FA] transition-colors"
+            className="xl:hidden inline-flex items-center justify-center w-11 h-11 text-[#252525] border border-[#E8E5DD] hover:bg-[#F8F7F2] transition-colors cursor-pointer"
           >
             {mobileOpen ? (
               <X className="w-5 h-5" aria-hidden="true" />
@@ -193,100 +179,100 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
         </div>
       </div>
 
-      {/* Dedicated Mobile Navigation Drawer */}
-      {mobileOpen && (
-        <div
-          id="mobile-navigation-drawer"
-          className="xl:hidden bg-white border-t border-[#DDE5EE] shadow-xl"
-        >
-          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-5 space-y-5">
-            <div className="flex items-center gap-3 pb-4 border-b border-[#DDE5EE]">
-              <MrcLogo size="sm" />
-              <div className="min-w-0">
-                <p className="font-serif font-bold text-sm text-[#061D35] truncate">
-                  {MRC_CONTACT.organizationName}
-                </p>
-                <p className="text-xs text-[#4A5B6E] truncate">
-                  {MRC_CONTACT.cityRegion}
-                </p>
+      {/* Responsive Animated Mobile Navigation Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            id="mobile-navigation-drawer"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            className="xl:hidden bg-[#FFFFFF] border-t border-[#E8E5DD] overflow-hidden shadow-lg"
+          >
+            <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-5 space-y-5">
+              <div className="flex items-center gap-3 pb-4 border-b border-[#E8E5DD]">
+                <MrcLogo size="sm" />
+                <div className="min-w-0">
+                  <p className="font-serif font-semibold text-sm text-[#252525] truncate">
+                    {MRC_CONTACT.organizationName}
+                  </p>
+                  <p className="text-xs text-[#77746D] truncate">
+                    {MRC_CONTACT.cityRegion}
+                  </p>
+                </div>
               </div>
-            </div>
 
-            <nav aria-label="Mobile navigation" className="grid grid-cols-1 gap-1">
-              {NAV_ITEMS.map((item) => {
-                const active = isActive(item);
-                const href = item.sectionId
-                  ? `${item.path}#${item.sectionId}`
-                  : item.path;
-                return (
-                  <a
-                    key={item.label}
-                    href={href}
-                    onClick={(e) => handleLinkClick(e, item)}
-                    aria-current={active ? 'page' : undefined}
-                    className={`px-3 py-3 text-sm font-medium border-b border-[#F4F7FA] flex items-center justify-between ${
-                      active
-                        ? 'text-[#092D50] bg-[#F4F7FA] font-semibold'
-                        : 'text-[#0D1B2A] hover:bg-[#F4F7FA]/60'
-                    }`}
-                  >
-                    <span>{item.label}</span>
-                    {active && (
-                      <span className="text-xs font-mono text-[#1477B8]">
-                        Current
-                      </span>
-                    )}
-                  </a>
-                );
-              })}
-            </nav>
+              <nav aria-label="Mobile navigation" className="grid grid-cols-1 gap-0.5">
+                {NAV_ITEMS.map((item) => {
+                  const active = isActive(item);
+                  return (
+                    <a
+                      key={item.label}
+                      href={getRouteUrl(item.path)}
+                      onClick={(e) => handleLinkClick(e, item)}
+                      aria-current={active ? 'page' : undefined}
+                      className={`px-3 py-3 text-sm font-medium border-b border-[#F8F7F2] flex items-center justify-between ${
+                        active
+                          ? 'text-[#252525] bg-[#F8F7F2] font-semibold'
+                          : 'text-[#77746D] hover:text-[#252525] hover:bg-[#F8F7F2]/60'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      {active && (
+                        <span className="text-[11px] font-mono text-[#A88954]">
+                          Active
+                        </span>
+                      )}
+                    </a>
+                  );
+                })}
+              </nav>
 
-            <div className="pt-2 space-y-3">
-              <a
-                href="/contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setMobileOpen(false);
-                  if (currentPath === '/') {
-                    onNavigate('/', 'contact');
-                  } else {
+              <div className="pt-2 space-y-3">
+                <a
+                  href={getRouteUrl('/contact')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setMobileOpen(false);
                     onNavigate('/contact');
-                  }
-                }}
-                className="w-full inline-flex items-center justify-center px-5 py-3 text-sm font-medium text-white bg-[#092D50] hover:bg-[#1477B8] transition-colors"
-              >
-                Contact Laboratory
-              </a>
+                  }}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-[#F8F7F2] bg-[#1E3A2F] hover:bg-[#A88954] transition-colors"
+                >
+                  <span>Research Enquiry</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-[#DDE5EE]">
-                <a
-                  href={MRC_CONTACT.phoneHref}
-                  className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-medium text-[#092D50] bg-[#F4F7FA] border border-[#DDE5EE] hover:border-[#1477B8]"
-                >
-                  <Phone className="w-3.5 h-3.5 text-[#1477B8]" aria-hidden="true" />
-                  <span className="tabular-nums">{MRC_CONTACT.phoneDisplay}</span>
-                </a>
-                <a
-                  href={MRC_CONTACT.emailHref}
-                  className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-medium text-[#092D50] bg-[#F4F7FA] border border-[#DDE5EE] hover:border-[#1477B8]"
-                >
-                  <Mail className="w-3.5 h-3.5 text-[#1477B8]" aria-hidden="true" />
-                  <span>Email MRC</span>
-                </a>
-                <a
-                  href={getWhatsAppUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-medium text-white bg-[#1E8E43] hover:bg-[#176E33]"
-                >
-                  <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>WhatsApp</span>
-                </a>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-[#E8E5DD]">
+                  <a
+                    href={MRC_CONTACT.phoneHref}
+                    className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-medium text-[#252525] bg-[#F8F7F2] border border-[#E8E5DD] hover:border-[#A88954]"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-[#A88954]" aria-hidden="true" />
+                    <span className="tabular-nums">{MRC_CONTACT.phoneDisplay}</span>
+                  </a>
+                  <a
+                    href={MRC_CONTACT.emailHref}
+                    className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-medium text-[#252525] bg-[#F8F7F2] border border-[#E8E5DD] hover:border-[#A88954]"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-[#A88954]" aria-hidden="true" />
+                    <span>Email MRC</span>
+                  </a>
+                  <a
+                    href={getWhatsAppUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-medium text-white bg-[#1E3A2F] hover:bg-[#84917D] transition-colors"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

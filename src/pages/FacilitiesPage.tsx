@@ -1,16 +1,30 @@
 import { Facilities } from '../components/Facilities';
+import { Services } from '../components/Services';
+import type { RoutePath } from '../hooks/useRouter';
 
-export function FacilitiesPage() {
+interface FacilitiesPageProps {
+  onNavigate: (path: RoutePath, sectionId?: string) => void;
+}
+
+export function FacilitiesPage({ onNavigate }: FacilitiesPageProps) {
   return (
     <>
-      <section className="bg-[#073B70] text-white border-b border-[#064A89] py-12 lg:py-16">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8FD0FF] mb-2">Materials Research Laboratory · Coimbatore</p>
-          <h1 className="font-serif font-bold text-3xl sm:text-4xl text-white leading-tight">Advanced Research and Characterization Facilities.</h1>
-          <p className="mt-3 text-base text-[#EAF6FF]/85 max-w-2xl leading-relaxed">Learn about MRC laboratory capabilities for electrochemical impedance measurements, controlled thermal preparation and materials research. Contact the center to confirm current facility access and service availability.</p>
+      <section className="bg-[#FFFFFF] border-b border-[#E8E5DD] py-14 lg:py-20">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-mono tracking-[0.2em] uppercase text-[#A88954] mb-3">
+            Characterization &amp; Analytical Services
+          </p>
+          <h1 className="font-serif font-semibold text-3xl sm:text-4xl lg:text-5xl text-[#252525] leading-tight">
+            Research Facilities &amp; Services
+          </h1>
+          <p className="mt-4 text-base sm:text-lg text-[#77746D] max-w-2xl leading-relaxed">
+            Dedicated instrumentation for thermal conditioning, homogeneous synthesis, electrochemical impedance spectroscopy, and academic research collaboration.
+          </p>
         </div>
       </section>
-      <Facilities />
+
+      <Facilities onNavigate={onNavigate} />
+      <Services onNavigate={onNavigate} />
     </>
   );
 }

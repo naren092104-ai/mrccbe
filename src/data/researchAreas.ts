@@ -5,24 +5,19 @@ export interface ResearchArea {
   number: string;
   id: string;
   routePath: RoutePath;
-  subtitle: string;
   title: string;
   description: string;
   focusPoints: string[];
-  methodology: string[];
   image: string;
   imagePosition: string;
   imageAlt: string;
-  imageCaption: string;
 }
 
 export interface FacilityItem {
   number: string;
   id: string;
   title: string;
-  equipmentTag: string;
   description: string;
-  specs: string[];
   image: string;
   imagePosition: string;
   imageAlt: string;
@@ -44,129 +39,89 @@ export interface AcademicStat {
 
 export const RESEARCH_AREAS: ResearchArea[] = [
   {
-    number: '01',
+    number: '06',
     id: 'solid-state-electrolytes',
     routePath: '/research/solid-state-electrolytes',
-    subtitle: 'Ionic Transport & Solid Matrices',
     title: 'Solid-State Electrolytes',
     description:
-      'Composite, ceramic, and polymer solid electrolytes engineered for high ambient ionic conductivity, dendrite resistance, and robust electrode–electrolyte interfacial stability.',
+      'Composite, ceramic, and polymer solid electrolytes offering high ionic conductivity, dendrite resistance, and superior interfacial stability.',
     focusPoints: [
       'Composite & ceramic ion-conducting matrices',
-      'Biopolymer & synthetic polymer solid electrolyte membranes',
-      'Dendrite suppression & bulk/grain-boundary interfacial stability',
-    ],
-    methodology: [
-      'Complex Impedance Spectroscopy (EIS)',
-      'Transference Number & Dielectric Relaxation',
-      'Pellet Compaction & Arrhenius Profiling',
+      'Polymer solid electrolyte membranes',
+      'Dendrite suppression & electrode–electrolyte interfaces',
     ],
     image: MRC_ASSETS.labPelletPress,
     imagePosition: 'object-center',
     imageAlt:
-      'Hydraulic pellet press and die assembly used at MRC to compact solid-state ceramic and composite electrolyte pellets',
-    imageCaption:
-      'Hydraulic compaction press preparing solid-state electrolyte discs for conductivity characterization.',
+      'Hydraulic pellet press compacting solid-state electrolyte discs for characterization at MRC',
   },
   {
-    number: '02',
+    number: '07',
     id: 'advanced-battery-technologies',
     routePath: '/research/advanced-battery-technologies',
-    subtitle: 'Electrochemical Energy Storage',
     title: 'Advanced Battery Technologies',
     description:
-      'Lithium-ion, Sodium-ion, proton-conducting, and magnesium-ion cell architectures fabricated as coin cells and laboratory prototypes with sustained cycle retention.',
+      'Lithium-ion, Sodium-ion, coin cells, and pouch cell prototypes with extended cycle retention.',
     focusPoints: [
-      'Lithium-ion, Sodium-ion & multi-valent battery chemistries',
-      'Solid-state coin cell & prototype cell assembly',
-      'Charge–discharge kinetics & cycle-life retention studies',
-    ],
-    methodology: [
-      'Open Circuit Voltage & Load Profiling',
-      'Galvanostatic Charge–Discharge Evaluation',
-      'Pelletized Solid-State Cell Testing',
+      'Lithium-ion & Sodium-ion energy storage chemistries',
+      'Coin cell and prototype cell fabrication',
+      'Cycle-life stability and electrochemical kinetics evaluation',
     ],
     image: MRC_ASSETS.labPowerLoad,
     imagePosition: 'object-[center_60%]',
     imageAlt:
-      'DC regulated power supply and electronic load testing setup for battery and electrochemical cell characterization at MRC',
-    imageCaption:
-      'Regulated DC power supply and electronic load workstation evaluating cell discharge behavior.',
+      'DC regulated power supply and electronic load testing setup for battery research at MRC',
   },
   {
-    number: '03',
+    number: '08',
     id: 'supercapacitors-pseudocapacitors',
     routePath: '/research/supercapacitors-pseudocapacitors',
-    subtitle: 'High-Power Pulsed Storage',
     title: 'Supercapacitors & Pseudocapacitors',
     description:
-      'Electric double-layer and reversible faradaic electrode–electrolyte architectures enabling rapid ion transport for high-power pulsed energy storage devices.',
+      'High-rate charge transport architectures for pulsed power storage devices.',
     focusPoints: [
-      'Electric double-layer (EDLC) & pseudocapacitive electrodes',
-      'High-rate interfacial charge-discharge dynamics',
-      'Solid-state & gel-polymer supercapacitor evaluation',
-    ],
-    methodology: [
-      'Cyclic Voltammetry (CV) Kinetic Separation',
-      'Specific Capacitance & Energy Density Evaluation',
-      'Nyquist Low-Frequency Capacitive Response',
+      'Electric double-layer & pseudocapacitive electrodes',
+      'High-rate charge-discharge transport evaluation',
+      'Pulsed power storage device characterization',
     ],
     image: MRC_ASSETS.labImpedanceWorkstation,
     imagePosition: 'object-[center_58%]',
     imageAlt:
-      'Electrochemical impedance analyzer and logging workstation characterizing capacitive charge storage at MRC',
-    imageCaption:
-      'Impedance spectroscopy and multi-channel logging bench analyzing capacitive electrode kinetics.',
+      'Electrochemical impedance analyzer and workstation characterizing capacitive energy storage at MRC',
   },
   {
-    number: '04',
+    number: '09',
     id: 'functional-polymers-nanocomposites',
     routePath: '/research/functional-polymers-nanocomposites',
-    subtitle: 'Macromolecular & Hybrid Systems',
     title: 'Functional Polymers & Nanocomposites',
     description:
-      'Polymer blend matrices, biodegradable natural-polymer ionic systems, and inorganic nanofiller-reinforced thin films tailored for electrochemical devices.',
+      'Polymer blend matrices, biodegradable ionic systems, and thin-film characterization.',
     focusPoints: [
-      'Polymer blend & ceramic-nanofiller host matrices',
-      'Biodegradable & bio-derived ionic conducting membranes',
-      'Solution-cast thin-film preparation & structural analysis',
-    ],
-    methodology: [
-      'Controlled Solution Casting & Thermal Annealing',
-      'FTIR, XRD & Thermal Stability Correlation',
-      'Amorphous Phase Enhancement Studies',
+      'Polymer blend & nanocomposite host matrices',
+      'Biodegradable ionic conducting polymer systems',
+      'Thin-film preparation and structural characterization',
     ],
     image: MRC_ASSETS.labStirringAndOvens,
     imagePosition: 'object-[center_52%]',
     imageAlt:
-      'Multi-unit magnetic hotplate stirrers and precision drying ovens for polymer nanocomposite film synthesis at MRC',
-    imageCaption:
-      'Homogeneous polymer–nanocomposite mixing and vacuum thermal conditioning bay.',
+      'Synthesis bench with stirring systems and precision laboratory ovens for polymer films at MRC',
   },
   {
-    number: '05',
+    number: '10',
     id: 'fuel-cells-clean-hydrogen',
     routePath: '/research/fuel-cells-clean-hydrogen',
-    subtitle: 'Hydrogen & Membrane Conversion',
     title: 'Fuel Cells & Clean Hydrogen',
     description:
-      'Proton-exchange (PEM) and anion-exchange (AEM) polymer electrolyte membranes evaluated alongside electrocatalyst performance and polarization characteristics.',
+      'Proton/anion exchange membranes and electrocatalyst performance analysis.',
     focusPoints: [
-      'Proton exchange (PEM) & anion exchange membrane development',
-      'Electrocatalyst activity & membrane durability analysis',
-      'Clean hydrogen conversion pathway & polarization studies',
-    ],
-    methodology: [
-      'Nafion & Composite Membrane Benchmarking',
-      'DC Electronic Load Polarization Curves',
-      'Proton Conductivity & Water Uptake Testing',
+      'Proton exchange (PEM) & anion exchange membranes',
+      'Electrocatalyst activity and stability evaluation',
+      'Clean hydrogen conversion pathway studies',
     ],
     image: MRC_ASSETS.labFuelCellBench,
     imagePosition: 'object-[center_62%]',
     imageAlt:
-      'Nafion 212 proton-exchange membrane fuel cell testing rig with digital multimeters and DC electronic load at MRC',
-    imageCaption:
-      'Nafion 212 proton-exchange membrane evaluation bench measuring voltage–current polarization.',
+      'Nafion 212 membrane fuel cell testing bench with multimeters and electronic load at MRC',
   },
 ];
 
@@ -174,70 +129,46 @@ export const LABORATORY_FACILITIES: FacilityItem[] = [
   {
     number: '01',
     id: 'eis',
-    title: 'Electrochemical Impedance Spectroscopy',
-    equipmentTag: 'ACTUAL MRC INSTRUMENTATION · COIMBATORE',
+    title: 'Electrochemical Impedance Spectroscopy (EIS)',
     description:
-      'Precision impedance analyzer workstation for measuring ionic conductivity, bulk resistance (Rb), grain-boundary contributions, and charge-transfer kinetics across solid and polymer electrolytes.',
-    specs: [
-      'Frequency-resolved Nyquist (−Z″ vs. Z′) & Bode analysis',
-      'Bulk & interfacial resistance extraction',
-      'Conductivity vs. temperature Arrhenius profiling',
-    ],
+      'Precision impedance analyzers for ionic conductivity, bulk resistance, and charge-transfer kinetics.',
     image: MRC_ASSETS.labImpedanceWorkstation,
     imagePosition: 'object-[center_58%]',
     imageAlt:
-      'Actual MRC Coimbatore Electrochemical Impedance Spectroscopy analyzer connected to desktop data acquisition workstation',
+      'Actual MRC Electrochemical Impedance Spectroscopy analyzer and logging workstation',
   },
   {
     number: '02',
     id: 'precision-ovens',
-    title: 'Precision Laboratory & Air Ovens',
-    equipmentTag: 'ACTUAL MRC INSTRUMENTATION · COIMBATORE',
+    title: 'Precision Laboratory and Air Ovens',
     description:
-      'NEWLAB digital hot air oven and INDFURR vacuum conditioning oven dedicated to controlled moisture removal, solvent evaporation, and thermal annealing of electrolyte films and ceramic pellets.',
-    specs: [
-      'NEWLAB digital hot air oven & INDFURR vacuum oven',
-      'Vacuum-assisted moisture removal & annealing',
-      'Paired with analytical balance for stoichiometric weighing',
-    ],
+      'Controlled thermal conditioning, moisture removal, and annealing.',
     image: MRC_ASSETS.labOvensDetail,
     imagePosition: 'object-[center_50%]',
     imageAlt:
-      'Actual MRC Coimbatore NEWLAB hot air oven, INDFURR vacuum oven with pressure gauge, and digital analytical balance',
+      'Actual MRC precision laboratory hot air oven and vacuum oven setup',
   },
   {
     number: '03',
     id: 'stirring-agitation',
-    title: 'High-Precision Stirring & Agitation Systems',
-    equipmentTag: 'ACTUAL MRC INSTRUMENTATION · COIMBATORE',
+    title: 'High-Precision Stirring and Agitation Systems',
     description:
-      'Multi-station temperature-regulated magnetic hotplate stirrers enabling simultaneous homogeneous dissolution, polymer blending, and nanocomposite dispersion.',
-    specs: [
-      'Multi-unit synchronized thermal & RPM control',
-      'Homogeneous polymer–salt complexation',
-      'Continuous benchtop synthesis workflows',
-    ],
+      'Temperature-regulated magnetic stirrers and overhead agitators for homogeneous synthesis.',
     image: MRC_ASSETS.labStirringAndOvens,
     imagePosition: 'object-[center_52%]',
     imageAlt:
-      'Actual MRC Coimbatore synthesis bench equipped with multiple digital magnetic hotplate stirrers and laboratory ovens',
+      'Actual MRC temperature-regulated magnetic stirrers along the synthesis bench',
   },
   {
     number: '04',
     id: 'data-acquisition',
     title: 'Advanced Data Acquisition Workstations',
-    equipmentTag: 'ACTUAL MRC INSTRUMENTATION · COIMBATORE',
     description:
-      'DC regulated power supply, DC electronic load, and multi-channel telemetry bench supporting fuel-cell polarization, Nafion membrane evaluation, and battery load-discharge logging.',
-    specs: [
-      'K-PAS DC Regulated Power Supply & Electronic Load',
-      'Open-circuit voltage & resistive load sweeps',
-      'Real-time impedance & electrochemical logging',
-    ],
+      'Multi-channel real-time electrochemical telemetry and logging systems.',
     image: MRC_ASSETS.labFuelCellBench,
     imagePosition: 'object-[center_62%]',
     imageAlt:
-      'Actual MRC Coimbatore DC Regulated Power Supply, DC Electronic Load, digital multimeters, and Nafion 212 membrane test rig',
+      'Actual MRC multi-channel electrochemical load and data acquisition workstation',
   },
 ];
 
@@ -246,25 +177,17 @@ export const LAB_GALLERY_PHOTOS: LabGalleryPhoto[] = [
     id: 'pellet-press',
     src: MRC_ASSETS.labPelletPress,
     position: 'object-center',
-    title: 'Hydraulic Pellet Press & Die Assembly',
+    title: 'Pellet Compaction Press',
     caption:
-      'Manual hydraulic press with calibrated tonnage gauge for compacting solid-state ceramic and composite electrolyte pellets.',
+      'Laboratory press for compacting solid-state electrolyte pellets.',
   },
   {
     id: 'power-load',
     src: MRC_ASSETS.labPowerLoad,
     position: 'object-[center_60%]',
-    title: 'Fuel Cell & Battery Load Characterization Bench',
+    title: 'Power Supply & Electronic Load Bench',
     caption:
-      'DC electronic load and regulated power supply characterizing Nafion 212 proton-exchange membrane voltage–current response.',
-  },
-  {
-    id: 'workshop-xrd',
-    src: MRC_ASSETS.labWorkshopBanner,
-    position: 'object-center',
-    title: 'Workshop on XRD & Its Applications',
-    caption:
-      'Academic workshop banner organized by Materials Research Center under the Subramanian Thangathai Educational Trust, Coimbatore.',
+      'Voltage and load characterization setup for membrane and cell evaluation.',
   },
   {
     id: 'library-archive',
@@ -272,65 +195,58 @@ export const LAB_GALLERY_PHOTOS: LabGalleryPhoto[] = [
     position: 'object-center',
     title: 'Solid-State Ionics Reference Library',
     caption:
-      'Dedicated departmental library housing Solid State Ionics proceedings, physics monographs, and experimental testing logs.',
-  },
-  {
-    id: 'awards-cabinet',
-    src: MRC_ASSETS.labAwardsShowcase,
-    position: 'object-[center_42%]',
-    title: 'Institutional Honors & Conference Showcase',
-    caption:
-      'Archive cabinet displaying international conference group records, academic honors, and Bharathiar University recognition.',
-  },
-  {
-    id: 'publications-board',
-    src: MRC_ASSETS.labPublicationsBoard,
-    position: 'object-[center_45%]',
-    title: 'Recent Publications Display Board',
-    caption:
-      'Curated display of peer-reviewed journal articles published by MRC researchers in Coimbatore.',
+      'Reference monographs, proceedings, and experimental records at MRC.',
   },
 ];
 
 export const COLLABORATION_SERVICES = [
   {
     number: '01',
-    category: 'Testing Support',
-    title: 'Research Testing Support',
+    title: 'Research Testing Services',
     description:
-      'Dedicated electrochemical impedance spectroscopy, conductivity profiling, and thermal conditioning slots tailored for M.Sc., M.Phil., and Ph.D. research scholars.',
-    subjectPreset: 'Research Testing Support Enquiry',
+      'Dedicated electrochemical characterization and material testing schedules tailored for M.Sc, M.Phil, and Ph.D. scholars.',
+    subjectPreset: 'Research Testing Services Enquiry',
   },
   {
     number: '02',
-    category: 'Advisory',
     title: 'Scientific Consultation',
     description:
-      'Direct guidance from senior researchers on experimental design, solid-electrolyte formulation, synthesis pathways, and Nyquist data interpretation.',
+      'Direct guidance on experimental design, electrolyte formulation, synthesis pathways, and data interpretation.',
     subjectPreset: 'Scientific Consultation Request',
   },
   {
     number: '03',
-    category: 'Partnerships',
-    title: 'Joint Research Ventures',
+    title: 'Detailed Analysis Reports',
     description:
-      'Collaborative investigations with university physics and chemistry departments, national laboratories, and clean-energy research groups.',
-    subjectPreset: 'Joint Research Venture Proposal',
+      'Structured impedance, conductivity, and experimental characterization datasets prepared for academic review and thesis documentation.',
+    subjectPreset: 'Detailed Analysis Reports Enquiry',
   },
   {
     number: '04',
-    category: 'Institutional Agreements',
-    title: 'MoU Opportunities',
+    title: 'Research Collaboration',
     description:
-      'Formal Memoranda of Understanding enabling sustained faculty exchange, shared instrumentation access, workshops, and scholar training.',
-    subjectPreset: 'Institutional MoU Opportunity',
+      'Collaborative scientific investigations supporting institutional departments and clean-energy materials researchers.',
+    subjectPreset: 'Research Collaboration Enquiry',
   },
   {
     number: '05',
-    category: 'Sponsored Grants',
+    title: 'Joint Research Ventures',
+    description:
+      'Collaborative investigations with university departments, national laboratories, and clean-energy research groups.',
+    subjectPreset: 'Joint Research Ventures Enquiry',
+  },
+  {
+    number: '06',
+    title: 'MoU Opportunities',
+    description:
+      'Institutional Memoranda of Understanding enabling sustained faculty exchange, shared instrumentation access, and scholar training.',
+    subjectPreset: 'MoU Opportunities Enquiry',
+  },
+  {
+    number: '07',
     title: 'Funded Project Support',
     description:
-      'Technical mentorship and analytical characterization support for sponsored national and international materials science research grants.',
+      'Technical and analytical collaboration supporting sponsored national and international materials science grants.',
     subjectPreset: 'Funded Project Support Enquiry',
   },
 ] as const;
@@ -338,8 +254,8 @@ export const COLLABORATION_SERVICES = [
 export const FOUNDER_PROFILE = {
   name: 'Prof. S. Selvasekarapandian',
   designations: [
-    'Emeritus Professor (Honorary), Department of Physics, Bharathiar University, Coimbatore',
-    'Founder & Director, Material Research Center (MRC)',
+    'Founder & Director, Materials Research Center, Coimbatore.',
+    'Emeritus Professor (Honorary), Department of Physics, Bharathiar University, Coimbatore.',
   ],
   qualifications: [
     {
@@ -365,15 +281,15 @@ export const FOUNDER_PROFILE = {
     },
     {
       value: '36',
-      label: 'M.Phil. Candidates Guided',
+      label: 'M.Phil Candidates Guided',
     },
     {
       value: '36',
-      label: 'Years Research Experience',
+      label: 'Years of Research Experience',
     },
     {
       value: '37',
-      label: 'Years Teaching Experience',
+      label: 'Years of Teaching Experience',
     },
   ] as AcademicStat[],
   fieldsOfResearch: [

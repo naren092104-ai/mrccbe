@@ -1,85 +1,110 @@
 import { useEffect, useState } from 'react';
-import { Expand, X } from 'lucide-react';
+import { ArrowRight, Expand, X } from 'lucide-react';
 import { MRC_ASSETS } from '../lib/constants';
 import { ImageReveal } from './MotionPrimitives';
 import { Reveal } from './Reveal';
 import { ScientificImage } from './ScientificImage';
+import type { RoutePath } from '../hooks/useRouter';
 
-interface ActivityItem {
+interface AcademicActivitiesProps {
+  compact?: boolean;
+  onNavigate?: (path: RoutePath, sectionId?: string) => void;
+}
+
+export interface ActivityRecord {
   id: string;
-  tag: string;
+  category: string;
   title: string;
+  meta?: string;
   description: string;
   src: string;
   position: string;
   alt: string;
 }
 
-const ACADEMIC_ACTIVITIES: ActivityItem[] = [
+export const VERIFIED_ACTIVITIES: ActivityRecord[] = [
   {
     id: 'xrd-workshop',
-    tag: 'Workshop & Training',
+    category: 'Workshop & Academic Training',
     title: 'Workshop on XRD and Its Applications',
+    meta: 'Organized by Materials Research Center · Run by Subramanian Thangathai Educational Trust, Coimbatore',
     description:
-      'Academic workshop organized by Materials Research Center under the Subramanian Thangathai Educational Trust in Coimbatore, advancing X-ray diffraction characterization skills for scholars.',
+      'Documented academic workshop and training programme conducted by Materials Research Center in Coimbatore focusing on X-ray diffraction and its materials science applications.',
     src: MRC_ASSETS.labWorkshopBanner,
     position: 'object-center',
     alt: 'Workshop on XRD and Its Applications banner organized by Materials Research Center, Coimbatore',
   },
   {
-    id: 'kalam-visit',
-    tag: 'Scientific Heritage',
+    id: 'kalam-interaction',
+    category: 'Scientific Heritage',
     title: 'Scientific Interaction with Dr. A.P.J. Abdul Kalam',
     description:
-      'Archival laboratory photograph capturing Prof. S. Selvasekarapandian demonstrating experimental scientific apparatus to former President of India Dr. A.P.J. Abdul Kalam.',
+      'Authentic laboratory photograph capturing Prof. S. Selvasekarapandian demonstrating scientific apparatus to Dr. A.P.J. Abdul Kalam.',
     src: MRC_ASSETS.founderAbdulKalam,
     position: 'object-top',
-    alt: 'Prof. S. Selvasekarapandian demonstrating laboratory instrumentation to Dr. A.P.J. Abdul Kalam',
+    alt: 'Prof. S. Selvasekarapandian demonstrating experimental apparatus to Dr. A.P.J. Abdul Kalam',
   },
   {
-    id: 'gold-medal-ceremony',
-    tag: 'National Seminar & Award',
-    title: 'Dr. Radhakrishnan Gold Medal Award Ceremony (2014)',
+    id: 'radhakrishnan-ceremony',
+    category: 'National Seminar & Award',
+    title: '20th National Seminar — Award Presentation',
+    meta: '6th September 2014 · Chennai',
     description:
-      'Award presentation at the 20th National Seminar on "Contribution to Education and National Development" held on 6th September 2014 in Chennai.',
+      'Presentation of the Dr. Radhakrishnan Gold Medal Award during the 20th National Seminar on "Contribution to Education and National Development".',
     src: MRC_ASSETS.founderAwardCeremony,
     position: 'object-top',
-    alt: 'Prof. S. Selvasekarapandian receiving the Dr. Radhakrishnan Gold Medal Award on stage',
+    alt: 'Prof. S. Selvasekarapandian receiving the Dr. Radhakrishnan Gold Medal Award at the 20th National Seminar in Chennai',
   },
   {
-    id: 'gold-medal-portrait',
-    tag: 'Academic Honor',
-    title: 'Dr. Radhakrishnan Gold Medal & Citation',
+    id: 'radhakrishnan-laureate',
+    category: 'Academic Honor',
+    title: 'Dr. Radhakrishnan Gold Medal & Commemorative Shield',
+    meta: 'Global Economic Progress & Research Association (GEPRA), New Delhi',
     description:
-      'Prof. Dr. S. Selvasekarapandian with the Global Economic Progress & Research Association (GEPRA) Gold Medal, commemorative shield, and award citation.',
+      'Prof. Dr. S. Selvasekarapandian with the Dr. Radhakrishnan Gold Medal Award, citation, and commemorative shield.',
     src: MRC_ASSETS.founderGoldMedal,
     position: 'object-top',
     alt: 'Prof. Dr. S. Selvasekarapandian holding the Dr. Radhakrishnan Gold Medal Award and citation',
   },
   {
-    id: 'bharathiar-recognition',
-    tag: 'Global Recognition · 2026',
-    title: 'National Science Day 2026 Certificate of Appreciation',
+    id: 'radhakrishnan-citation',
+    category: 'Award Citation',
+    title: 'Dr. Radhakrishnan Gold Medal Award Certificate',
+    meta: '6th September 2014 · Chennai',
     description:
-      "Conferred by Bharathiar University, Coimbatore on 28th February 2026 in recognition of listing among The World's Top 2% Scientists (Career Scientist).",
-    src: MRC_ASSETS.founderCertificate,
+      'Official citation presented to Prof. Dr. S. Selvasekarapandian by Global Economic Progress & Research Association (GEPRA), New Delhi.',
+    src: MRC_ASSETS.founderAwardCert2014,
     position: 'object-center',
-    alt: 'Bharathiar University National Science Day 2026 Certificate of Appreciation',
+    alt: 'Dr. Radhakrishnan Gold Medal Award Certificate presented to Prof. Dr. S. Selvasekarapandian',
   },
   {
-    id: 'conferences-cabinet',
-    tag: 'International Conferences',
-    title: 'International Conferences & Institutional Honors',
+    id: 'bharathiar-science-day',
+    category: 'Academic Recognition',
+    title: 'National Science Day 2026 — Certificate of Appreciation',
+    meta: '28th February 2026 · Bharathiar University, Coimbatore',
     description:
-      'Photographic archive of international functional materials conferences, faculty recognitions, and lifetime awards displayed at MRC Coimbatore.',
+      "Conferred in recognition of being listed among The World's Top 2% Scientists (Career Scientist).",
+    src: MRC_ASSETS.founderCertificate,
+    position: 'object-center',
+    alt: "Bharathiar University National Science Day 2026 Certificate of Appreciation for listing among The World's Top 2% Scientists",
+  },
+  {
+    id: 'international-conferences',
+    category: 'Conferences & Seminars',
+    title: 'International Conferences & Honors Archive',
+    description:
+      'Documented conference group records, academic honors, and institutional recognition displayed at Materials Research Center, Coimbatore.',
     src: MRC_ASSETS.labAwardsShowcase,
     position: 'object-[center_42%]',
-    alt: 'MRC display cabinet showcasing international conference photographs and academic awards',
+    alt: 'Display cabinet of international functional materials conferences and academic awards at MRC Coimbatore',
   },
 ];
 
-export function AcademicActivities() {
-  const [selected, setSelected] = useState<ActivityItem | null>(null);
+export function AcademicActivities({
+  compact = false,
+  onNavigate,
+}: AcademicActivitiesProps) {
+  const [selected, setSelected] = useState<ActivityRecord | null>(null);
 
   useEffect(() => {
     if (!selected) return;
@@ -90,67 +115,124 @@ export function AcademicActivities() {
     return () => window.removeEventListener('keydown', handleEsc);
   }, [selected]);
 
+  const [featured, ...galleryItems] = VERIFIED_ACTIVITIES;
+
   return (
     <section
       id="activities"
-      className="bg-white border-b border-[#DDE5EE] py-16 lg:py-24 scroll-mt-[74px]"
+      className="bg-[#FFFFFF] border-b border-[#E8E5DD] py-16 lg:py-24 scroll-mt-[76px]"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 mb-12 border-b border-[#DDE5EE]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 mb-12 border-b border-[#E8E5DD]">
             <div className="lg:col-span-7">
-              <p className="text-xs font-mono tracking-[0.18em] uppercase text-[#1477B8] mb-3">
-                Conferences, Workshops &amp; Honors
+              <p className="text-xs font-mono tracking-[0.2em] uppercase text-[#A88954] mb-3">
+                Workshops · Seminars · Conferences · Honors
               </p>
-              <h2 className="font-serif font-bold text-[#061D35] text-3xl sm:text-4xl lg:text-[2.5rem] leading-[1.12] tracking-tight">
-                Academic Activities and Workshops
+              <h2 className="font-serif font-semibold text-[#252525] text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.1]">
+                Academic Activities &amp; Events
               </h2>
             </div>
-            <p className="lg:col-span-5 text-sm sm:text-base text-[#4A5B6E] leading-relaxed">
-              Documented scientific workshops, national and international conference engagements, and academic recognitions honoring MRC’s scholarly leadership.
-            </p>
+            <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end justify-between gap-4">
+              <p className="text-sm sm:text-base text-[#77746D] leading-relaxed lg:text-right">
+                Authentic photographic documentation of academic workshops, national seminars, international conferences, and scholarly honors.
+              </p>
+              {compact && onNavigate && (
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/activities')}
+                  className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#252525] hover:text-[#A88954] transition-colors cursor-pointer"
+                >
+                  <span>Full Activities Archive</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              )}
+            </div>
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {ACADEMIC_ACTIVITIES.map((item, idx) => (
-            <Reveal key={item.id} delay={idx * 0.04}>
-              <article className="group h-full flex flex-col bg-[#F4F7FA] border border-[#DDE5EE] hover:border-[#1477B8] transition-colors">
-                <ImageReveal>
+        {/* Featured Editorial Highlight: Workshop on XRD and Its Applications */}
+        <Reveal>
+          <article className="group bg-[#F8F7F2] border border-[#E8E5DD] grid grid-cols-1 lg:grid-cols-12 items-stretch mb-10 overflow-hidden">
+            <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[#E8E5DD]">
+              <ImageReveal>
+                <button
+                  type="button"
+                  onClick={() => setSelected(featured)}
+                  aria-label={`Inspect ${featured.title}`}
+                  className="relative block w-full aspect-[16/9] overflow-hidden bg-[#252525] cursor-pointer text-left"
+                >
+                  <ScientificImage
+                    src={featured.src}
+                    alt={featured.alt}
+                    className={`w-full h-full object-cover ${featured.position} transition-transform duration-700 ease-out group-hover:scale-[1.03]`}
+                  />
+                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-mono uppercase bg-[#FFFFFF]/95 text-[#252525] border border-[#E8E5DD]">
+                    <Expand className="w-3 h-3 text-[#A88954]" aria-hidden="true" />
+                    <span>Inspect Photo</span>
+                  </span>
+                </button>
+              </ImageReveal>
+            </div>
+
+            <div className="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-between">
+              <div>
+                <p className="text-[11px] font-mono tracking-[0.18em] uppercase text-[#A88954] mb-3">
+                  {featured.category}
+                </p>
+                <h3 className="font-serif font-semibold text-2xl sm:text-3xl text-[#252525] leading-snug mb-4 group-hover:text-[#A88954] transition-colors">
+                  {featured.title}
+                </h3>
+                <p className="text-sm sm:text-base text-[#77746D] leading-relaxed mb-5">
+                  {featured.description}
+                </p>
+              </div>
+              {featured.meta && (
+                <p className="pt-5 border-t border-[#E8E5DD] text-xs font-mono text-[#252525]">
+                  {featured.meta}
+                </p>
+              )}
+            </div>
+          </article>
+        </Reveal>
+
+        {/* Asymmetric Editorial Photo Gallery */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          {galleryItems.map((item, idx) => (
+            <Reveal key={item.id} delay={idx * 0.08}>
+              <article className="group h-full flex flex-col bg-[#F8F7F2] border border-[#E8E5DD] hover:border-[#A88954] transition-colors duration-300">
+                <ImageReveal delay={idx * 0.06}>
                   <button
                     type="button"
                     onClick={() => setSelected(item)}
                     aria-label={`Inspect ${item.title}`}
-                    className="relative block w-full aspect-[16/10] border-b border-[#DDE5EE] overflow-hidden bg-[#061D35] cursor-pointer text-left"
+                    className="relative block w-full aspect-[4/3] border-b border-[#E8E5DD] overflow-hidden bg-[#252525] cursor-pointer text-left"
                   >
                     <ScientificImage
                       src={item.src}
                       alt={item.alt}
-                      className={`w-full h-full object-cover ${item.position} transition-transform duration-700 ease-out group-hover:scale-[1.035]`}
+                      className={`w-full h-full object-cover ${item.position} transition-transform duration-700 ease-out group-hover:scale-[1.04]`}
                     />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#061D35]/45 via-transparent to-transparent"
-                    />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-mono tracking-[0.14em] uppercase bg-[#061D35]/90 text-white">
-                      {item.tag}
-                    </span>
-                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-mono uppercase bg-white/95 text-[#061D35]">
-                      <Expand className="w-3 h-3" aria-hidden="true" />
-                      <span>View</span>
+                    <span className="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-mono tracking-[0.14em] uppercase bg-[#FFFFFF]/95 text-[#252525] border border-[#E8E5DD]">
+                      {item.category}
                     </span>
                   </button>
                 </ImageReveal>
 
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="font-serif font-bold text-lg text-[#061D35] leading-snug mb-2.5 group-hover:text-[#1477B8] transition-colors">
+                    <h3 className="font-serif font-semibold text-lg sm:text-xl text-[#252525] leading-snug mb-2 group-hover:text-[#A88954] transition-colors">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-[#4A5B6E] leading-relaxed">
+                    <p className="text-sm text-[#77746D] leading-relaxed">
                       {item.description}
                     </p>
                   </div>
+                  {item.meta && (
+                    <p className="mt-4 pt-3 border-t border-[#E8E5DD] text-[11px] font-mono text-[#77746D]">
+                      {item.meta}
+                    </p>
+                  )}
                 </div>
               </article>
             </Reveal>
@@ -158,41 +240,51 @@ export function AcademicActivities() {
         </div>
       </div>
 
-      {/* Accessible Lightbox Modal */}
+      {/* Accessible Activity Detail Lightbox */}
       {selected && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={selected.title}
-          className="fixed inset-0 z-50 bg-[#061D35]/92 flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-[#252525]/88 flex items-center justify-center p-4 sm:p-6"
           onClick={() => setSelected(null)}
         >
           <div
-            className="bg-white border border-[#DDE5EE] max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden"
+            className="bg-[#FFFFFF] border border-[#E8E5DD] max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-5 py-3.5 border-b border-[#DDE5EE] flex items-center justify-between gap-4">
-              <p className="font-serif font-bold text-sm sm:text-base text-[#061D35] truncate">
-                {selected.title}
-              </p>
+            <div className="px-5 py-3.5 border-b border-[#E8E5DD] flex items-center justify-between gap-4">
+              <div className="min-w-0">
+                <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#A88954]">
+                  {selected.category}
+                </p>
+                <p className="font-serif font-semibold text-sm sm:text-base text-[#252525] truncate">
+                  {selected.title}
+                </p>
+              </div>
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                aria-label="Close activity preview"
-                className="w-9 h-9 inline-flex items-center justify-center text-[#4A5B6E] hover:text-[#061D35] hover:bg-[#F4F7FA] transition-colors cursor-pointer"
+                aria-label="Close activity detail"
+                className="w-9 h-9 inline-flex items-center justify-center text-[#77746D] hover:text-[#252525] hover:bg-[#F8F7F2] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
-            <div className="p-4 bg-[#061D35] overflow-auto flex items-center justify-center">
+            <div className="p-4 bg-[#F8F7F2] overflow-auto flex items-center justify-center">
               <img
                 src={selected.src}
                 alt={selected.alt}
-                className="max-h-[72vh] w-auto object-contain"
+                className="max-h-[70vh] w-auto object-contain"
               />
             </div>
-            <div className="px-5 py-3.5 bg-[#F4F7FA] border-t border-[#DDE5EE] text-xs sm:text-sm text-[#4A5B6E]">
-              {selected.description}
+            <div className="px-5 py-4 bg-[#FFFFFF] border-t border-[#E8E5DD] space-y-1">
+              <p className="text-xs sm:text-sm text-[#252525]">
+                {selected.description}
+              </p>
+              {selected.meta && (
+                <p className="text-xs font-mono text-[#77746D]">{selected.meta}</p>
+              )}
             </div>
           </div>
         </div>

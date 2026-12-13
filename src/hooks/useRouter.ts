@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { applyPageSeo, getPageSeo, type RoutePath } from '../lib/seo';
+import { applyPageSeo, getPageSeo, getRouteUrl, type RoutePath } from '../lib/seo';
 
 export type {RoutePath} from '../lib/seo';
 
@@ -11,11 +11,16 @@ function normalizePath(pathname: string): AppRoutePath {
 }
 
 export function useRouter() {
-  const [path, setPath] = useState<AppRoutePath>(() =>
-    normalizePath(window.location.pathname)
-  );
+  const [path, setPath] = useState<AppRoutePath>(() => {
+    const initialPath =
+      typeof window === 'undefined'
+        ? (globalThis as typeof globalThis & { __MRC_PRERENDER_PATH__?: string })
+            .__MRC_PRERENDER_PATH__ ?? '/'
+        : window.location.pathname;
+    return normalizePath(initialPath);
+  });
   const [activeHash, setActiveHash] = useState<string>(() =>
-    window.location.hash.replace(/^#/, '')
+    typeof window === 'undefined' ? '' : window.location.hash.replace(/^#/, '')
   );
 
   useEffect(() => {
@@ -33,9 +38,10 @@ export function useRouter() {
   }, []);
 
   const navigate = useCallback((targetPath: RoutePath, sectionId?: string) => {
-    const nextUrl = sectionId ? `${targetPath}#${sectionId}` : targetPath;
+    const routeUrl = getRouteUrl(targetPath);
+    const nextUrl = sectionId ? `${routeUrl}#${sectionId}` : routeUrl;
     if (
-      window.location.pathname !== targetPath ||
+      window.location.pathname !== routeUrl ||
       window.location.hash !== (sectionId ? `#${sectionId}` : '')
     ) {
       window.history.pushState({}, '', nextUrl);
