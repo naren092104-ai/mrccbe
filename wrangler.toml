@@ -1,6 +1,4 @@
 name = "materials-research-center"
 compatibility_date = "2026-12-13"
 pages_build_output_dir = "./dist"
-
-[build]
-command = "npm run build"
+# Set the Git build command to `npm run build` in the Cloudflare Pages dashboard.
