@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-mrc-abyss: #031024;
-  --color-mrc-navy: #061836;
-  --color-mrc-deep: #0A2550;
-  --color-mrc-electric: #0A66C2;
-  --color-mrc-royal: #1D8FE1;
-  --color-mrc-cyan: #38BDF8;
-  --color-mrc-glow: #22D3EE;
-  --color-mrc-silver: #CBD5E1;
-  --color-mrc-green: #1E8E43;
+  --color-mrc-primary: #092D50;
+  --color-mrc-deep: #061D35;
+  --color-mrc-blue: #1477B8;
+  --color-mrc-cyan: #00A6C7;
+  --color-mrc-bg: #FFFFFF;
+  --color-mrc-light: #F4F7FA;
+  --color-mrc-ink: #0D1B2A;
+  --color-mrc-muted: #4A5B6E;
+  --color-mrc-border: #DDE5EE;
 
-  --font-serif: "Source Serif 4", Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-sans: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Inter", "Source Sans 3", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -20,8 +20,8 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    color: #F8FAFC;
-    background-color: #031024;
+    color: var(--color-mrc-ink);
+    background-color: #ffffff;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -36,12 +36,12 @@
 
   body {
     overflow-x: hidden;
-    background-color: #031024;
-    color: #F8FAFC;
+    background-color: #ffffff;
+    color: #0D1B2A;
   }
 
   *:focus-visible {
-    outline: 2px solid #38BDF8;
+    outline: 2px solid #1477B8;
     outline-offset: 2px;
   }
 }
@@ -50,22 +50,17 @@
   font-variant-numeric: tabular-nums;
 }
 
-.bg-scientific-grid-dark {
+/* Subtle architectural graph paper texture for academic sections */
+.bg-editorial-grid {
   background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
-  background-size: 56px 56px;
+    linear-gradient(to right, rgba(9, 45, 80, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 45, 80, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-.mrc-glass-card {
-  background: linear-gradient(160deg, #092045 0%, #05142E 100%);
-  border: 1px solid rgba(56, 189, 248, 0.22);
-}
-
-.mrc-glass-card-hover {
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.mrc-glass-card-hover:hover {
-  border-color: rgba(56, 189, 248, 0.55);
+.bg-editorial-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
 }

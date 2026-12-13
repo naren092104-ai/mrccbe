@@ -9,15 +9,15 @@ interface ContactPageProps {
 export function ContactPage({ onNavigate }: ContactPageProps) {
   return (
     <>
-      <section className="bg-[#041326] text-white border-b border-white/10 py-14 lg:py-18">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-mono tracking-[0.16em] uppercase text-[#22D3EE] mb-2">
+      <section className="bg-[#061D35] text-white border-b border-[#092D50] py-14 lg:py-20">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-mono tracking-[0.18em] uppercase text-[#00A6C7] mb-3">
             Coimbatore Laboratory Office
           </p>
-          <h1 className="font-serif font-bold text-3xl sm:text-4xl text-white leading-tight">
-            Contact Material Research Center
+          <h1 className="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight">
+            Contact Materials Research Center
           </h1>
-          <p className="mt-3 text-base text-[#CBD5E1] max-w-2xl leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-[#CBD5E1] max-w-2xl leading-relaxed">
             Schedule electrochemical characterization slots, discuss joint research ventures or institutional MoUs, or visit our facility in Ramanathapuram, Coimbatore.
           </p>
         </div>

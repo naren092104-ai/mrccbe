@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mrccbe.in/sitemap.xml
+Sitemap: https://www.mrccbe.in/sitemap.xml

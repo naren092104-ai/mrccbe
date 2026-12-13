@@ -25,7 +25,7 @@ export const MRC_ASSETS = {
 export const MRC_CONTACT = {
   organizationName: 'MATERIALS RESEARCH CENTER',
   shortName: 'MRC',
-  domain: 'mrccbe.in',
+  domain: 'www.mrccbe.in',
   tagline: 'Research | Innovation | Clean Energy | Sustainable Tomorrow',
   cityRegion: 'Coimbatore, Tamil Nadu, India',
   addressLines: [
@@ -43,7 +43,7 @@ export const MRC_CONTACT = {
   whatsappNumber: '919786854955',
   whatsappDefaultMessage:
     'Hello MRC Team, I would like to know more about your research facilities and services.',
-  mapsDirectUrl: 'https://www.google.com/maps?q=10.9953397,76.9987138',
+  mapsDirectUrl: 'https://www.google.com/maps?q=10.9953397,76.9987138&z=17',
   mapsEmbedUrl:
     'https://maps.google.com/maps?q=10.9953397,76.9987138&z=17&output=embed',
   coordinates: {

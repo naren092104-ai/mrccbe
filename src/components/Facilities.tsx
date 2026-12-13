@@ -1,34 +1,9 @@
 import { useEffect, useState } from 'react';
-import {
-  Activity,
-  Camera,
-  Expand,
-  Flame,
-  FlaskConical,
-  MonitorCheck,
-  X,
-} from 'lucide-react';
-import {
-  LAB_GALLERY_PHOTOS,
-  LABORATORY_FACILITIES,
-  type FacilityItem,
-} from '../data/researchAreas';
+import { Expand, X } from 'lucide-react';
+import { LAB_GALLERY_PHOTOS, LABORATORY_FACILITIES } from '../data/researchAreas';
+import { ImageReveal } from './MotionPrimitives';
 import { Reveal } from './Reveal';
 import { ScientificImage } from './ScientificImage';
-import { ScientificSchematic } from './ScientificSchematic';
-
-function getFacilityIcon(type: FacilityItem['schematicType']) {
-  switch (type) {
-    case 'eis':
-      return Activity;
-    case 'oven':
-      return Flame;
-    case 'stirrer':
-      return FlaskConical;
-    case 'workstation':
-      return MonitorCheck;
-  }
-}
 
 interface LightboxPhoto {
   src: string;
@@ -37,7 +12,6 @@ interface LightboxPhoto {
 }
 
 export function Facilities() {
-  const [viewMode, setViewMode] = useState<Record<string, 'photo' | 'schematic'>>({});
   const [lightbox, setLightbox] = useState<LightboxPhoto | null>(null);
 
   useEffect(() => {
@@ -52,151 +26,107 @@ export function Facilities() {
   return (
     <section
       id="facilities"
-      className="bg-[#031024] border-b border-white/10 py-16 lg:py-24 scroll-mt-[72px]"
+      className="bg-[#F4F7FA] border-b border-[#DDE5EE] py-16 lg:py-24 scroll-mt-[74px]"
     >
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div className="max-w-2xl">
-              <p className="text-xs font-mono tracking-[0.18em] uppercase text-[#38BDF8] mb-2">
-                Analytical Infrastructure · Authentic MRC Equipment
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 mb-12 border-b border-[#DDE5EE]">
+            <div className="lg:col-span-7">
+              <p className="text-xs font-mono tracking-[0.18em] uppercase text-[#1477B8] mb-3">
+                On-Site Laboratory Instrumentation · Coimbatore
               </p>
-              <h2 className="font-serif font-bold text-white text-2xl sm:text-3xl lg:text-[2.25rem] leading-tight">
-                Research Facilities &amp; Laboratory Instrumentation
+              <h2 className="font-serif font-bold text-[#061D35] text-3xl sm:text-4xl lg:text-[2.5rem] leading-[1.12] tracking-tight">
+                Research Infrastructure &amp; Characterization Facilities
               </h2>
             </div>
-            <p className="text-sm text-[#CBD5E1] max-w-md leading-relaxed">
-              Verified on-site laboratory photographs from Materials Research Center, Coimbatore—supporting controlled material synthesis, thermal conditioning, impedance spectroscopy, and load characterization.
+            <p className="lg:col-span-5 text-sm sm:text-base text-[#4A5B6E] leading-relaxed">
+              Verified photographs of actual Materials Research Center laboratory equipment supporting controlled synthesis, thermal conditioning, impedance analysis, and multi-channel telemetry.
             </p>
           </div>
         </Reveal>
 
+        {/* Core 4 Instrumentation Suites */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {LABORATORY_FACILITIES.map((facility, index) => {
-            const Icon = getFacilityIcon(facility.schematicType);
-            const activeView = viewMode[facility.id] ?? 'photo';
-            const hasSchematicToggle =
-              facility.schematicType === 'eis' ||
-              facility.schematicType === 'stirrer' ||
-              facility.schematicType === 'workstation';
+          {LABORATORY_FACILITIES.map((facility, index) => (
+            <Reveal key={facility.id} delay={index * 0.04}>
+              <article className="group h-full flex flex-col bg-white border border-[#DDE5EE] hover:border-[#1477B8] transition-colors">
+                <ImageReveal>
+                  <div className="relative aspect-[16/11] border-b border-[#DDE5EE] overflow-hidden bg-[#061D35]">
+                    <ScientificImage
+                      src={facility.image}
+                      alt={facility.imageAlt}
+                      className={`w-full h-full object-cover ${facility.imagePosition} transition-transform duration-700 ease-out group-hover:scale-[1.03]`}
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#061D35]/50 via-transparent to-transparent"
+                    />
+                    <span className="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-mono tracking-[0.14em] uppercase bg-[#061D35]/90 text-white">
+                      {facility.equipmentTag}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setLightbox({
+                          src: facility.image,
+                          title: facility.title,
+                          caption: facility.imageAlt,
+                        })
+                      }
+                      aria-label={`Inspect full photograph of ${facility.title}`}
+                      className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-mono bg-white/95 text-[#061D35] hover:bg-[#092D50] hover:text-white transition-colors cursor-pointer"
+                    >
+                      <Expand className="w-3 h-3" aria-hidden="true" />
+                      <span>Inspect</span>
+                    </button>
+                  </div>
+                </ImageReveal>
 
-            return (
-              <Reveal key={facility.id} delay={index * 0.05}>
-                <article className="h-full flex flex-col mrc-glass-card mrc-glass-card-hover overflow-hidden">
-                  <div className="relative aspect-[4/3] border-b border-white/12 overflow-hidden bg-[#020B1A]">
-                    {activeView === 'schematic' && hasSchematicToggle ? (
-                      <ScientificSchematic
-                        variant={
-                          facility.schematicType === 'eis'
-                            ? 'workstation'
-                            : facility.schematicType === 'stirrer'
-                              ? 'stirrer'
-                              : 'workstation'
-                        }
-                      />
-                    ) : (
-                      <>
-                        <ScientificImage
-                          src={facility.image}
-                          alt={facility.imageAlt}
-                          className={`w-full h-full object-cover ${facility.imagePosition} transition-transform duration-500 hover:scale-[1.03]`}
-                        />
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setLightbox({
-                              src: facility.image,
-                              title: facility.title,
-                              caption: facility.imageAlt,
-                            })
-                          }
-                          aria-label={`Enlarge photograph of ${facility.title}`}
-                          className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-mono bg-[#031024]/90 text-white border border-white/25 hover:bg-[#0A66C2] transition-colors cursor-pointer"
-                        >
-                          <Expand className="w-3 h-3" aria-hidden="true" />
-                          <span>Inspect Photo</span>
-                        </button>
-                      </>
-                    )}
-
-                    <div className="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-mono tracking-wider uppercase bg-[#031024]/88 text-[#E2E8F0] border border-white/15">
-                      {activeView === 'schematic'
-                        ? 'SCIENTIFIC MODEL'
-                        : facility.equipmentTag}
-                    </div>
+                <div className="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+                  <div>
+                    <p className="font-mono text-xs font-semibold tracking-wider uppercase text-[#1477B8] mb-2">
+                      Facility {facility.number}
+                    </p>
+                    <h3 className="font-serif font-bold text-xl sm:text-2xl text-[#061D35] leading-snug mb-3">
+                      {facility.title}
+                    </h3>
+                    <p className="text-sm sm:text-base text-[#4A5B6E] leading-relaxed mb-5">
+                      {facility.description}
+                    </p>
                   </div>
 
-                  <div className="p-7 flex-1 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between gap-4 mb-3">
-                        <span className="font-mono text-xs font-semibold tracking-wider uppercase text-[#22D3EE] tabular-nums">
-                          Facility {facility.number}
-                        </span>
-                        <div className="flex items-center gap-3">
-                          {hasSchematicToggle && (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setViewMode((prev) => ({
-                                  ...prev,
-                                  [facility.id]:
-                                    activeView === 'photo' ? 'schematic' : 'photo',
-                                }))
-                              }
-                              className="text-[11px] font-mono px-2.5 py-1 border border-[#38BDF8]/30 text-[#93C5FD] hover:bg-[#0A66C2]/30 hover:text-white transition-colors cursor-pointer"
-                            >
-                              {activeView === 'photo'
-                                ? 'View Schematic'
-                                : 'View Lab Photo'}
-                            </button>
-                          )}
-                          <Icon
-                            className="w-5 h-5 text-[#38BDF8] stroke-[1.6]"
-                            aria-hidden="true"
-                          />
-                        </div>
-                      </div>
-
-                      <h3 className="font-serif font-bold text-lg sm:text-xl text-white leading-snug mb-3">
-                        {facility.number}. {facility.title}
-                      </h3>
-
-                      <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed mb-5">
-                        {facility.description}
-                      </p>
-                    </div>
-
-                    <ul className="pt-4 border-t border-white/12 space-y-1.5 text-xs text-[#94A3B8]">
-                      {facility.specs.map((spec) => (
-                        <li key={spec} className="flex items-start gap-2">
-                          <span className="font-mono text-[#22D3EE]">·</span>
-                          <span>{spec}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              </Reveal>
-            );
-          })}
+                  <ul className="pt-4 border-t border-[#DDE5EE] space-y-1.5 text-xs sm:text-sm text-[#0D1B2A]">
+                    {facility.specs.map((spec) => (
+                      <li key={spec} className="flex items-start gap-2">
+                        <span className="font-mono text-[#00A6C7]">—</span>
+                        <span>{spec}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            </Reveal>
+          ))}
         </div>
 
-        {/* Authentic MRC Laboratory Photographic Documentation Strip */}
-        <Reveal delay={0.1}>
-          <div className="mt-12 pt-10 border-t border-white/12">
-            <div className="flex items-center justify-between gap-4 mb-6">
-              <div className="flex items-center gap-2.5">
-                <Camera className="w-4 h-4 text-[#38BDF8]" aria-hidden="true" />
-                <h3 className="font-serif font-bold text-lg text-white">
-                  Documentary Laboratory Gallery · Coimbatore
+        {/* Full-Width Editorial Photographic Gallery */}
+        <Reveal delay={0.08}>
+          <div className="mt-16 pt-12 border-t border-[#DDE5EE]">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+              <div>
+                <p className="text-xs font-mono tracking-[0.16em] uppercase text-[#1477B8] mb-1.5">
+                  Photographic Documentation
+                </p>
+                <h3 className="font-serif font-bold text-2xl text-[#061D35]">
+                  MRC Laboratory &amp; Archive Gallery
                 </h3>
               </div>
-              <span className="text-xs font-mono text-[#94A3B8] hidden sm:inline">
-                CLICK ANY PHOTOGRAPH TO INSPECT
-              </span>
+              <p className="text-xs font-mono text-[#4A5B6E]">
+                SELECT ANY PHOTOGRAPH FOR FULL RESOLUTION VIEW
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {LAB_GALLERY_PHOTOS.map((photo) => (
                 <button
                   key={photo.id}
@@ -208,20 +138,20 @@ export function Facilities() {
                       caption: photo.caption,
                     })
                   }
-                  className="group text-left mrc-glass-card mrc-glass-card-hover cursor-pointer flex flex-col overflow-hidden"
+                  className="group text-left bg-white border border-[#DDE5EE] hover:border-[#1477B8] transition-colors cursor-pointer flex flex-col overflow-hidden"
                 >
-                  <div className="aspect-[4/3] w-full overflow-hidden border-b border-white/12 bg-[#020B1A]">
+                  <div className="aspect-[16/11] w-full overflow-hidden border-b border-[#DDE5EE] bg-[#061D35]">
                     <ScientificImage
                       src={photo.src}
                       alt={photo.title}
-                      className={`w-full h-full object-cover ${photo.position} transition-transform duration-500 group-hover:scale-[1.04]`}
+                      className={`w-full h-full object-cover ${photo.position} transition-transform duration-700 ease-out group-hover:scale-[1.04]`}
                     />
                   </div>
-                  <div className="p-4">
-                    <p className="font-serif font-bold text-sm text-white group-hover:text-[#38BDF8] transition-colors">
+                  <div className="p-5">
+                    <p className="font-serif font-bold text-base text-[#061D35] group-hover:text-[#1477B8] transition-colors">
                       {photo.title}
                     </p>
-                    <p className="mt-1 text-xs text-[#94A3B8] leading-relaxed">
+                    <p className="mt-1.5 text-xs sm:text-sm text-[#4A5B6E] leading-relaxed">
                       {photo.caption}
                     </p>
                   </div>
@@ -232,40 +162,40 @@ export function Facilities() {
         </Reveal>
       </div>
 
-      {/* Accessible Full-Resolution Photo Lightbox */}
+      {/* Accessible Full-Screen Photo Lightbox */}
       {lightbox && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={lightbox.title}
-          className="fixed inset-0 z-50 bg-[#020B1A]/92 flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-[#061D35]/90 flex items-center justify-center p-4 sm:p-6"
           onClick={() => setLightbox(null)}
         >
           <div
-            className="bg-[#061836] border border-[#38BDF8]/35 max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden"
+            className="bg-white border border-[#DDE5EE] max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-5 py-3.5 border-b border-white/12 flex items-center justify-between gap-4">
-              <p className="font-serif font-bold text-sm sm:text-base text-white truncate">
+            <div className="px-5 py-3.5 border-b border-[#DDE5EE] flex items-center justify-between gap-4">
+              <p className="font-serif font-bold text-sm sm:text-base text-[#061D35] truncate">
                 {lightbox.title}
               </p>
               <button
                 type="button"
                 onClick={() => setLightbox(null)}
                 aria-label="Close photograph preview"
-                className="w-9 h-9 inline-flex items-center justify-center text-[#CBD5E1] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="w-9 h-9 inline-flex items-center justify-center text-[#4A5B6E] hover:text-[#061D35] hover:bg-[#F4F7FA] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
-            <div className="p-4 bg-[#020B1A] overflow-auto flex items-center justify-center">
+            <div className="p-4 bg-[#061D35] overflow-auto flex items-center justify-center">
               <img
                 src={lightbox.src}
                 alt={lightbox.title}
-                className="max-h-[70vh] w-auto object-contain"
+                className="max-h-[72vh] w-auto object-contain"
               />
             </div>
-            <div className="px-5 py-3 bg-[#041326] border-t border-white/12 text-xs text-[#CBD5E1]">
+            <div className="px-5 py-3.5 bg-[#F4F7FA] border-t border-[#DDE5EE] text-xs sm:text-sm text-[#4A5B6E]">
               {lightbox.caption}
             </div>
           </div>

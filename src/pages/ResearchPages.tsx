@@ -1,8 +1,9 @@
 import { ArrowRight } from 'lucide-react';
 import { Founder } from '../components/Founder';
 import { ResearchAreas } from '../components/ResearchAreas';
-import { ResearchIllustration } from '../components/ResearchIllustrations';
 import { Facilities } from '../components/Facilities';
+import { ScientificImage } from '../components/ScientificImage';
+import { MRC_ASSETS } from '../lib/constants';
 import type { RoutePath } from '../lib/seo';
 
 interface ResearchPagesProps {
@@ -13,7 +14,9 @@ interface ResearchPagesProps {
 const RESEARCH_DETAILS = {
   '/research/solid-state-electrolytes': {
     title: 'Solid-State Electrolytes',
-    illustration: 'electrolyte' as const,
+    image: MRC_ASSETS.labPelletPress,
+    imagePosition: 'object-center',
+    imageAlt: 'Hydraulic pellet press compacting solid-state electrolyte discs at MRC Coimbatore',
     summary:
       'Solid-state electrolytes conduct ions through a solid medium and are studied as safer, thermally stable alternatives to volatile liquid electrolytes in electrochemical energy-storage systems.',
     sections: [
@@ -33,7 +36,9 @@ const RESEARCH_DETAILS = {
   },
   '/research/advanced-battery-technologies': {
     title: 'Advanced Battery Technologies',
-    illustration: 'battery' as const,
+    image: MRC_ASSETS.labPowerLoad,
+    imagePosition: 'object-[center_60%]',
+    imageAlt: 'DC regulated power supply and electronic load testing battery cells at MRC',
     summary:
       'Battery research studies electrode and solid-electrolyte materials and electrochemical processes governing charge storage, open-circuit stability, and cycle retention.',
     sections: [
@@ -53,7 +58,9 @@ const RESEARCH_DETAILS = {
   },
   '/research/supercapacitors-pseudocapacitors': {
     title: 'Supercapacitors & Pseudocapacitors',
-    illustration: 'supercapacitor' as const,
+    image: MRC_ASSETS.labImpedanceWorkstation,
+    imagePosition: 'object-[center_58%]',
+    imageAlt: 'Electrochemical impedance spectroscopy workstation at MRC Coimbatore',
     summary:
       'Supercapacitors store energy through interfacial electrostatic charge separation and, in pseudocapacitive materials, rapid reversible surface or near-surface faradaic processes.',
     sections: [
@@ -73,7 +80,9 @@ const RESEARCH_DETAILS = {
   },
   '/research/functional-polymers-nanocomposites': {
     title: 'Functional Polymers & Nanocomposites',
-    illustration: 'polymer' as const,
+    image: MRC_ASSETS.labStirringAndOvens,
+    imagePosition: 'object-[center_52%]',
+    imageAlt: 'Multi-station stirring and laboratory drying ovens for polymer synthesis at MRC',
     summary:
       'Functional polymers, bio-derived polymer hosts, and ceramic nanocomposites are investigated for tunable ionic, electrical, thermal, and mechanical performance.',
     sections: [
@@ -93,7 +102,9 @@ const RESEARCH_DETAILS = {
   },
   '/research/fuel-cells-clean-hydrogen': {
     title: 'Fuel Cells & Clean Hydrogen',
-    illustration: 'fuelcell' as const,
+    image: MRC_ASSETS.labFuelCellBench,
+    imagePosition: 'object-[center_62%]',
+    imageAlt: 'Nafion 212 proton-exchange membrane test rig and electronic load at MRC Coimbatore',
     summary:
       'Fuel-cell research examines electrochemical conversion of hydrogen and clean fuels, focusing on proton- and anion-exchange membranes, electrocatalysts, and polarization performance.',
     sections: [
@@ -113,7 +124,9 @@ const RESEARCH_DETAILS = {
   },
   '/research/electrochemical-impedance-spectroscopy': {
     title: 'Electrochemical Impedance Spectroscopy',
-    illustration: 'electrolyte' as const,
+    image: MRC_ASSETS.labImpedanceWorkstation,
+    imagePosition: 'object-[center_58%]',
+    imageAlt: 'Impedance spectroscopy analyzer and logging PC at MRC Coimbatore',
     summary:
       'Electrochemical impedance spectroscopy (EIS) applies small-amplitude sinusoidal perturbations across wide frequency ranges to resolve bulk, grain-boundary, and interfacial processes.',
     sections: [
@@ -136,13 +149,13 @@ const RESEARCH_DETAILS = {
 export function ResearchLandingPage({ onNavigate }: ResearchPagesProps) {
   return (
     <>
-      <section className="bg-[#041326] text-white py-14 lg:py-20 border-b border-white/10">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-mono tracking-[0.16em] uppercase text-[#22D3EE] mb-3">
+      <section className="bg-[#061D35] text-white py-14 lg:py-20 border-b border-[#092D50]">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-mono tracking-[0.18em] uppercase text-[#00A6C7] mb-3">
             Research Programmes · Coimbatore
           </p>
           <h1 className="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight">
-            Advanced Materials Research &amp; Clean Energy Science
+            Areas of Scientific Research
           </h1>
           <p className="mt-4 text-base sm:text-lg text-[#CBD5E1] max-w-2xl leading-relaxed">
             Explore MRC’s five core research divisions in solid-state ionics, functional polymers, energy storage cells, and electrochemical characterization.
@@ -161,12 +174,12 @@ export function ResearchDetailPage({ path, onNavigate }: ResearchPagesProps) {
 
   return (
     <article>
-      <header className="bg-[#041326] text-white py-14 lg:py-18 border-b border-white/10">
+      <header className="bg-[#061D35] text-white py-14 lg:py-20 border-b border-[#092D50]">
         <div className="max-w-[980px] mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-mono tracking-[0.16em] uppercase text-[#22D3EE] mb-3">
+          <p className="text-xs font-mono tracking-[0.18em] uppercase text-[#00A6C7] mb-3">
             MRC Research Division · Coimbatore
           </p>
-          <h1 className="font-serif font-bold text-3xl sm:text-4xl leading-tight">
+          <h1 className="font-serif font-bold text-3xl sm:text-4xl lg:text-[2.75rem] leading-tight">
             {detail.title}
           </h1>
           <p className="mt-4 text-base sm:text-lg text-[#CBD5E1] max-w-3xl leading-relaxed">
@@ -175,24 +188,29 @@ export function ResearchDetailPage({ path, onNavigate }: ResearchPagesProps) {
         </div>
       </header>
       <div className="max-w-[980px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="mb-10 border border-[#38BDF8]/25 overflow-hidden min-h-[280px]">
-          <ResearchIllustration variant={detail.illustration} />
+        <div className="mb-10 aspect-[16/9] border border-[#DDE5EE] overflow-hidden bg-[#061D35]">
+          <ScientificImage
+            src={detail.image}
+            alt={detail.imageAlt}
+            className={`w-full h-full object-cover ${detail.imagePosition}`}
+            eager
+          />
         </div>
         <div className="space-y-8">
           {detail.sections.map(([heading, content]) => (
-            <section key={heading} className="border-b border-white/12 pb-7 last:border-b-0">
-              <h2 className="font-serif font-bold text-xl sm:text-2xl text-white mb-3">
+            <section key={heading} className="border-b border-[#DDE5EE] pb-7 last:border-b-0">
+              <h2 className="font-serif font-bold text-xl sm:text-2xl text-[#061D35] mb-3">
                 {heading}
               </h2>
-              <p className="text-base text-[#CBD5E1] leading-relaxed">{content}</p>
+              <p className="text-base text-[#4A5B6E] leading-relaxed">{content}</p>
             </section>
           ))}
         </div>
-        <div className="mt-10 border-t border-white/12 pt-7 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <div className="mt-10 border-t border-[#DDE5EE] pt-7 flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <button
             type="button"
             onClick={() => onNavigate('/contact')}
-            className="inline-flex items-center gap-2 px-5 py-3 bg-white text-[#031024] text-sm font-medium hover:bg-[#EAF6FF] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-[#092D50] text-white text-sm font-medium hover:bg-[#1477B8] transition-colors cursor-pointer"
           >
             <span>Contact MRC About {detail.title}</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -200,7 +218,7 @@ export function ResearchDetailPage({ path, onNavigate }: ResearchPagesProps) {
           <button
             type="button"
             onClick={() => onNavigate('/research')}
-            className="text-sm font-medium text-[#38BDF8] hover:text-white cursor-pointer"
+            className="text-sm font-medium text-[#092D50] hover:text-[#1477B8] cursor-pointer"
           >
             Explore All Research Areas →
           </button>
@@ -213,12 +231,12 @@ export function ResearchDetailPage({ path, onNavigate }: ResearchPagesProps) {
 export function FounderPage({ onNavigate }: ResearchPagesProps) {
   return (
     <>
-      <section className="bg-[#041326] text-white py-14 lg:py-18 border-b border-white/10">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-mono tracking-[0.16em] uppercase text-[#22D3EE] mb-3">
-            Academic Leadership Profile
+      <section className="bg-[#061D35] text-white py-12 lg:py-16 border-b border-white/15">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-mono tracking-[0.18em] uppercase text-[#00A6C7] mb-2">
+            Faculty &amp; Academic Profile
           </p>
-          <h1 className="font-serif font-bold text-3xl sm:text-4xl leading-tight">
+          <h1 className="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight">
             Prof. S. Selvasekarapandian
           </h1>
           <p className="mt-3 text-base text-[#CBD5E1]">

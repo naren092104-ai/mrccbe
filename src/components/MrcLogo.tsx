@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { MRC_ASSETS } from '../lib/constants';
 
 interface MrcLogoProps {
@@ -18,18 +19,25 @@ export function MrcLogo({
   onDark = false,
   className = '',
 }: MrcLogoProps) {
+  const [src, setSrc] = useState<string>(MRC_ASSETS.logo);
+
   return (
     <div
-      className={`${SIZE_CLASSES[size]} rounded-full overflow-hidden shrink-0 bg-[#0086C9] ${
+      className={`${SIZE_CLASSES[size]} rounded-full overflow-hidden shrink-0 bg-[#061D35] ${
         onDark
           ? 'ring-1 ring-white/25'
-          : 'ring-1 ring-[#073B70]/15'
+          : 'ring-1 ring-[#092D50]/20'
       } ${className}`}
     >
       <img
-        src={MRC_ASSETS.logo}
+        src={src}
         alt="Materials Research Center (MRC), Coimbatore — Official Emblem"
-        className="w-full h-full object-contain block"
+        onError={() => {
+          if (src !== MRC_ASSETS.logoFallback) {
+            setSrc(MRC_ASSETS.logoFallback);
+          }
+        }}
+        className="w-full h-full object-cover block"
         decoding="async"
       />
     </div>

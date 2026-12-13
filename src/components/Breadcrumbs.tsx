@@ -13,19 +13,19 @@ export function Breadcrumbs({ pathname, onNavigate }: BreadcrumbsProps) {
   const items: { label: string; href: RoutePath }[] = [
     { label: 'Home', href: '/' },
     ...(isResearchDetail
-      ? [{ label: 'Research', href: '/research' as RoutePath }]
+      ? [{ label: 'Research Areas', href: '/research' as RoutePath }]
       : []),
     { label: page.title.split('|')[0].trim(), href: page.path as RoutePath },
   ];
 
   return (
-    <nav aria-label="Breadcrumb" className="bg-[#031024] border-b border-white/10">
-      <ol className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center gap-2 text-xs text-[#94A3B8]">
+    <nav aria-label="Breadcrumb" className="bg-[#F4F7FA] border-b border-[#DDE5EE]">
+      <ol className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center gap-2 text-xs text-[#4A5B6E]">
         {items.map((item, index) => (
           <li key={item.href} className="flex items-center gap-2">
-            {index > 0 && <span aria-hidden="true" className="text-white/30">›</span>}
+            {index > 0 && <span aria-hidden="true" className="text-[#94A3B8]">/</span>}
             {index === items.length - 1 ? (
-              <span aria-current="page" className="font-medium text-white">
+              <span aria-current="page" className="font-medium text-[#092D50]">
                 {item.label}
               </span>
             ) : (
@@ -37,7 +37,7 @@ export function Breadcrumbs({ pathname, onNavigate }: BreadcrumbsProps) {
                     onNavigate(item.href);
                   }
                 }}
-                className="hover:text-[#38BDF8] transition-colors"
+                className="hover:text-[#1477B8] transition-colors"
               >
                 {item.label}
               </a>

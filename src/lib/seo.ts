@@ -6,23 +6,23 @@ export interface PageSeo {
   noIndex?: boolean;
 }
 
-const SITE_ORIGIN = 'https://mrccbe.in';
+const SITE_ORIGIN = 'https://www.mrccbe.in';
 const LOGO_URL = `${SITE_ORIGIN}/assets/webp/mrc-logo.jpeg`;
 
 export const SEO_PAGES = {
   '/': {
     path: '/',
     title:
-      'Materials Research Center Coimbatore | MRC – Solid State Ionics & Battery Research Laboratory',
+      'Materials Research Center Coimbatore | Advanced Materials & Solid State Ionics Research',
     description:
-      'Materials Research Center (MRC), Coimbatore, Tamil Nadu — an advanced materials research laboratory specializing in solid-state ionics research, battery technologies, electrochemical characterization, and clean energy research in India.',
+      'Materials Research Center Coimbatore (Materials Research Lab Coimbatore) conducts Advanced Materials Research, Solid State Ionics Research, Battery Research Laboratory testing, and Electrochemical Characterization in Tamil Nadu, India.',
   },
   '/about': {
     path: '/about',
     title:
-      'About MRC | Materials Research Centre Coimbatore & Materials Research Laboratory Tamil Nadu',
+      'About MRC | Materials Research Centre Coimbatore & Materials Research Lab Coimbatore',
     description:
-      'Learn about Material Research Center (MRC) in Ramanathapuram, Coimbatore: institutional overview, research philosophy, electrochemical characterization, and academic leadership in Tamil Nadu.',
+      'Learn about Materials Research Centre Coimbatore (MRC) in Ramanathapuram: institutional overview, research philosophy, electrochemical characterization, and academic leadership.',
   },
   '/research': {
     path: '/research',
@@ -229,7 +229,7 @@ export function renderStructuredData(pathname: string): string {
       '@type': 'WebSite',
       '@id': `${SITE_ORIGIN}/#website`,
       url: SITE_ORIGIN,
-      name: 'Materials Research Center (MRC) — mrccbe.in',
+      name: 'Materials Research Center (MRC) — www.mrccbe.in',
       publisher: { '@id': organizationId },
       inLanguage: 'en-IN',
     },

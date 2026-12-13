@@ -1,15 +1,12 @@
-import { getWhatsAppUrl } from '../lib/constants';
-
 export function WhatsAppButton() {
   return (
     <a
-      href={getWhatsAppUrl()}
+      href="https://wa.me/919786854955"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp with Materials Research Center"
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2.5 pl-3.5 pr-4 py-2.5 bg-[#1B873F] hover:bg-[#166F33] text-white text-sm font-medium shadow-[0_6px_20px_rgba(7,59,112,0.22)] border border-white/20 transition-colors"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2.5 pl-3.5 pr-4 py-2.5 bg-[#1B873F] hover:bg-[#156930] text-white text-sm font-medium shadow-[0_6px_20px_rgba(6,29,53,0.22)] border border-white/20 transition-colors"
     >
-      {/* Official WhatsApp Glyph */}
       <svg
         viewBox="0 0 32 32"
         className="w-5 h-5 shrink-0 fill-current"

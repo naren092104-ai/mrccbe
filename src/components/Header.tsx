@@ -12,24 +12,24 @@ interface HeaderProps {
 export function Header({ currentPath, activeHash, onNavigate }: HeaderProps) {
   return (
     <>
-      {/* Top Institutional Contact Strip */}
-      <div className="bg-[#020B1A] text-white border-b border-white/10">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 text-xs">
-          <div className="flex items-center gap-2 text-[#94A3B8]">
-            <MapPin className="w-3.5 h-3.5 shrink-0 text-[#38BDF8]" aria-hidden="true" />
+      {/* Top Institutional Bar */}
+      <div className="bg-[#061D35] text-white border-b border-[#092D50]">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 text-xs">
+          <div className="flex items-center gap-2 text-[#CBD5E1]">
+            <MapPin className="w-3.5 h-3.5 shrink-0 text-[#00A6C7]" aria-hidden="true" />
             <span>{MRC_CONTACT.cityRegion}</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <a
               href={MRC_CONTACT.emailHref}
-              className="inline-flex items-center gap-1.5 text-[#CBD5E1] hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 text-[#E2E8F0] hover:text-white transition-colors"
             >
-              <Mail className="w-3.5 h-3.5 shrink-0 text-[#38BDF8]" aria-hidden="true" />
+              <Mail className="w-3.5 h-3.5 shrink-0 text-[#00A6C7]" aria-hidden="true" />
               <span className="break-all sm:break-normal">{MRC_CONTACT.email}</span>
             </a>
 
-            <span className="hidden sm:inline text-white/20" aria-hidden="true">
+            <span className="hidden sm:inline text-white/25" aria-hidden="true">
               |
             </span>
 
@@ -37,7 +37,7 @@ export function Header({ currentPath, activeHash, onNavigate }: HeaderProps) {
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-[#CBD5E1] hover:text-white transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-[#E2E8F0] hover:text-white transition-colors whitespace-nowrap"
             >
               <MessageCircle className="w-3.5 h-3.5 shrink-0 text-[#4ADE80]" aria-hidden="true" />
               <span className="tabular-nums">WhatsApp: {MRC_CONTACT.phoneDisplay}</span>
@@ -46,7 +46,7 @@ export function Header({ currentPath, activeHash, onNavigate }: HeaderProps) {
         </div>
       </div>
 
-      {/* Primary Sticky Navigation */}
+      {/* Primary Sticky Academic Navigation */}
       <Navbar
         currentPath={currentPath}
         activeHash={activeHash}

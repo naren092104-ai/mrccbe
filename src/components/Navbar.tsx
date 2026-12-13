@@ -18,13 +18,13 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: 'Home', path: '/' },
-  { label: 'About MRC', path: '/about' },
-  { label: 'Research Areas', path: '/', sectionId: 'research-areas' },
-  { label: 'Facilities', path: '/', sectionId: 'facilities' },
-  { label: 'Publications', path: '/publications' },
   { label: 'Founder', path: '/', sectionId: 'founder' },
-  { label: 'Contact', path: '/contact' },
+  { label: 'About MRC', path: '/about', sectionId: undefined },
+  { label: 'Research', path: '/research', sectionId: undefined },
+  { label: 'Facilities', path: '/', sectionId: 'facilities' },
+  { label: 'Services', path: '/', sectionId: 'services' },
+  { label: 'Publications', path: '/publications', sectionId: undefined },
+  { label: 'Activities', path: '/', sectionId: 'activities' },
 ];
 
 export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
@@ -51,15 +51,27 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
   }, [mobileOpen]);
 
   const isActive = (item: NavItem): boolean => {
+    if (item.label === 'Founder') {
+      return (
+        currentPath === '/founder' ||
+        (currentPath === '/' && (!activeHash || activeHash === 'founder'))
+      );
+    }
+    if (item.label === 'About MRC') {
+      return (
+        currentPath === '/about' ||
+        (currentPath === '/' && activeHash === 'about-mrc')
+      );
+    }
+    if (item.label === 'Research') {
+      return (
+        currentPath.startsWith('/research') ||
+        (currentPath === '/' && activeHash === 'research-areas')
+      );
+    }
     if (item.sectionId) {
       return currentPath === '/' && activeHash === item.sectionId;
     }
-    if (item.path === '/') {
-      return currentPath === '/' && !activeHash;
-    }
-    if (item.path === '/about' && currentPath === '/about') return true;
-    if (item.path === '/publications' && currentPath === '/publications') return true;
-    if (item.path === '/contact' && currentPath === '/contact') return true;
     return currentPath === item.path;
   };
 
@@ -69,17 +81,25 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
   ) => {
     event.preventDefault();
     setMobileOpen(false);
+    if (item.label === 'About MRC' && currentPath === '/') {
+      onNavigate('/', 'about-mrc');
+      return;
+    }
+    if (item.label === 'Research' && currentPath === '/') {
+      onNavigate('/', 'research-areas');
+      return;
+    }
     onNavigate(item.path, item.sectionId);
   };
 
   return (
     <header
-      className={`sticky top-0 z-40 bg-[#031024] border-b border-white/12 transition-shadow duration-200 ${
-        scrolled ? 'shadow-[0_6px_20px_rgba(2,8,20,0.55)]' : 'shadow-none'
+      className={`sticky top-0 z-40 bg-white border-b border-[#DDE5EE] transition-shadow duration-200 ${
+        scrolled ? 'shadow-[0_4px_20px_rgba(6,29,53,0.08)]' : 'shadow-none'
       }`}
     >
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-[70px] flex items-center justify-between gap-4 lg:gap-8">
-        {/* Brand Zone */}
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[74px] flex items-center justify-between gap-4 lg:gap-8">
+        {/* Brand Zone: Official Unmodified MRC Logo */}
         <a
           href="/"
           onClick={(e) => {
@@ -87,21 +107,21 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
             setMobileOpen(false);
             onNavigate('/');
           }}
-          className="flex items-center gap-3 shrink-0 group"
+          className="flex items-center gap-3.5 shrink-0 group"
           aria-label="Materials Research Center Home"
         >
-          <MrcLogo size="md" onDark />
+          <MrcLogo size="md" />
           <div className="flex flex-col">
-            <span className="font-serif font-bold text-white text-sm sm:text-base tracking-tight whitespace-nowrap group-hover:text-[#38BDF8] transition-colors">
+            <span className="font-serif font-bold text-[#061D35] text-base sm:text-lg tracking-tight whitespace-nowrap group-hover:text-[#1477B8] transition-colors">
               Materials Research Center
             </span>
-            <span className="hidden sm:block text-[10px] font-mono tracking-[0.16em] uppercase text-[#93C5FD]">
-              MRC · Coimbatore
+            <span className="hidden sm:block text-[10px] font-mono tracking-[0.16em] uppercase text-[#4A5B6E]">
+              Coimbatore · India
             </span>
           </div>
         </a>
 
-        {/* Desktop Navigation Links */}
+        {/* Desktop Navigation Links Matching Content Hierarchy 1 -> 8 */}
         <nav
           aria-label="Primary navigation"
           className="hidden xl:flex items-center gap-6"
@@ -119,8 +139,8 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
                 aria-current={active ? 'page' : undefined}
                 className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
                   active
-                    ? 'text-white font-semibold'
-                    : 'text-[#CBD5E1] hover:text-white'
+                    ? 'text-[#092D50] font-semibold'
+                    : 'text-[#4A5B6E] hover:text-[#092D50]'
                 }`}
               >
                 {item.label}
@@ -129,7 +149,7 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
                     layoutId="nav-active-indicator"
                     aria-hidden="true"
                     transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                    className="absolute left-0 right-0 bottom-0 h-[2px] bg-[#38BDF8]"
+                    className="absolute left-0 right-0 bottom-0 h-[2px] bg-[#1477B8]"
                   />
                 )}
               </a>
@@ -137,18 +157,22 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
           })}
         </nav>
 
-        {/* Primary CTA + Mobile Trigger */}
+        {/* Contact CTA + Mobile Trigger */}
         <div className="flex items-center gap-3 shrink-0">
           <a
             href="/contact"
             onClick={(e) => {
               e.preventDefault();
               setMobileOpen(false);
-              onNavigate('/contact');
+              if (currentPath === '/') {
+                onNavigate('/', 'contact');
+              } else {
+                onNavigate('/contact');
+              }
             }}
-            className="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#0A66C2]/30 border border-[#38BDF8]/50 hover:bg-[#0A66C2] hover:border-[#38BDF8] transition-colors whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#092D50] hover:bg-[#1477B8] transition-colors whitespace-nowrap shrink-0"
           >
-            <span>Contact Us</span>
+            <span>Contact</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </a>
 
@@ -158,7 +182,7 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="xl:hidden inline-flex items-center justify-center w-11 h-11 text-white border border-white/20 hover:bg-white/10 transition-colors"
+            className="xl:hidden inline-flex items-center justify-center w-11 h-11 text-[#092D50] border border-[#DDE5EE] hover:bg-[#F4F7FA] transition-colors"
           >
             {mobileOpen ? (
               <X className="w-5 h-5" aria-hidden="true" />
@@ -169,20 +193,20 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
         </div>
       </div>
 
-      {/* Responsive Mobile Navigation Drawer */}
+      {/* Dedicated Mobile Navigation Drawer */}
       {mobileOpen && (
         <div
           id="mobile-navigation-drawer"
-          className="xl:hidden bg-[#041326] border-t border-white/12 shadow-xl"
+          className="xl:hidden bg-white border-t border-[#DDE5EE] shadow-xl"
         >
-          <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-5 space-y-5">
-            <div className="flex items-center gap-3 pb-4 border-b border-white/12">
-              <MrcLogo size="sm" onDark />
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-5 space-y-5">
+            <div className="flex items-center gap-3 pb-4 border-b border-[#DDE5EE]">
+              <MrcLogo size="sm" />
               <div className="min-w-0">
-                <p className="font-serif font-bold text-sm text-white truncate">
+                <p className="font-serif font-bold text-sm text-[#061D35] truncate">
                   {MRC_CONTACT.organizationName}
                 </p>
-                <p className="text-xs text-[#94A3B8] truncate">
+                <p className="text-xs text-[#4A5B6E] truncate">
                   {MRC_CONTACT.cityRegion}
                 </p>
               </div>
@@ -200,16 +224,16 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
                     href={href}
                     onClick={(e) => handleLinkClick(e, item)}
                     aria-current={active ? 'page' : undefined}
-                    className={`px-3 py-3 text-sm font-medium border-b border-white/10 flex items-center justify-between ${
+                    className={`px-3 py-3 text-sm font-medium border-b border-[#F4F7FA] flex items-center justify-between ${
                       active
-                        ? 'text-white bg-[#0A66C2]/25 font-semibold'
-                        : 'text-[#CBD5E1] hover:bg-white/5'
+                        ? 'text-[#092D50] bg-[#F4F7FA] font-semibold'
+                        : 'text-[#0D1B2A] hover:bg-[#F4F7FA]/60'
                     }`}
                   >
                     <span>{item.label}</span>
                     {active && (
-                      <span className="text-xs font-mono text-[#38BDF8]">
-                        Active
+                      <span className="text-xs font-mono text-[#1477B8]">
+                        Current
                       </span>
                     )}
                   </a>
@@ -223,36 +247,40 @@ export function Navbar({ currentPath, activeHash, onNavigate }: NavbarProps) {
                 onClick={(e) => {
                   e.preventDefault();
                   setMobileOpen(false);
-                  onNavigate('/contact');
+                  if (currentPath === '/') {
+                    onNavigate('/', 'contact');
+                  } else {
+                    onNavigate('/contact');
+                  }
                 }}
-                className="w-full inline-flex items-center justify-center px-5 py-3 text-sm font-medium text-white bg-[#0A66C2] hover:bg-[#1D8FE1] transition-colors"
+                className="w-full inline-flex items-center justify-center px-5 py-3 text-sm font-medium text-white bg-[#092D50] hover:bg-[#1477B8] transition-colors"
               >
-                Contact Us
+                Contact Laboratory
               </a>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-white/12">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-[#DDE5EE]">
                 <a
                   href={MRC_CONTACT.phoneHref}
-                  className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-medium text-white bg-white/5 border border-white/15 hover:bg-white/10"
+                  className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-medium text-[#092D50] bg-[#F4F7FA] border border-[#DDE5EE] hover:border-[#1477B8]"
                 >
-                  <Phone className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
+                  <Phone className="w-3.5 h-3.5 text-[#1477B8]" aria-hidden="true" />
                   <span className="tabular-nums">{MRC_CONTACT.phoneDisplay}</span>
                 </a>
                 <a
                   href={MRC_CONTACT.emailHref}
-                  className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-medium text-white bg-white/5 border border-white/15 hover:bg-white/10"
+                  className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-medium text-[#092D50] bg-[#F4F7FA] border border-[#DDE5EE] hover:border-[#1477B8]"
                 >
-                  <Mail className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
+                  <Mail className="w-3.5 h-3.5 text-[#1477B8]" aria-hidden="true" />
                   <span>Email MRC</span>
                 </a>
                 <a
                   href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-medium text-white bg-[#1E8E43] hover:bg-[#187637]"
+                  className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-medium text-white bg-[#1E8E43] hover:bg-[#176E33]"
                 >
                   <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Chat on WhatsApp</span>
+                  <span>WhatsApp</span>
                 </a>
               </div>
             </div>

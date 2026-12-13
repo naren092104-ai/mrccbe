@@ -1,62 +1,25 @@
 import { useEffect, useState } from 'react';
 import {
+  ArrowDown,
+  ArrowRight,
   Award,
   BookOpen,
-  Clock,
   ExternalLink,
-  FlaskConical,
   GraduationCap,
-  Users,
   X,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { FOUNDER_PROFILE } from '../data/researchAreas';
 import { MRC_ASSETS } from '../lib/constants';
-import { AnimatedCounter } from './MotionPrimitives';
-import { Reveal } from './Reveal';
+import { AnimatedCounter, ImageReveal, MagneticButton } from './MotionPrimitives';
+import { MrcLogo } from './MrcLogo';
 import { ScientificImage } from './ScientificImage';
 import type { RoutePath } from '../hooks/useRouter';
 
 interface FounderProps {
   onNavigate?: (path: RoutePath, sectionId?: string) => void;
+  asHero?: boolean;
 }
-
-interface FounderPhotoItem {
-  id: string;
-  src: string;
-  title: string;
-  caption: string;
-}
-
-const FOUNDER_ACTIVITY_PHOTOS: FounderPhotoItem[] = [
-  {
-    id: 'kalam',
-    src: MRC_ASSETS.founderAbdulKalam,
-    title: 'Scientific Interaction with Dr. A.P.J. Abdul Kalam',
-    caption:
-      'Prof. S. Selvasekarapandian demonstrating experimental laboratory instrumentation to former President of India and scientist Dr. A.P.J. Abdul Kalam.',
-  },
-  {
-    id: 'medal',
-    src: MRC_ASSETS.founderGoldMedal,
-    title: 'Dr. Radhakrishnan Gold Medal Award Laureate',
-    caption:
-      'Prof. Dr. S. Selvasekarapandian holding the Dr. Radhakrishnan Gold Medal Award, commemorative shield, and citation.',
-  },
-  {
-    id: 'ceremony',
-    src: MRC_ASSETS.founderAwardCeremony,
-    title: 'National Seminar Award Presentation Ceremony',
-    caption:
-      'Award presentation at the 20th National Seminar on Contribution to Education and National Development, Chennai.',
-  },
-  {
-    id: 'cert2014',
-    src: MRC_ASSETS.founderAwardCert2014,
-    title: 'GEPRA Dr. Radhakrishnan Gold Medal Certificate (2014)',
-    caption:
-      'Official award citation presented by Global Economic Progress & Research Association (GEPRA), New Delhi, on 6th September 2014.',
-  },
-];
 
 type ModalMedia = {
   src: string;
@@ -64,9 +27,8 @@ type ModalMedia = {
   alt: string;
 } | null;
 
-export function Founder({ onNavigate }: FounderProps) {
+export function Founder({ onNavigate, asHero = false }: FounderProps) {
   const [modalMedia, setModalMedia] = useState<ModalMedia>(null);
-  const [activePhotoIndex, setActivePhotoIndex] = useState(0);
 
   useEffect(() => {
     if (!modalMedia) return;
@@ -77,334 +39,256 @@ export function Founder({ onNavigate }: FounderProps) {
     return () => window.removeEventListener('keydown', handleEsc);
   }, [modalMedia]);
 
-  const numericMetrics = [
-    { value: 409, label: 'Research Publications', icon: BookOpen },
-    { value: 34, label: 'Ph.D. Candidates Guided', icon: GraduationCap },
-    { value: 36, label: 'M.Phil. Candidates Guided', icon: Users },
-    { value: 36, label: 'Years of Research Experience', icon: Award },
-    { value: 37, label: 'Years of Teaching Experience', icon: Clock },
+  const metrics = [
+    { value: 409, label: 'Research Publications' },
+    { value: 34, label: 'Ph.D. Candidates Guided' },
+    { value: 36, label: 'M.Phil. Candidates Guided' },
+    { value: 36, label: 'Years Research Experience' },
+    { value: 37, label: 'Years Teaching Experience' },
   ];
 
-  const activePhoto = FOUNDER_ACTIVITY_PHOTOS[activePhotoIndex];
+  const HeadingTag = asHero ? 'h1' : 'h2';
 
   return (
     <section
       id="founder"
-      className="bg-[#031024] text-white border-b border-white/10 py-16 lg:py-24 scroll-mt-[72px] relative overflow-hidden"
+      className="bg-[#061D35] text-white border-b border-[#092D50] py-12 sm:py-16 lg:py-20 scroll-mt-[74px]"
     >
-      {/* Atmospheric Deep Navy & Subtle Electric Blue Ambient Lighting */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_22%_38%,rgba(14,165,233,0.22),transparent_52%),radial-gradient(ellipse_at_85%_80%,rgba(10,102,194,0.22),transparent_52%)] pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-scientific-grid-dark opacity-70 pointer-events-none"
-      />
-
-      <div className="relative max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {/* LEFT COLUMN: Editorial Title + Large Framed Original Founder Portrait */}
-            <div className="lg:col-span-4 space-y-6">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Top Institutional Masthead Strip when Section 1 is the Homepage Opening */}
+        {asHero && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 mb-10 border-b border-white/15"
+          >
+            <div className="flex items-center gap-3.5">
+              <MrcLogo size="md" onDark />
               <div>
-                <div className="inline-flex items-center gap-3 mb-2">
-                  <span className="text-xs font-mono tracking-[0.18em] uppercase text-[#38BDF8]">
-                    Academic Leadership
-                  </span>
-                  <span className="w-10 h-px bg-[#38BDF8]/60" aria-hidden="true" />
-                </div>
-                <h2 className="font-serif font-bold text-white text-3xl sm:text-4xl leading-tight">
-                  Founder &amp; Director
-                </h2>
-              </div>
-
-              {/* Luminous Deep Navy Portrait Frame (Original Facial Features Untouched) */}
-              <div className="relative p-1.5 bg-gradient-to-b from-[#38BDF8]/45 via-[#0A66C2]/30 to-[#38BDF8]/20">
-                <div className="relative bg-[#04142B] overflow-hidden border border-[#38BDF8]/30">
-                  <div className="aspect-[3/4] overflow-hidden bg-[#04142B]">
-                    <ScientificImage
-                      src={MRC_ASSETS.founderPhoto}
-                      alt="Prof. S. Selvasekarapandian, Founder & Director of Material Research Center (MRC), Coimbatore"
-                      className="w-full h-full object-cover object-top scale-[1.02]"
-                    />
-                  </div>
-                  {/* Subtle Dark Navy Bottom Fade for Engraved Nameplate Readability */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#031024] via-[#031024]/75 to-transparent"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 p-5">
-                    <p className="font-serif font-bold text-lg text-white leading-snug">
-                      {FOUNDER_PROFILE.name}
-                    </p>
-                    <p className="text-xs font-mono tracking-wider text-[#38BDF8] mt-1">
-                      Founder &amp; Director, MRC
-                    </p>
-                  </div>
-                </div>
+                <p className="text-[11px] font-mono tracking-[0.2em] uppercase text-[#00A6C7]">
+                  MATERIALS RESEARCH CENTER (MRC) · COIMBATORE, INDIA
+                </p>
+                <p className="text-xs sm:text-sm text-[#CBD5E1] mt-0.5">
+                  Advancing Functional Materials, Solid-State Ionics &amp; Clean Energy Storage
+                </p>
               </div>
             </div>
 
-            {/* RIGHT COLUMN: Name, Designations, Biography, 5 Stat Cards, Qualifications & Specializations */}
-            <div className="lg:col-span-8 space-y-6">
-              <div>
-                <h3 className="font-serif font-bold text-3xl sm:text-[2.35rem] text-white leading-tight">
-                  {FOUNDER_PROFILE.name}
-                </h3>
-                <p className="mt-1.5 text-lg font-medium text-[#38BDF8]">
-                  Emeritus Professor (Honorary)
-                </p>
+            <span className="text-[11px] font-mono tracking-[0.16em] uppercase text-white/70">
+              FOUNDER &amp; DIRECTOR PROFILE
+            </span>
+          </motion.div>
+        )}
 
-                <div className="mt-3 pl-4 border-l-2 border-[#38BDF8]/70 space-y-0.5 text-sm sm:text-base text-[#CBD5E1]">
-                  <p>Department of Physics, Bharathiar University, Coimbatore</p>
-                  <p className="font-medium text-white">
-                    Founder &amp; Director, Material Research Center (MRC)
+        {/* Primary Asymmetric Editorial Profile */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* LEFT: Prominent Original Founder Portrait */}
+          <div className="lg:col-span-5">
+            <ImageReveal>
+              <figure className="border border-white/20 bg-[#092D50]/55 p-3 sm:p-4">
+                <div className="relative aspect-[3/4] overflow-hidden bg-[#061D35] border border-white/15">
+                  <ScientificImage
+                    src={MRC_ASSETS.founderPhoto}
+                    alt="Prof. S. Selvasekarapandian, Founder & Director of Material Research Center (MRC), Coimbatore"
+                    className="w-full h-full object-cover object-top scale-[1.02]"
+                    eager={asHero}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#061D35]/85 to-transparent"
+                  />
+                </div>
+                <figcaption className="pt-4 pb-1 px-1">
+                  <p className="font-serif font-bold text-lg text-white">
+                    {FOUNDER_PROFILE.name}
                   </p>
+                  <p className="text-xs font-mono tracking-wider uppercase text-[#00A6C7] mt-1">
+                    Founder &amp; Director · Material Research Center (MRC)
+                  </p>
+                </figcaption>
+              </figure>
+            </ImageReveal>
+          </div>
+
+          {/* RIGHT: Editorial Biography, Qualifications, Specializations & CTAs */}
+          <div className="lg:col-span-7 flex flex-col justify-between space-y-8">
+            <motion.div
+              initial={asHero ? { opacity: 0, y: 12 } : false}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <p className="text-xs font-mono tracking-[0.2em] uppercase text-[#00A6C7] mb-3">
+                Academic Leadership · Founder Introduction
+              </p>
+
+              <HeadingTag className="font-serif font-bold text-white text-[clamp(2.1rem,4.2vw,3.45rem)] leading-[1.08] tracking-tight">
+                {FOUNDER_PROFILE.name}
+              </HeadingTag>
+
+              <div className="mt-5 pl-4 border-l-2 border-[#00A6C7] space-y-1.5 text-sm sm:text-base text-[#E2E8F0]">
+                <p className="font-semibold text-white">
+                  Founder &amp; Director, Material Research Center (MRC)
+                </p>
+                <p className="font-medium text-[#00A6C7]">
+                  Emeritus Professor (Honorary), Department of Physics
+                </p>
+                <p className="text-[#CBD5E1]">
+                  Bharathiar University, Coimbatore, Tamil Nadu, India
+                </p>
+              </div>
+
+              <p className="mt-6 text-base sm:text-[1.05rem] text-[#CBD5E1] leading-relaxed max-w-[62ch]">
+                With 36 years of scientific research experience and 37 years of university teaching experience, Prof. S. Selvasekarapandian founded Material Research Center (MRC) in Coimbatore to advance fundamental solid-state ionics, functional polymers, radiation physics, crystal growth, and clean energy storage—having guided 34 Ph.D. and 36 M.Phil. scholars while authoring 409 peer-reviewed research publications.
+              </p>
+
+              {/* Primary Navigation CTAs */}
+              {onNavigate && (
+                <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                  <MagneticButton
+                    type="button"
+                    onClick={() => onNavigate('/', 'research-areas')}
+                    className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm font-medium text-[#061D35] bg-white hover:bg-[#F4F7FA] transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    <span>Explore Research Expertise</span>
+                    <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  </MagneticButton>
+
+                  <MagneticButton
+                    type="button"
+                    onClick={() => onNavigate('/', 'about-mrc')}
+                    className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm font-medium text-white bg-transparent border border-white/35 hover:border-[#00A6C7] hover:bg-white/5 transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    <ArrowDown className="w-4 h-4 shrink-0 text-[#00A6C7]" aria-hidden="true" />
+                    <span>About MRC</span>
+                  </MagneticButton>
+
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/publications')}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs font-mono uppercase tracking-[0.14em] text-[#00A6C7] hover:text-white transition-colors cursor-pointer"
+                  >
+                    <BookOpen className="w-4 h-4" aria-hidden="true" />
+                    <span>409 Publications</span>
+                  </button>
+                </div>
+              )}
+            </motion.div>
+
+            {/* Educational Qualifications & Research Specialization */}
+            <div className="pt-7 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 gap-8">
+              <div>
+                <div className="flex items-center gap-2 mb-4">
+                  <GraduationCap
+                    className="w-4 h-4 text-[#00A6C7]"
+                    aria-hidden="true"
+                  />
+                  <h2 className="text-xs font-mono font-semibold uppercase tracking-[0.16em] text-white">
+                    Educational Qualifications
+                  </h2>
                 </div>
 
-                <p className="mt-5 text-sm sm:text-base text-[#CBD5E1] leading-relaxed max-w-[68ch]">
-                  With 36 years of scientific research experience and 37 years of university teaching experience, Prof. S. Selvasekarapandian has guided 34 Ph.D. candidates and 36 M.Phil. candidates while authoring 409 research publications across solid-state ionics, radiation physics, crystal growth, and clean energy materials.
-                </p>
-              </div>
-
-              {/* 5 Glass-Navy Verified Metric Cards */}
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-                {numericMetrics.map((m) => {
-                  const Icon = m.icon;
-                  return (
+                <div className="space-y-4">
+                  {FOUNDER_PROFILE.qualifications.map((qual) => (
                     <div
-                      key={m.label}
-                      className="mrc-glass-card mrc-glass-card-hover p-4 flex flex-col justify-between"
+                      key={qual.degree}
+                      className="border-b border-white/12 pb-3 last:border-b-0 last:pb-0"
                     >
-                      <Icon
-                        className="w-4 h-4 text-[#38BDF8] mb-2.5 stroke-[1.6]"
-                        aria-hidden="true"
-                      />
-                      <div>
-                        <p className="font-mono text-2xl sm:text-3xl font-bold text-white leading-none">
-                          <AnimatedCounter target={m.value} />
+                      <div className="flex items-baseline justify-between gap-2">
+                        <p className="font-serif font-bold text-base text-white">
+                          {qual.degree}
                         </p>
-                        <p className="mt-2 text-[11px] text-[#CBD5E1] leading-snug">
-                          {m.label}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Academic Qualifications & Research Specialization Split */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                {/* Academic Qualifications */}
-                <div className="mrc-glass-card p-6">
-                  <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-white/12">
-                    <GraduationCap
-                      className="w-4 h-4 text-[#38BDF8]"
-                      aria-hidden="true"
-                    />
-                    <h4 className="font-serif font-bold text-base text-white">
-                      Academic Qualifications
-                    </h4>
-                  </div>
-
-                  <div className="space-y-4">
-                    {FOUNDER_PROFILE.qualifications.map((qual) => (
-                      <div
-                        key={qual.degree}
-                        className="flex items-start justify-between gap-3"
-                      >
-                        <div>
-                          <p className="font-semibold text-sm text-white">
-                            {qual.degree}
-                          </p>
-                          <p className="text-xs text-[#94A3B8] mt-0.5">
-                            {qual.institution}
-                          </p>
-                        </div>
-                        <span className="font-mono text-xs text-[#38BDF8] tabular-nums whitespace-nowrap">
+                        <span className="font-mono text-xs text-[#00A6C7] tabular-nums">
                           {qual.period}
                         </span>
                       </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Research Specialization */}
-                <div className="mrc-glass-card p-6 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-white/12">
-                      <FlaskConical
-                        className="w-4 h-4 text-[#38BDF8]"
-                        aria-hidden="true"
-                      />
-                      <h4 className="font-serif font-bold text-base text-white">
-                        Research Specialization
-                      </h4>
+                      <p className="text-sm text-[#CBD5E1] mt-0.5">
+                        {qual.institution}
+                      </p>
                     </div>
-
-                    <div className="flex flex-wrap gap-2">
-                      {FOUNDER_PROFILE.fieldsOfResearch.map((field) => (
-                        <span
-                          key={field}
-                          className="px-3 py-1.5 text-xs font-medium bg-[#0A2550]/65 text-[#E2E8F0] border border-[#38BDF8]/30"
-                        >
-                          {field}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {onNavigate && (
-                    <div className="mt-5 pt-3 border-t border-white/10">
-                      <button
-                        type="button"
-                        onClick={() => onNavigate('/publications')}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#38BDF8] hover:text-white transition-colors cursor-pointer"
-                      >
-                        <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>View 409 Research Publications →</span>
-                      </button>
-                    </div>
-                  )}
+                  ))}
                 </div>
               </div>
 
-              {/* Bottom Row: Academic Recognition Certificate + Founder Photos Gallery */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                {/* Academic Recognition (National Science Day 2026 Certificate) */}
-                <div className="mrc-glass-card p-5 flex flex-col justify-between">
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <div className="flex items-center gap-2">
-                      <Award className="w-4 h-4 text-[#38BDF8]" aria-hidden="true" />
-                      <h4 className="font-serif font-bold text-sm text-white">
-                        Academic Recognition
-                      </h4>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setModalMedia({
-                          src: MRC_ASSETS.founderCertificate,
-                          title: `${FOUNDER_PROFILE.recognition.title} — ${FOUNDER_PROFILE.name}`,
-                          alt: "Bharathiar University National Science Day 2026 Certificate of Appreciation presented to Dr. S. Selvasekarapandian for being listed among The World's Top 2% Scientists (Career Scientist)",
-                        })
-                      }
-                      aria-label="Enlarge Academic Recognition Certificate"
-                      className="text-[#93C5FD] hover:text-white transition-colors cursor-pointer"
-                    >
-                      <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                    </button>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setModalMedia({
-                        src: MRC_ASSETS.founderCertificate,
-                        title: `${FOUNDER_PROFILE.recognition.title} — ${FOUNDER_PROFILE.name}`,
-                        alt: "Bharathiar University National Science Day 2026 Certificate of Appreciation presented to Dr. S. Selvasekarapandian for being listed among The World's Top 2% Scientists (Career Scientist)",
-                      })
-                    }
-                    className="group block w-full text-left border border-white/15 bg-white p-1.5 hover:border-[#38BDF8] transition-colors cursor-pointer"
-                  >
-                    <div className="aspect-[16/10] overflow-hidden bg-white">
-                      <ScientificImage
-                        src={MRC_ASSETS.founderCertificate}
-                        alt="Bharathiar University National Science Day 2026 Certificate of Appreciation"
-                        className="w-full h-full object-contain bg-white"
-                      />
-                    </div>
-                  </button>
-
-                  <p className="mt-3 text-xs text-[#CBD5E1] leading-relaxed">
-                    <strong className="text-white">World’s Top 2% Scientists (Career Scientist)</strong> — {FOUNDER_PROFILE.recognition.issuer} ({FOUNDER_PROFILE.recognition.date})
-                  </p>
-                </div>
-
-                {/* Academic Activities & Founder Photos Gallery (All 4 Founder Photos!) */}
-                <div className="mrc-glass-card p-5 flex flex-col justify-between">
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <div className="flex items-center gap-2">
-                      <Users className="w-4 h-4 text-[#38BDF8]" aria-hidden="true" />
-                      <h4 className="font-serif font-bold text-sm text-white">
-                        Academic Activities &amp; Honors
-                      </h4>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setModalMedia({
-                          src: activePhoto.src,
-                          title: activePhoto.title,
-                          alt: activePhoto.caption,
-                        })
-                      }
-                      aria-label={`Enlarge ${activePhoto.title}`}
-                      className="text-[#93C5FD] hover:text-white transition-colors cursor-pointer"
-                    >
-                      <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                    </button>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setModalMedia({
-                        src: activePhoto.src,
-                        title: activePhoto.title,
-                        alt: activePhoto.caption,
-                      })
-                    }
-                    className="group block w-full text-left border border-white/15 bg-[#020B1A] overflow-hidden hover:border-[#38BDF8] transition-colors cursor-pointer"
-                  >
-                    <div className="aspect-[16/10] overflow-hidden">
-                      <ScientificImage
-                        src={activePhoto.src}
-                        alt={activePhoto.title}
-                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    </div>
-                  </button>
-
-                  <div className="mt-3 space-y-2.5">
-                    <p className="text-xs text-[#CBD5E1] leading-relaxed line-clamp-2">
-                      <strong className="text-white">{activePhoto.title}:</strong> {activePhoto.caption}
-                    </p>
-
-                    {/* Thumbnail Selector for all 4 Founder Photos */}
-                    <div className="grid grid-cols-4 gap-2 pt-1">
-                      {FOUNDER_ACTIVITY_PHOTOS.map((photo, idx) => {
-                        const selected = idx === activePhotoIndex;
-                        return (
-                          <button
-                            key={photo.id}
-                            type="button"
-                            onClick={() => setActivePhotoIndex(idx)}
-                            aria-label={`Show ${photo.title}`}
-                            aria-pressed={selected}
-                            className={`aspect-[16/10] overflow-hidden border transition-all cursor-pointer ${
-                              selected
-                                ? 'border-[#38BDF8] ring-1 ring-[#38BDF8]'
-                                : 'border-white/15 opacity-65 hover:opacity-100'
-                            }`}
-                          >
-                            <img
-                              src={photo.src}
-                              alt={photo.title}
-                              loading="lazy"
-                              className="w-full h-full object-cover object-top"
-                            />
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
+              <div>
+                <h2 className="text-xs font-mono font-semibold uppercase tracking-[0.16em] text-white mb-4">
+                  Research Specialization
+                </h2>
+                <ul className="space-y-2 text-sm text-[#CBD5E1]">
+                  {FOUNDER_PROFILE.fieldsOfResearch.map((field) => (
+                    <li key={field} className="flex items-start gap-2.5">
+                      <span className="text-[#00A6C7] font-mono text-xs mt-1">
+                        —
+                      </span>
+                      <span>{field}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
+
+            {/* National Science Day 2026 Certificate Callout */}
+            <div className="border border-white/15 bg-[#092D50]/45 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div className="space-y-1.5">
+                <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#00A6C7]">
+                  <Award className="w-4 h-4" aria-hidden="true" />
+                  <span>National Science Day 2026 Recognition</span>
+                </div>
+                <p className="font-serif font-bold text-base text-white">
+                  {FOUNDER_PROFILE.recognition.citation}
+                </p>
+                <p className="text-xs text-[#CBD5E1]">
+                  {FOUNDER_PROFILE.recognition.issuer} · {FOUNDER_PROFILE.recognition.date}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setModalMedia({
+                    src: MRC_ASSETS.founderCertificate,
+                    title: `${FOUNDER_PROFILE.recognition.title} — ${FOUNDER_PROFILE.name}`,
+                    alt: "Bharathiar University National Science Day 2026 Certificate of Appreciation presented to Dr. S. Selvasekarapandian for being listed among The World's Top 2% Scientists (Career Scientist)",
+                  })
+                }
+                className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono uppercase tracking-wider bg-white text-[#061D35] hover:bg-[#F4F7FA] transition-colors cursor-pointer self-start sm:self-center"
+              >
+                <span>View Certificate</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
           </div>
-        </Reveal>
+        </div>
+
+        {/* Verified Academic Contributions Strip Anchoring Section 1 */}
+        <div className="mt-12 pt-10 border-t border-white/15">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+            <p className="text-[11px] font-mono tracking-[0.18em] uppercase text-[#00A6C7]">
+              Verified Academic Contributions
+            </p>
+            <p className="text-xs font-mono text-white/65">
+              PROF. S. SELVASEKARAPANDIAN · MRC COIMBATORE
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-white/15">
+            {metrics.map((m, idx) => (
+              <div
+                key={m.label}
+                className={`py-4 lg:py-1 ${
+                  idx === 0 ? 'col-span-2 sm:col-span-1 lg:pr-8' : 'lg:px-8'
+                } ${idx === metrics.length - 1 ? 'lg:pr-0' : ''}`}
+              >
+                <p className="font-serif font-bold text-4xl sm:text-5xl text-white leading-none">
+                  <AnimatedCounter target={m.value} />
+                </p>
+                <p className="mt-3 text-xs sm:text-sm font-medium text-[#CBD5E1] leading-snug max-w-[18ch]">
+                  {m.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* Accessible Lightbox Modal */}
@@ -413,34 +297,34 @@ export function Founder({ onNavigate }: FounderProps) {
           role="dialog"
           aria-modal="true"
           aria-label={modalMedia.title}
-          className="fixed inset-0 z-50 bg-[#020B1A]/92 flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-[#061D35]/92 flex items-center justify-center p-4 sm:p-6"
           onClick={() => setModalMedia(null)}
         >
           <div
-            className="bg-[#061836] border border-[#38BDF8]/35 max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden"
+            className="bg-white border border-[#DDE5EE] max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-5 py-3.5 border-b border-white/12 flex items-center justify-between gap-4">
-              <p className="text-sm font-semibold text-white truncate">
+            <div className="px-5 py-3.5 border-b border-[#DDE5EE] flex items-center justify-between gap-4">
+              <p className="font-serif font-bold text-sm sm:text-base text-[#061D35] truncate">
                 {modalMedia.title}
               </p>
               <button
                 type="button"
                 onClick={() => setModalMedia(null)}
                 aria-label="Close preview"
-                className="w-9 h-9 inline-flex items-center justify-center text-[#CBD5E1] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="w-9 h-9 inline-flex items-center justify-center text-[#4A5B6E] hover:text-[#061D35] hover:bg-[#F4F7FA] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
-            <div className="p-4 bg-[#020B1A] overflow-auto flex items-center justify-center">
+            <div className="p-4 bg-[#061D35] overflow-auto flex items-center justify-center">
               <img
                 src={modalMedia.src}
                 alt={modalMedia.alt}
-                className="max-h-[74vh] w-auto object-contain"
+                className="max-h-[72vh] w-auto object-contain"
               />
             </div>
-            <div className="px-5 py-3 bg-[#041326] border-t border-white/12 text-xs text-[#CBD5E1]">
+            <div className="px-5 py-3.5 bg-[#F4F7FA] border-t border-[#DDE5EE] text-xs sm:text-sm text-[#4A5B6E]">
               {modalMedia.alt}
             </div>
           </div>

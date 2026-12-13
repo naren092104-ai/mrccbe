@@ -10,8 +10,10 @@ export interface ResearchArea {
   description: string;
   focusPoints: string[];
   methodology: string[];
+  image: string;
+  imagePosition: string;
   imageAlt: string;
-  schematicType: 'electrolyte' | 'battery' | 'supercapacitor' | 'polymer' | 'fuelcell';
+  imageCaption: string;
 }
 
 export interface FacilityItem {
@@ -24,7 +26,6 @@ export interface FacilityItem {
   image: string;
   imagePosition: string;
   imageAlt: string;
-  schematicType: 'eis' | 'oven' | 'stirrer' | 'workstation';
 }
 
 export interface LabGalleryPhoto {
@@ -49,20 +50,23 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     subtitle: 'Ionic Transport & Solid Matrices',
     title: 'Solid-State Electrolytes',
     description:
-      'Composite, ceramic, and polymer solid electrolytes engineered for high ambient ionic conductivity, dendrite suppression, and robust electrode–electrolyte interfacial stability.',
+      'Composite, ceramic, and polymer solid electrolytes engineered for high ambient ionic conductivity, dendrite resistance, and robust electrode–electrolyte interfacial stability.',
     focusPoints: [
       'Composite & ceramic ion-conducting matrices',
       'Biopolymer & synthetic polymer solid electrolyte membranes',
-      'Dendrite resistance & bulk/grain-boundary interfacial stability',
+      'Dendrite suppression & bulk/grain-boundary interfacial stability',
     ],
     methodology: [
       'Complex Impedance Spectroscopy (EIS)',
       'Transference Number & Dielectric Relaxation',
-      'Arrhenius Activation Energy Mapping',
+      'Pellet Compaction & Arrhenius Profiling',
     ],
+    image: MRC_ASSETS.labPelletPress,
+    imagePosition: 'object-center',
     imageAlt:
-      'Scientific illustration of solid-state crystalline lattice and mobile cation hopping pathways',
-    schematicType: 'electrolyte',
+      'Hydraulic pellet press and die assembly used at MRC to compact solid-state ceramic and composite electrolyte pellets',
+    imageCaption:
+      'Hydraulic compaction press preparing solid-state electrolyte discs for conductivity characterization.',
   },
   {
     number: '02',
@@ -79,12 +83,15 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     ],
     methodology: [
       'Open Circuit Voltage & Load Profiling',
-      'Galvanostatic Charge–Discharge Cycling',
-      'Pelletized Solid-State Cell Fabrication',
+      'Galvanostatic Charge–Discharge Evaluation',
+      'Pelletized Solid-State Cell Testing',
     ],
+    image: MRC_ASSETS.labPowerLoad,
+    imagePosition: 'object-[center_60%]',
     imageAlt:
-      'Scientific illustration of advanced rocking-chair battery cell with solid electrolyte separator',
-    schematicType: 'battery',
+      'DC regulated power supply and electronic load testing setup for battery and electrochemical cell characterization at MRC',
+    imageCaption:
+      'Regulated DC power supply and electronic load workstation evaluating cell discharge behavior.',
   },
   {
     number: '03',
@@ -104,9 +111,12 @@ export const RESEARCH_AREAS: ResearchArea[] = [
       'Specific Capacitance & Energy Density Evaluation',
       'Nyquist Low-Frequency Capacitive Response',
     ],
-    schematicType: 'supercapacitor',
+    image: MRC_ASSETS.labImpedanceWorkstation,
+    imagePosition: 'object-[center_58%]',
     imageAlt:
-      'Scientific illustration of electric double-layer and pseudocapacitive charge transport at electrode interface',
+      'Electrochemical impedance analyzer and logging workstation characterizing capacitive charge storage at MRC',
+    imageCaption:
+      'Impedance spectroscopy and multi-channel logging bench analyzing capacitive electrode kinetics.',
   },
   {
     number: '04',
@@ -126,9 +136,12 @@ export const RESEARCH_AREAS: ResearchArea[] = [
       'FTIR, XRD & Thermal Stability Correlation',
       'Amorphous Phase Enhancement Studies',
     ],
+    image: MRC_ASSETS.labStirringAndOvens,
+    imagePosition: 'object-[center_52%]',
     imageAlt:
-      'Scientific illustration of cross-linked functional polymer chains with dispersed ceramic nanoparticles',
-    schematicType: 'polymer',
+      'Multi-unit magnetic hotplate stirrers and precision drying ovens for polymer nanocomposite film synthesis at MRC',
+    imageCaption:
+      'Homogeneous polymer–nanocomposite mixing and vacuum thermal conditioning bay.',
   },
   {
     number: '05',
@@ -148,9 +161,12 @@ export const RESEARCH_AREAS: ResearchArea[] = [
       'DC Electronic Load Polarization Curves',
       'Proton Conductivity & Water Uptake Testing',
     ],
-    schematicType: 'fuelcell',
+    image: MRC_ASSETS.labFuelCellBench,
+    imagePosition: 'object-[center_62%]',
     imageAlt:
-      'Scientific illustration of proton and anion exchange membrane in a clean hydrogen fuel cell',
+      'Nafion 212 proton-exchange membrane fuel cell testing rig with digital multimeters and DC electronic load at MRC',
+    imageCaption:
+      'Nafion 212 proton-exchange membrane evaluation bench measuring voltage–current polarization.',
   },
 ];
 
@@ -158,7 +174,7 @@ export const LABORATORY_FACILITIES: FacilityItem[] = [
   {
     number: '01',
     id: 'eis',
-    title: 'Electrochemical Impedance Spectroscopy (EIS)',
+    title: 'Electrochemical Impedance Spectroscopy',
     equipmentTag: 'ACTUAL MRC INSTRUMENTATION · COIMBATORE',
     description:
       'Precision impedance analyzer workstation for measuring ionic conductivity, bulk resistance (Rb), grain-boundary contributions, and charge-transfer kinetics across solid and polymer electrolytes.',
@@ -168,10 +184,9 @@ export const LABORATORY_FACILITIES: FacilityItem[] = [
       'Conductivity vs. temperature Arrhenius profiling',
     ],
     image: MRC_ASSETS.labImpedanceWorkstation,
-    imagePosition: 'object-[center_62%]',
+    imagePosition: 'object-[center_58%]',
     imageAlt:
       'Actual MRC Coimbatore Electrochemical Impedance Spectroscopy analyzer connected to desktop data acquisition workstation',
-    schematicType: 'eis',
   },
   {
     number: '02',
@@ -179,7 +194,7 @@ export const LABORATORY_FACILITIES: FacilityItem[] = [
     title: 'Precision Laboratory & Air Ovens',
     equipmentTag: 'ACTUAL MRC INSTRUMENTATION · COIMBATORE',
     description:
-      'NEWLAB hot air oven and INDFURR vacuum conditioning oven dedicated to controlled moisture removal, solvent evaporation, and thermal annealing of electrolyte films and ceramic pellets.',
+      'NEWLAB digital hot air oven and INDFURR vacuum conditioning oven dedicated to controlled moisture removal, solvent evaporation, and thermal annealing of electrolyte films and ceramic pellets.',
     specs: [
       'NEWLAB digital hot air oven & INDFURR vacuum oven',
       'Vacuum-assisted moisture removal & annealing',
@@ -189,7 +204,6 @@ export const LABORATORY_FACILITIES: FacilityItem[] = [
     imagePosition: 'object-[center_50%]',
     imageAlt:
       'Actual MRC Coimbatore NEWLAB hot air oven, INDFURR vacuum oven with pressure gauge, and digital analytical balance',
-    schematicType: 'oven',
   },
   {
     number: '03',
@@ -207,7 +221,6 @@ export const LABORATORY_FACILITIES: FacilityItem[] = [
     imagePosition: 'object-[center_52%]',
     imageAlt:
       'Actual MRC Coimbatore synthesis bench equipped with multiple digital magnetic hotplate stirrers and laboratory ovens',
-    schematicType: 'stirrer',
   },
   {
     number: '04',
@@ -222,10 +235,9 @@ export const LABORATORY_FACILITIES: FacilityItem[] = [
       'Real-time impedance & electrochemical logging',
     ],
     image: MRC_ASSETS.labFuelCellBench,
-    imagePosition: 'object-[center_65%]',
+    imagePosition: 'object-[center_62%]',
     imageAlt:
       'Actual MRC Coimbatore DC Regulated Power Supply, DC Electronic Load, digital multimeters, and Nafion 212 membrane test rig',
-    schematicType: 'workstation',
   },
 ];
 
@@ -241,48 +253,56 @@ export const LAB_GALLERY_PHOTOS: LabGalleryPhoto[] = [
   {
     id: 'power-load',
     src: MRC_ASSETS.labPowerLoad,
-    position: 'object-[center_62%]',
+    position: 'object-[center_60%]',
     title: 'Fuel Cell & Battery Load Characterization Bench',
     caption:
       'DC electronic load and regulated power supply characterizing Nafion 212 proton-exchange membrane voltage–current response.',
   },
   {
+    id: 'workshop-xrd',
+    src: MRC_ASSETS.labWorkshopBanner,
+    position: 'object-center',
+    title: 'Workshop on XRD & Its Applications',
+    caption:
+      'Academic workshop banner organized by Materials Research Center under the Subramanian Thangathai Educational Trust, Coimbatore.',
+  },
+  {
+    id: 'library-archive',
+    src: MRC_ASSETS.labLibrary,
+    position: 'object-center',
+    title: 'Solid-State Ionics Reference Library',
+    caption:
+      'Dedicated departmental library housing Solid State Ionics proceedings, physics monographs, and experimental testing logs.',
+  },
+  {
     id: 'awards-cabinet',
     src: MRC_ASSETS.labAwardsShowcase,
     position: 'object-[center_42%]',
-    title: 'Institutional Awards & International Conferences',
+    title: 'Institutional Honors & Conference Showcase',
     caption:
-      'Display showcase of international conference collaborations, lifetime honors, and Bharathiar University recognition at MRC.',
+      'Archive cabinet displaying international conference group records, academic honors, and Bharathiar University recognition.',
   },
   {
     id: 'publications-board',
     src: MRC_ASSETS.labPublicationsBoard,
     position: 'object-[center_45%]',
-    title: 'Recent Publications Archive Board',
+    title: 'Recent Publications Display Board',
     caption:
-      'Curated physical display of peer-reviewed journal articles published from Materials Research Center, Coimbatore.',
+      'Curated display of peer-reviewed journal articles published by MRC researchers in Coimbatore.',
   },
 ];
 
 export const COLLABORATION_SERVICES = [
   {
     number: '01',
-    category: 'Laboratory Testing',
-    title: 'Fast Turnaround Testing Slots',
+    category: 'Testing Support',
+    title: 'Research Testing Support',
     description:
-      'Dedicated electrochemical impedance spectroscopy and material characterization schedules tailored for M.Sc., M.Phil., and Ph.D. research scholars.',
-    subjectPreset: 'Laboratory Testing Slot Enquiry',
+      'Dedicated electrochemical impedance spectroscopy, conductivity profiling, and thermal conditioning slots tailored for M.Sc., M.Phil., and Ph.D. research scholars.',
+    subjectPreset: 'Research Testing Support Enquiry',
   },
   {
     number: '02',
-    category: 'Analytical Reports',
-    title: 'Detailed Analysis Reports',
-    description:
-      'Structured impedance, ionic conductivity, dielectric, and load-characteristic datasets formatted for academic review and thesis documentation.',
-    subjectPreset: 'Electrochemical Analysis Report Enquiry',
-  },
-  {
-    number: '03',
     category: 'Advisory',
     title: 'Scientific Consultation',
     description:
@@ -290,28 +310,28 @@ export const COLLABORATION_SERVICES = [
     subjectPreset: 'Scientific Consultation Request',
   },
   {
-    number: '04',
-    category: 'Research Partnerships',
+    number: '03',
+    category: 'Partnerships',
     title: 'Joint Research Ventures',
     description:
-      'Collaborative investigations with university physics and chemistry departments, national institutes, and clean-energy research groups.',
-    subjectPreset: 'Joint Research Collaboration Proposal',
+      'Collaborative investigations with university physics and chemistry departments, national laboratories, and clean-energy research groups.',
+    subjectPreset: 'Joint Research Venture Proposal',
   },
   {
-    number: '05',
-    category: 'Institutional MoUs',
+    number: '04',
+    category: 'Institutional Agreements',
     title: 'MoU Opportunities',
     description:
       'Formal Memoranda of Understanding enabling sustained faculty exchange, shared instrumentation access, workshops, and scholar training.',
     subjectPreset: 'Institutional MoU Opportunity',
   },
   {
-    number: '06',
-    category: 'Scholar & Grant Support',
-    title: 'Student & Funded Project Support',
+    number: '05',
+    category: 'Sponsored Grants',
+    title: 'Funded Project Support',
     description:
-      'Technical mentorship and analytical support for student dissertation work as well as sponsored national and international materials science grants.',
-    subjectPreset: 'Student & Funded Project Support Enquiry',
+      'Technical mentorship and analytical characterization support for sponsored national and international materials science research grants.',
+    subjectPreset: 'Funded Project Support Enquiry',
   },
 ] as const;
 
@@ -349,11 +369,11 @@ export const FOUNDER_PROFILE = {
     },
     {
       value: '36',
-      label: 'Years of Research Experience',
+      label: 'Years Research Experience',
     },
     {
       value: '37',
-      label: 'Years of Teaching Experience',
+      label: 'Years Teaching Experience',
     },
   ] as AcademicStat[],
   fieldsOfResearch: [

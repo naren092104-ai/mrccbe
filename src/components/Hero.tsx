@@ -1,104 +1,83 @@
-import { useState } from 'react';
-import { ArrowRight, Atom, Compass, Layers } from 'lucide-react';
-import { motion } from 'motion/react';
-import { MolecularLatticeCanvas, type LatticeMode } from './MolecularLatticeCanvas';
-import { MagneticButton } from './MotionPrimitives';
+import { useRef } from 'react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { MRC_ASSETS } from '../lib/constants';
+import { ImageReveal, MagneticButton } from './MotionPrimitives';
+import { ScientificImage } from './ScientificImage';
 import type { RoutePath } from '../hooks/useRouter';
 
 interface HeroProps {
   onNavigate: (path: RoutePath, sectionId?: string) => void;
 }
 
-const LATTICE_MODES: { id: LatticeMode; label: string; caption: string }[] = [
-  {
-    id: 'lattice',
-    label: 'Crystal Lattice',
-    caption: '3D crystalline host framework with interstitial coordination sites',
-  },
-  {
-    id: 'transport',
-    label: 'Ion Transport',
-    caption: 'Solid-state Li⁺ / H⁺ migration pathways across bulk & grain boundaries',
-  },
-  {
-    id: 'polymer',
-    label: 'Polymer Matrix',
-    caption: 'Segmental chain mobility coupled to coordinated ionic species',
-  },
-];
-
 export function Hero({ onNavigate }: HeroProps) {
-  const [latticeMode, setLatticeMode] = useState<LatticeMode>('lattice');
-
-  const currentCaption =
-    LATTICE_MODES.find((m) => m.id === latticeMode)?.caption ?? '';
+  const heroRef = useRef<HTMLElement | null>(null);
+  const prefersReduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const photoY = useTransform(scrollYProgress, [0, 1], [0, 28]);
 
   return (
-    <section className="relative overflow-hidden bg-[#031024] text-white border-b border-white/10">
-      {/* Full-width Deep Navy Scientific Background with Coordinate Grid */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-scientific-grid-dark pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_35%,rgba(10,102,194,0.25),transparent_60%),radial-gradient(ellipse_at_15%_85%,rgba(34,211,238,0.07),transparent_50%)] pointer-events-none"
-      />
-
-      <div className="relative max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 lg:pt-18 lg:pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Editorial Left Column */}
-          <div className="lg:col-span-7 flex flex-col justify-center">
+    <section
+      ref={heroRef}
+      className="relative bg-white border-b border-[#DDE5EE] overflow-hidden"
+    >
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 lg:pt-16 lg:pb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Editorial Typography Column */}
+          <div className="lg:col-span-6 flex flex-col justify-center">
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="inline-flex items-center gap-3 mb-6"
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="flex items-center gap-3 mb-6"
             >
-              <span className="w-8 h-px bg-[#22D3EE]" aria-hidden="true" />
-              <p className="text-xs font-mono tracking-[0.18em] uppercase text-[#93C5FD]">
-                Materials Research Center · Coimbatore, India
+              <span className="w-6 h-[2px] bg-[#1477B8]" aria-hidden="true" />
+              <p className="text-[11px] sm:text-xs font-mono font-medium tracking-[0.18em] uppercase text-[#1477B8]">
+                MATERIALS RESEARCH CENTER | COIMBATORE, INDIA
               </p>
             </motion.div>
 
-            <h1 className="font-serif font-bold text-white text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.08] tracking-tight mb-6">
+            <h1 className="font-serif font-bold text-[#061D35] text-[clamp(2.35rem,4.6vw,3.95rem)] leading-[1.06] tracking-tight mb-6">
               <motion.span
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.5, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
                 className="block"
               >
                 Advancing Materials.
               </motion.span>
               <motion.span
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-                className="block text-[#CBD5E1]"
+                transition={{ duration: 0.5, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+                className="block text-[#092D50]"
               >
-                Enabling a Sustainable Future.
+                Shaping a Sustainable Future.
               </motion.span>
             </h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="text-base sm:text-xl font-normal text-[#E2E8F0] leading-relaxed mb-8 max-w-[54ch]"
+              transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="text-base sm:text-lg lg:text-[1.15rem] text-[#4A5B6E] leading-relaxed mb-9 max-w-[50ch]"
             >
-              Pioneering Excellence in Advanced Functional Materials, Solid-State Ionics and Clean Energy Technologies.
+              Exploring advanced functional materials, solid-state ionics and next-generation energy storage through scientific research and innovation.
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.5, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4"
             >
               <MagneticButton
                 type="button"
                 onClick={() => onNavigate('/', 'research-areas')}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm font-medium text-[#031024] bg-white hover:bg-[#EAF6FF] transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm font-medium text-white bg-[#092D50] hover:bg-[#1477B8] transition-colors whitespace-nowrap cursor-pointer"
               >
                 <span>Explore Research</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -107,85 +86,74 @@ export function Hero({ onNavigate }: HeroProps) {
               <MagneticButton
                 type="button"
                 onClick={() => onNavigate('/', 'about-mrc')}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm font-medium text-white bg-white/5 border border-white/25 hover:border-[#38BDF8]/70 hover:bg-white/10 transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm font-medium text-[#092D50] bg-white border border-[#092D50] hover:bg-[#F4F7FA] transition-colors whitespace-nowrap cursor-pointer"
               >
-                <Compass className="w-4 h-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
                 <span>Discover MRC</span>
               </MagneticButton>
             </motion.div>
 
-            {/* Subtle Institutional Discipline Strip */}
-            <div className="mt-10 pt-7 border-t border-white/12 grid grid-cols-1 sm:grid-cols-3 gap-5 text-xs">
-              <div className="flex items-start gap-2.5">
-                <Atom className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" aria-hidden="true" />
-                <div>
-                  <p className="font-semibold text-white">Solid-State Ionics</p>
-                  <p className="text-[#94A3B8] mt-0.5">Ionic conductivity &amp; interface physics</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <Layers className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" aria-hidden="true" />
-                <div>
-                  <p className="font-semibold text-white">Energy Storage Cells</p>
-                  <p className="text-[#94A3B8] mt-0.5">Batteries, supercapacitors &amp; PEMFC</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <span className="font-mono text-[11px] text-[#38BDF8] mt-0.5 shrink-0">EIS</span>
-                <div>
-                  <p className="font-semibold text-white">Impedance Spectroscopy</p>
-                  <p className="text-[#94A3B8] mt-0.5">Precision dielectric &amp; Nyquist analysis</p>
-                </div>
-              </div>
-            </div>
+            {/* Minimal Scroll Indicator */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+              className="mt-12 pt-6 border-t border-[#DDE5EE] flex items-center justify-between text-xs text-[#4A5B6E]"
+            >
+              <a
+                href="#about-mrc"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/', 'about-mrc');
+                }}
+                className="inline-flex items-center gap-2 font-mono uppercase tracking-[0.14em] text-[#092D50] hover:text-[#1477B8] transition-colors"
+              >
+                <ArrowDown className="w-3.5 h-3.5 text-[#00A6C7]" aria-hidden="true" />
+                <span>Scroll to Explore</span>
+              </a>
+              <span className="font-mono hidden sm:inline text-[#4A5B6E]">
+                SOLID-STATE IONICS · ELECTROCHEMISTRY
+              </span>
+            </motion.div>
           </div>
 
-          {/* Interactive 3D Molecular & Particle Viewport */}
-          <div className="lg:col-span-5">
-            <div className="border border-[#38BDF8]/25 bg-[#051836]">
-              <div className="px-4 py-3 border-b border-white/12 flex items-center justify-between gap-2 text-[11px] font-mono text-[#94A3B8]">
-                <span className="inline-flex items-center gap-2 text-[#E2E8F0]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#22D3EE]" aria-hidden="true" />
-                  3D MOLECULAR STRUCTURE MODEL
-                </span>
-                <span>INTERACTIVE</span>
-              </div>
+          {/* Authentic Scientific Laboratory Photography Composition */}
+          <div className="lg:col-span-6">
+            <ImageReveal delay={0.1}>
+              <div className="relative border border-[#DDE5EE] bg-[#061D35] overflow-hidden">
+                <motion.div
+                  style={prefersReduced ? undefined : { y: photoY }}
+                  className="aspect-[4/4.6] sm:aspect-[16/13] lg:aspect-[4/4.3] overflow-hidden"
+                >
+                  <ScientificImage
+                    src={MRC_ASSETS.labImpedanceWorkstation}
+                    alt="Electrochemical Impedance Spectroscopy analyzer and data acquisition workstation at Materials Research Center, Coimbatore"
+                    className="w-full h-full object-cover object-[center_58%]"
+                    eager
+                  />
+                </motion.div>
 
-              <div className="relative h-[300px] sm:h-[350px] w-full overflow-hidden">
-                <MolecularLatticeCanvas mode={latticeMode} />
-                <div className="pointer-events-none absolute top-3 left-4 font-mono text-[10px] tracking-wider text-[#93C5FD]/80">
-                  PHASE: SOLID-STATE IONICS
-                </div>
-                <div className="pointer-events-none absolute bottom-3 right-4 font-mono text-[10px] tracking-wider text-[#94A3B8]">
-                  MOVE POINTER TO ROTATE LATTICE
-                </div>
-              </div>
+                {/* Subtle Deep Navy / Scientific Blue Optical Overlay */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#061D35]/90 via-[#092D50]/15 to-[#1477B8]/10"
+                />
 
-              <div className="p-4 border-t border-white/12 bg-[#031024] space-y-3">
-                <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="Select molecular model view">
-                  {LATTICE_MODES.map((m) => {
-                    const active = latticeMode === m.id;
-                    return (
-                      <button
-                        key={m.id}
-                        type="button"
-                        onClick={() => setLatticeMode(m.id)}
-                        className={`px-2.5 py-2 text-[11px] font-mono transition-colors cursor-pointer border ${
-                          active
-                            ? 'bg-[#0A66C2] text-white border-[#38BDF8]/60'
-                            : 'bg-white/5 text-[#CBD5E1] border-white/10 hover:bg-white/10'
-                        }`}
-                      >
-                        {m.label}
-                      </button>
-                    );
-                  })}
+                {/* Editorial Photographic Plaque */}
+                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7 text-white flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                  <div>
+                    <p className="text-[10px] font-mono tracking-[0.18em] uppercase text-[#00A6C7] mb-1">
+                      On-Site Instrumentation · Coimbatore
+                    </p>
+                    <p className="font-serif text-base sm:text-lg font-semibold leading-snug">
+                      Electrochemical Impedance &amp; Thermal Characterization Laboratory
+                    </p>
+                  </div>
+                  <span className="font-mono text-[11px] text-white/80 shrink-0">
+                    FIG. 01
+                  </span>
                 </div>
-                <p className="text-xs text-[#CBD5E1] leading-relaxed">
-                  {currentCaption}
-                </p>
               </div>
-            </div>
+            </ImageReveal>
           </div>
         </div>
       </div>

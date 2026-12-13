@@ -29,18 +29,26 @@ const NotFoundPage = lazy(() =>
   import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 );
 
-const HOME_SCROLL_SECTIONS = ['research-areas', 'facilities', 'founder'] as const;
+const HOME_SCROLL_SECTIONS = [
+  'founder',
+  'about-mrc',
+  'research-areas',
+  'facilities',
+  'services',
+  'publications',
+  'activities',
+  'contact',
+] as const;
 
 export default function App() {
   const { path, activeHash, setActiveHash, navigate } = useRouter();
 
-  // Lightweight scroll-spy for Home page section active indicators
   useEffect(() => {
     if (path !== '/') return;
 
     const handleScroll = () => {
-      if (window.scrollY < 260) {
-        setActiveHash('');
+      if (window.scrollY < 160) {
+        setActiveHash('founder');
         return;
       }
 
@@ -65,10 +73,10 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-[#031024] text-[#F8FAFC]">
+      <div className="min-h-screen flex flex-col bg-white text-[#0D1B2A]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0A66C2] focus:text-white focus:text-sm"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#092D50] focus:text-white focus:text-sm"
         >
           Skip to main content
         </a>
@@ -85,14 +93,14 @@ export default function App() {
           <AnimatePresence mode="wait">
             <motion.div
               key={path}
-              initial={{ opacity: 0, y: 8 }}
+              initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
             >
               <Suspense
                 fallback={
-                  <div className="min-h-[40vh] flex items-center justify-center text-xs font-mono uppercase tracking-[0.16em] text-[#93C5FD]">
+                  <div className="min-h-[40vh] flex items-center justify-center text-xs font-mono uppercase tracking-[0.16em] text-[#4A5B6E]">
                     Loading Materials Research Center...
                   </div>
                 }

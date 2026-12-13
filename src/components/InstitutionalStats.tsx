@@ -1,110 +1,53 @@
-import { Award, BookOpen, Clock, GraduationCap, Users } from 'lucide-react';
 import { AnimatedCounter } from './MotionPrimitives';
 import { Reveal } from './Reveal';
 
-interface VerifiedStat {
-  value: number;
-  label: string;
-  sublabel: string;
-  icon: typeof BookOpen;
-  accent?: boolean;
-}
-
-const VERIFIED_INSTITUTIONAL_STATS: VerifiedStat[] = [
-  {
-    value: 409,
-    label: 'Research Publications',
-    sublabel: 'Peer-reviewed scientific articles',
-    icon: BookOpen,
-    accent: true,
-  },
-  {
-    value: 34,
-    label: 'Ph.D. Candidates Guided',
-    sublabel: 'Doctoral research supervision',
-    icon: GraduationCap,
-  },
-  {
-    value: 36,
-    label: 'M.Phil. Candidates Guided',
-    sublabel: 'Postgraduate research theses',
-    icon: Users,
-  },
-  {
-    value: 36,
-    label: 'Years of Research Experience',
-    sublabel: 'Solid-state ionics & physics',
-    icon: Award,
-  },
-  {
-    value: 37,
-    label: 'Years of Teaching Experience',
-    sublabel: 'University academic leadership',
-    icon: Clock,
-  },
-];
+const VERIFIED_STATS = [
+  { value: 409, label: 'Research Publications' },
+  { value: 34, label: 'Ph.D. Candidates Guided' },
+  { value: 36, label: 'M.Phil. Candidates Guided' },
+  { value: 36, label: 'Years of Research Experience' },
+  { value: 37, label: 'Years of Teaching Experience' },
+] as const;
 
 export function InstitutionalStats() {
   return (
     <section
       id="institutional-metrics"
-      aria-label="Institutional Research Metrics"
-      className="bg-[#031024] border-b border-white/10 py-14 lg:py-18 relative overflow-hidden"
+      aria-label="Verified Institutional Statistics"
+      className="bg-[#061D35] text-white border-b border-[#092D50] py-16 lg:py-20"
     >
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(10,102,194,0.18),transparent_65%)] pointer-events-none"
-      />
-      <div className="relative max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 mb-10 border-b border-white/15">
             <div>
-              <p className="text-xs font-mono tracking-[0.18em] uppercase text-[#38BDF8] mb-1.5">
-                Verified Institutional Record
+              <p className="text-[11px] font-mono tracking-[0.2em] uppercase text-[#00A6C7] mb-1.5">
+                Institutional Record
               </p>
-              <h2 className="font-serif font-bold text-white text-xl sm:text-2xl">
-                Decades of Academic &amp; Scientific Leadership
+              <h2 className="font-serif font-bold text-white text-2xl sm:text-3xl">
+                Scholarly Impact &amp; Academic Leadership
               </h2>
             </div>
-            <p className="text-xs font-mono text-[#94A3B8] tracking-wider">
-              COIMBATORE · TAMIL NADU · INDIA
+            <p className="text-xs font-mono tracking-wider uppercase text-white/65">
+              Verified Institutional Metrics
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {VERIFIED_INSTITUTIONAL_STATS.map((stat) => {
-              const Icon = stat.icon;
-              return (
-                <div
-                  key={stat.label}
-                  className={`p-6 mrc-glass-card mrc-glass-card-hover flex flex-col justify-between ${
-                    stat.accent ? 'ring-1 ring-[#38BDF8]/40' : ''
-                  }`}
-                >
-                  <div>
-                    <Icon
-                      className={`w-5 h-5 mb-4 stroke-[1.6] ${
-                        stat.accent ? 'text-[#22D3EE]' : 'text-[#38BDF8]'
-                      }`}
-                      aria-hidden="true"
-                    />
-                    <p
-                      className={`font-mono text-4xl sm:text-[2.65rem] font-bold tracking-tight leading-none ${
-                        stat.accent ? 'text-[#22D3EE]' : 'text-white'
-                      }`}
-                    >
-                      <AnimatedCounter target={stat.value} />
-                    </p>
-                    <p className="mt-3 font-serif font-bold text-base leading-snug text-white">
-                      {stat.label}
-                    </p>
-                  </div>
-                  <p className="mt-3 text-xs leading-relaxed text-[#94A3B8]">
-                    {stat.sublabel}
-                  </p>
-                </div>
-              );
-            })}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-white/15">
+            {VERIFIED_STATS.map((stat, idx) => (
+              <div
+                key={stat.label}
+                className={`py-6 lg:py-2 ${
+                  idx === 0 ? 'col-span-2 sm:col-span-1 lg:pr-8' : 'lg:px-8'
+                } ${idx === VERIFIED_STATS.length - 1 ? 'lg:pr-0' : ''}`}
+              >
+                <p className="font-serif font-bold text-5xl sm:text-6xl tracking-tight text-white leading-none">
+                  <AnimatedCounter target={stat.value} />
+                </p>
+                <p className="mt-4 text-sm font-medium text-[#CBD5E1] leading-snug max-w-[18ch]">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
           </div>
         </Reveal>
       </div>
